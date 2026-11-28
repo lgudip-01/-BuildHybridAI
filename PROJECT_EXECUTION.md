@@ -1,3 +1,6 @@
+> Current combined checkpoint: see `apps/mobile/COMBINED_CANDIDATE_20261124.md` and
+> the final section below. Older entries are historical evidence, not current gates.
+
 # Clause Guard execution checklist
 
 Current checkpoint: November 23, 2026 (America/New_York).
@@ -1551,7 +1554,7 @@ history. Main is still 65152ce; no main merge or teammate branch rewrite occurre
 
 ### Next work we can do independently, in order
 
-1. **Native source safety reconciliation (Cloud AI + Aarush) — source COMPLETE; merged SDK rerun pending.** Integrate Aarush's
+1. **Native source safety reconciliation (Cloud AI + Aarush) — source and #48 SDK rerun COMPLETE; physical-device acceptance pending.** Integrate Aarush's
    5cac809 into an isolated #40-based candidate. It fixes our earlier #35 finding:
    iOS onDevice must return a fixed message and log only the error type, because
    localizedDescription can echo raw contract text. Preserve the registered chat
@@ -1641,9 +1644,10 @@ settings changed, and no real user document was deleted during this work.
   the earlier full native integration; source is preserved for adoption.
 - [x] Publish #48 native source/harness/handoff at 77b77ef, matching tested files;
   tag Aarush for full SDK verification on the newly merged revision.
-- [ ] Full iOS Debug/Release + Android SDK builds on the merged source. Existing
-  c9acf60 owner build/simulator stop evidence remains credited, but does not
-  certify the newly merged source.
+- [x] Full iOS Debug/Release + Android SDK builds on #48/294ca23 were reported
+  by Aarush November 24. His 45 Swift + four error-boundary checks also passed.
+  This closes that changed-source build gate; physical-device/cloud acceptance
+  remains separate. Later Swift changes need their own changed-revision build.
 
 This native-only branch is stacked on #40 and carries the latest execution
 tracker from #47 for continuity; it does not replace the deployed web stack.
@@ -1729,3 +1733,498 @@ scaffold dependencies remain tracked separately.
 Consolidated main adoption PR: https://github.com/lgudip-01/-BuildHybridAI/pull/50 .
 This is a reviewable web candidate, not a main merge or mobile release. The
 complete earlier stacked history is preserved; no local/remote ref was reset.
+
+
+## Release documentation alignment — November 24, 2026
+
+- [x] Refresh #50/#48/owner discussions and main: no new review/merge; actual-main
+  cloud acceptance remains gated. Local full Xcode/Android SDK are still absent.
+- [x] Independently inspect README, HACKATHON, Firebase setup, current entry paths
+  and existing release evidence without additional inference/deployment.
+- [x] Correct README privacy absolutes, native/extension availability, Remote
+  Config status and missing hosted demo instructions. Link the exact candidate.
+- [x] Replace the November 17 implementation table that called analyze a stub,
+  App Check absent and Hosting unstarted; retain unverified submission gates.
+- [x] Recheck the official deadline; retain the older rules summary as historical
+  rather than claiming a complete new eligibility/legal review.
+- [x] Make setup preserve existing env files and require fresh no-cost/billing
+  verification before model calls; do not encourage unnecessary inference reruns.
+- [x] Check all 17 local Markdown link destinations; compare claims with current
+  source, official deadline and recorded evidence. All four changed files are
+  Markdown only; no runtime tests need repeating for this documentation change.
+- [x] Publish the reviewed docs as ready-for-review #51, stacked on #50.
+  Fetched a55c0f0 exactly matches the reviewed local tree; final tracker-only
+  publication is checked again before finishing.
+
+This is independent documentation work while main adoption awaits owner review.
+No runtime, dependency, environment, deployment or cloud/security setting change.
+Next gated Cloud AI task remains the six-sample run on actual merged main.
+
+Documentation review: https://github.com/lgudip-01/-BuildHybridAI/pull/51 .
+Project owner tagged for coordinated adoption. No duplicate owner request or
+new cloud run is needed; #50 main merge and #48 SDK/device gates remain pending.
+
+
+## Formal release review handoff — November 24, 2026
+
+- [x] Refresh main, #48/#49/#50/#51 and owner comments: no new review or merge.
+- [x] Compare the unchanged #50 tree with its tested local candidate; existing
+  402 web/179 engine, nine Firebase, typecheck/build evidence still applies.
+  No repeated model run or test matrix is justified by a metadata-only handoff.
+- [x] Mark #50 ready for review after its candidate checks passed. This changes
+  review status only; no source, branch protection, permissions or main merge.
+- [x] GitHub confirms formal reviewer requests to lgudip-01 for engine/cloud and
+  saikamsani30 for UI/navigation. Earlier tags alone were not formal requests.
+- [x] Correct #50 description and candidate notes: owner review/merge remains
+  pending, but the source candidate no longer needs to be held as draft.
+- [x] Publish updated notes in #51; fetched 0dea7e4 matches the full local
+  documentation tree. Only Markdown differs from #50; the final tracker-only
+  checkpoint is compared again before finishing.
+
+The GitHub connector still rejects write access, so the authorized signed-in
+GitHub page completed the handoff. No security access was broadened to fix it.
+The next functional gate is owner review/coordinated merge, followed by exact-main
+six-sample cloud/content/restoration acceptance after fresh no-cost and App Check
+checks. Native #48 combined SDK and physical-device gates remain separate.
+No user action is required for this handoff. No inference/deployment or charges.
+
+
+## Independent native analysis parity — November 24, 2026
+
+- [x] Identify useful source work while #50 review/main acceptance is pending.
+- [x] Compare #48 adapter with #50 shared policy and preserve both source trees.
+- [x] Reproduce six missing bounded-policy/provenance checks on the old adapter.
+- [x] Correct the isolated adapter without wiring NativeBridge or enabling chat.
+- [x] 25 targeted checks, full 427 web tests, all three workspace typechecks and
+  production build pass; genuine engine authority/remask behavior is exercised.
+- [x] All 63 production output files remain byte-identical to #50's build.
+- [x] Record precise source provenance, adoption order and runtime/SDK limits in
+  apps/web/NATIVE_ANALYSIS_PARITY_20261124.md. No engine or native SDK source changed.
+- [x] Publish source/tests/handoff as ready-for-review #52 and formally request
+  Aarush review. Fetched ee68e8d matches the four tested source/handoff files.
+  Final whole-tree publication verification follows this tracker upload.
+
+Next independent source task: tighten/review the iOS native analysis execution-
+source confirmation against the already stricter native chat policy. This can
+be prepared with local source/fixtures while owner SDK/physical-device gates
+remain pending. Native release stays disabled; #50 review and actual-main cloud
+acceptance are not advanced by mocked native responses. No charges/model calls.
+
+Native adapter review: https://github.com/lgudip-01/-BuildHybridAI/pull/52 .
+No native release or additional SDK/model run is claimed by this source candidate.
+
+
+## PR #54 model coverage review — November 24, 2026
+
+- [x] Inspect exact #54 head 0e41aae, its empty comment timeline and nine-file diff.
+- [x] Preserve opaque top bar/native theme listener and all teammate branches.
+- [x] Reproduce misleading zero/unknown coverage wording with two failing checks.
+- [x] Correct wording and clarify the optional field without changing its shape
+  or any production engine/approval/native/provider behavior.
+- [x] Verify later-chunk failure and unusable output yield zero complete reads;
+  manual edits retain coverage and invalidate old approval.
+- [x] 438 web + 185 engine tests, three typechecks and production build pass.
+- [x] Chrome synthetic Workbench zero and 1-of-4 flows pass at 430px with no
+  horizontal overflow. No SDK/provider calls; QA files/server cleaned up.
+- [x] Publish ready-for-review #56 above #54; request Aarush review and deliver
+  findings on #54. Fetched 0161ea6 matches all six source/test/review-note files;
+  final complete-tree verification follows this tracker upload.
+
+#53 owner SDK builds are complete. Aarush approved exact #55/fb0d85a: config
+receipt confirmed, configured iOS Debug/Release builds and exact bundled-copy
+checks pass, missing-source rebuild removes stale output; target script sandbox
+is NO. Android emulator built-in-sample cloud review is owner-reported complete
+(4/4 validated clauses, restored values, debug App Check), per #17/#48. This is
+not real-device/Nano/Play Integrity evidence or exact-main acceptance. #50 owner
+merge, iOS runtime App Check/cloud proof, #54 Likhil shared-type review, and
+physical-device attestation remain separate. No deployment or payment. See apps/web/MODEL_COVERAGE_REVIEW_20261124.md.
+
+Next priority: suppress Capacitor Debug bridge logging before testing raw text
+on model-capable phones. Aarush found masked prompts/replies in emulator logcat;
+on-device calls would cross the same bridge with raw text. Prepare and verify
+loggingBehavior=none locally, then request native log verification. Afterward,
+reconcile this #54-based UI/core stack with #53/#55 in an isolated candidate.
+Preserve owner branches; publication is not native release authorization.
+
+Review follow-up: https://github.com/lgudip-01/-BuildHybridAI/pull/56 .
+Packaging evidence: https://github.com/lgudip-01/-BuildHybridAI/pull/55#pullrequestreview-6046758729 .
+Android evidence: https://github.com/lgudip-01/-BuildHybridAI/pull/48#issuecomment-7143275410 .
+
+
+## Aarush review/build reconciliation and iOS source guard — November 24
+
+- [x] Verify Aarush's formal #52 approval and reported 606 tests/typecheck/build.
+  Credit his empty/whitespace-reply check; its wording nit is nonblocking.
+- [x] Credit #48/294ca23 iOS Debug/Release, Android debug APK/release compile,
+  45 Swift policy and four error-boundary checks. Existing WebView stop and
+  local Kotlin policy results remain credited; no unchanged rerun requested.
+- [x] Reproduce iOS analysis accepting blank/unknown cloud model versions.
+- [x] Tighten analysis source confirmation and strict end-of-input matching;
+  retain fixed model, providers, native chat stop and both platform histories.
+- [x] 24 actual-source-guard checks and 47 Swift policy checks pass; old source
+  and old matcher negative controls fail. Contract parity and Swift parse pass.
+- [x] Document exact source/build evidence and the remaining iOS-only SDK check
+  in apps/mobile/plugins/clause-guard-ai/NATIVE_CHAT_HANDOFF.md.
+- [x] Publish the source/test/handoff follow-up as #53, stacked on #48, and
+  formally request Aarush review of the changed iOS revision. Fetched 813d413
+  matches all six native source/test/handoff files; final whole-tree verification
+  follows this tracker upload.
+
+The next native build gate targets this new Swift source, not the completed
+#48 baseline. Android is unchanged. Physical devices, runtime attestation, native
+cloud answers and approved private config delivery remain open. No main merge,
+provider call, deployment, payment, billing or security setting change occurred.
+
+New iOS source-confirmation review: https://github.com/lgudip-01/-BuildHybridAI/pull/53 .
+Aarush’s #48 builds and #52 approval remain credited; no extra Android build or
+unchanged release-stop check is requested. Full native release remains gated.
+
+
+## iOS config bundling — November 24, 2026
+
+- [x] Verify Aarush's #53 approval, 47/24/4 checks, and Debug/Release SDK builds.
+  That Swift build gate is now complete; actual source/device/cloud proof is open.
+- [x] Inspect #35/0ec857d and carry its exact Xcode project change into an isolated
+  #53-based branch; preserve author/provenance and all existing worktrees.
+- [x] Execute the actual build-phase script in a synthetic build tree: eight
+  config copy/missing/stale/path/failure/privacy checks pass; old project fails.
+- [x] Validate project syntax and verify config identifiers locally without
+  printing values. No real config is copied into source or published.
+- [x] Record Dhruv's confirmation that he sent both files privately; receipt
+  remains unconfirmed. No email action was taken.
+- [x] Inspect new #54 phone UI/model-status work; preserve it for separate shared
+  core/UI review after this packaging step. Do not overwrite it with native code.
+- [x] Publish source/test/handoff as ready-for-review #55, stacked on #53, and
+  formally request Aarush review. Fetched f052e32 matches all three native files;
+  the complete-tree verification follows this final tracker upload.
+
+Next packaging gate: Aarush confirms receipt and checks a configured iOS build
+product on the combined revision. No cloud requests until current no-cost/App
+Check checks pass. Next independent source review: #54's model-read provenance,
+shared optional field and status/bar changes. #50 owner merge and actual-main
+cloud acceptance, real phones and native attestation remain separate.
+
+Bundling review: https://github.com/lgudip-01/-BuildHybridAI/pull/55 .
+No main merge or configured SDK build is claimed by publication.
+
+
+## Aarush tags and iOS fenced-output fix — November 24, 2026
+
+- [x] Inspect new #17/#48 comments, #56/#57 formal approvals, and latest #54 head.
+- [x] Credit #56 approval/merge into #54 and #57 native Debug logging verification;
+  preserve #54/e693389 empty-preview correction. Final #56 negative control is
+  three failing tests after the full-read wording change, not only the first two.
+- [x] Prioritize iOS cloud JSON mode: Likhil prefers a strict parser; Aarush verified
+  the public options API and local 4/4 validated/restored precursor on the simulator.
+- [x] Add the same cloud-only JSON MIME options to isolated #55-based native code;
+  retain Apple defaults, model-source guard, shared strict parser and chat stops.
+- [x] Carry approved #57 logging config unchanged; real private configs untouched.
+- [x] Five actual-snippet dispatch checks, 24 source guards, Swift parse and 137
+  analysis/adapter tests pass; old method fails the new options harness.
+- [x] Publish ready-for-review #58 above #55 and formally request Aarush review.
+  Reply on #17 with the fix, credited results and bounded SDK build request.
+  Fetched 3189bdd matches all four native source/test/handoff files; complete-tree
+  verification follows this final tracker upload. No new inference requested.
+
+Existing iOS App Check/cloud transport and 4/4 local precursor restoration are
+owner-reported complete; this is not six-sample or final-revision acceptance.
+#57 Debug native log gate is complete on Aarush's combined local branch. No model
+call/deployment/payment in this task. Next independent step: combine latest #54,
+logging fix and this #55-based native fix in an isolated reviewable candidate.
+
+JSON output follow-up: https://github.com/lgudip-01/-BuildHybridAI/pull/58 .
+
+
+## Combined UI/native candidate — November 24, 2026
+
+- [x] Inspect latest remote branches/reviews; #58 has no owner SDK result yet.
+- [x] Combine #54/e693389 and #58/e7e0d14 in an isolated branch preserving both
+  histories. Resolve adapter conflicts to approved #54; retain both tracker histories.
+- [x] Restore exact #57 logging harness/handoff and retain logging-off config.
+- [x] Byte-compare native trees to #58 and Workbench/core/engine to #54: unchanged.
+- [x] 442 web +185 engine tests, three typechecks/build, 47 Swift policies,
+  24 source guards, five JSON-option cases, four error-boundary and eight plist
+  checks pass. Three actual NativeBridge regressions verify masking/approval/validation.
+- [x] Real production-asset cap copy ios/android passes; seven logging/config
+  groups and shared prompt/model/limit parity pass. No SDK/model/provider call.
+- [x] Publish combined histories via candidate-only #59 and ready-for-review #60.
+  Both #54/e693389 and #58/e7e0d14 are verified ancestors of the remote candidate.
+  Fetched 92ae0a7 matches all files except this final preserved-union tracker;
+  complete-tree verification follows its upload. Main and teammate refs untouched.
+- [x] Formally request Aarush review on #60 and one exact combined SDK build
+  covering integration and #58 together. No repeat inference requested.
+
+#56/#57 approvals, #55 configured packaging, Likhil shared count approval and
+emulator/precursor sample evidence remain credited. Native chat remains stopped.
+Next gate: owner combined SDK build; then physical-device/attestation, bounded
+no-cost acceptance, coordinated main merge and hosted/main validation. Real config
+files, all original branches and working folders remain preserved.
+
+Combined candidate review: https://github.com/lgudip-01/-BuildHybridAI/pull/60 .
+Candidate-only history merge: https://github.com/lgudip-01/-BuildHybridAI/pull/59 .
+
+
+## Independent six-sample native preflight — November 25, 2026
+
+- [x] Check #60/#58 reviews, #54 and #17: no combined SDK result/new tag yet.
+- [x] Preserve #60/47e08be; add only offline tests and evidence in isolated follow-up.
+- [x] Exercise genuine NativeBridge/masking/vault/approval/validation/restoration
+  and deletion on six public samples with synthetic cloud/device metadata.
+- [x] 12 cases pass: 70 required strings masked, 35 required terms retained per
+  source; no provider/model calls. Deletion invalidates old native approval.
+- [x] 454 web tests, web typecheck and build pass; all 63 output files byte-identical
+  to #60. Prior engine/native results credited without duplicate SDK checks.
+- [x] Publish ready-for-review #61 above #60. Fetched b3dd290 matches both test
+  and evidence files; final complete-tree verification follows this tracker upload.
+
+See apps/mobile/NATIVE_SAMPLE_PREFLIGHT_20261125.md. SDK/device/cloud/main gates
+remain open and are not satisfied by synthetic responses. #60 remains the one
+combined SDK target; this test-only change does not require another native build.
+
+Offline sample review: https://github.com/lgudip-01/-BuildHybridAI/pull/61 .
+
+
+## Consolidated acceptance packet and count correction — November 25, 2026
+
+- [x] Recheck #60/#58/#61/#50 comments/metadata: no new owner result.
+- [x] Verify exact SHAs, owners, sync script, Android alias and fixture totals.
+- [x] Correct documentation arithmetic: actual mask list totals 70, not 80;
+  retained terms total 35. Tests used each real fixture list and remain valid.
+- [x] Consolidate completed evidence and pending SDK/device/inference/main/Hosting
+  gates in RELEASE_GATES_20261125.md with commands and sanitized evidence template.
+- [x] Keep #60 as one SDK target; no duplicate build/model request or production edit.
+- [x] Correct #61 description and sample note; publish the consolidated packet
+  in that existing PR. Final complete-tree verification follows this tracker upload.
+
+SDK result remains pending; main is still 65152ce. This documentation does not
+advance acceptance, enable native chat, perform inference or authorize billing.
+
+Current acceptance packet: RELEASE_GATES_20261125.md.
+
+
+## Combined native SDK and sample gates completed — November 25, 2026
+
+- [x] Verify Aarush's #60/#58 approvals on exact 47e08be and preserved source ancestry.
+- [x] Credit clean 627-test run, sync, configured iOS Debug/Release and Android
+  Debug/Release builds. #58's changed-Swift build gate is complete through #60.
+- [x] Credit exact-revision built-in sample: both platforms 4/4 validated cloud
+  reviews, restored values and clean payload logs with patterns-only review.
+- [x] Update the acceptance packet with linked SDK/runtime evidence and remaining gates.
+- [x] Check local readiness: full Xcode/Android Studio absent; Apple listing verifies
+  Xcode free and free-account device testing. Start the existing App Store flow.
+- [ ] Install full Xcode: two free Get attempts stalled on a blank App Store sheet.
+  Product page left open; user asked to complete authentication/agreement if shown.
+  Download/installation has not started; physical iPhone installation remains blocked.
+- [x] Publish corrected gate state in existing #61 and hand off remaining owner/main/device
+  work. Final remote complete-tree verification follows these documentation uploads.
+
+Next native gate: physical iPhone/local-model behavior and release attestation;
+Android tablet details remain pending. Six-sample content and actual-main/Hosting
+acceptance stay open; native chat remains stopped. No new model/deployment call.
+
+
+## Local iPhone build readiness — November 25, 2026
+
+- [x] Verify full Xcode 27.2 (27B52), selected Developer directory and iOS 27.2 SDKs.
+- [x] User reviewed/accepted the first-launch SDK agreement; first-launch check passes.
+- [x] Refresh main/combined/follow-up refs without merging. Main remains 65152ce;
+  combined remains 47e08be. Clean local tree matched published #61/9825b0e before
+  this documentation update; production source still matches approved combined.
+- [x] Web production build/typecheck and iOS Capacitor sync passed; logging none.
+- [x] Place existing Firebase plist only at its ignored local build path; confirm
+  expected app/project identity without disclosing configuration.
+- [x] Build unsigned Debug for generic physical iOS using the pinned resolved
+  dependencies: BUILD SUCCEEDED. Firebase 12.19.3, Capacitor 8.6.2, App Check 11.3.2.
+- [x] Confirm built app includes the byte-identical local plist, app.clauseguard
+  bundle ID and generated logging none. No tracked source/lockfile changes.
+- [x] Check device readiness: no devices found by unrestricted CoreDevice check.
+  Initial sandboxed discovery timed out; that was a local service access issue.
+- [ ] Physical phone connection/pairing: explicitly deferred by user until later.
+- [ ] Free Personal Team signing, device installation and runtime/local-model evidence.
+
+Local build command: `xcodebuild -project apps/mobile/ios/App/App.xcodeproj
+-scheme App -configuration Debug -destination 'generic/platform=iOS'
+-derivedDataPath /private/tmp/clauseguard-iphone-build-20261125
+-onlyUsePackageVersionsFromResolvedFile CODE_SIGNING_ALLOWED=NO build`.
+
+Local output: /private/tmp/clauseguard-iphone-build-20261125/Build/Products/Debug-iphoneos/App.app .
+This unsigned artifact is build evidence, not an installable signed release.
+Local build log: /private/tmp/clauseguard-iphone-build-20261125.log . No app launch,
+new provider/model request, deployment, paid enrollment or billing change.
+Only the current readiness packet and tracker are updated for publication in #61.
+Next: connect/unlock/trust the iPhone when the user is available, inspect actual
+OS/developer mode, then configure free personal signing without weakening App Check.
+Earlier installation-pending notes above are historical and superseded here.
+
+
+## Physical iPhone installation — November 25, 2026
+
+- [x] Verify paired physical iPhone 16 Pro Max on actual iOS 27.2.1.
+- [x] User enabled Developer Mode; CoreDevice independently confirms Enabled.
+- [x] User signed in to Xcode; verify free Personal Team, no paid membership.
+- [x] User explicitly approved development certificate/key/app ID/profile creation.
+- [x] Assign local Personal Team; user completed protected Keychain prompts.
+  Repeated prompts corresponded to separately signed components, then the app;
+  the build advanced and finished without a password reset or security bypass.
+- [x] Signed Debug build for the connected iPhone: BUILD SUCCEEDED.
+- [x] Deep strict signature verification passes; private plist matches source;
+  expected bundle ID and generated logging none retained.
+- [x] Install via CoreDevice and independently query only app.clauseguard:
+  Clause Guard version 1.0, build 1 is installed.
+- [x] Embedded development profile includes this device and expires December 2,
+  2026 at 20:12:44 UTC (3:12:44 PM Eastern). Rebuild/reinstall after expiry.
+- [ ] Launch/runtime, Apple local-model availability and sample acceptance.
+- [ ] Release attestation, native chat and actual-main/hosted acceptance.
+
+Production source remains approved combined #60/47e08be. Existing #61/171bfcf
+was the published baseline. Xcode added two DEVELOPMENT_TEAM lines to the local
+project; preserve these uncommitted for this user's signing, and exclude them
+from publication. No shared app identity, dependencies or runtime source changed.
+Private configuration, provisioning profiles and signing keys are never uploaded.
+Signed output: /private/tmp/clauseguard-iphone-build-20261125/Build/Products/Debug-iphoneos/App.app .
+Log: /private/tmp/clauseguard-iphone-signed-build-20261125.log .
+The unsigned output at this same path was replaced by this successful signed build.
+No app launch, provider/model request, deployment, paid membership or billing change.
+Next: verify current no-cost/account/App Check readiness before runtime/provider
+activity, then inspect local-model status and exercise a bounded fictional sample
+with explicit preview review. Installation alone does not establish runtime,
+App Attest, model availability, semantic quality or native chat acceptance.
+
+
+## First physical iPhone local-model masking result — November 25, 2026
+
+- [x] Recheck installed app identity; current Console shows Spark, no linked
+  billing account, AI Logic App Check enforced. No billing/service change.
+- [x] Inspect native startup: native bridge, local Foundation Models for raw text;
+  masking does not dispatch an approved cloud analysis. Apple documents on-device
+  inference as no-cost; no cloud/private-cloud provider was selected for masking.
+- [x] Preserve first launch failure: iOS rejected launch with a signing/trust
+  security error. User then trusted their development profile; CoreDevice launch
+  succeeded and the expected installed app process remained running.
+- [x] User observed Apple Intelligence ready on the physical iPhone.
+- [x] One unchanged built-in fictional Acme/Dana sample masking run, user observed:
+  Apple Intelligence still ready; 10 values replaced; 7,776 ms; all 4 clauses read;
+  all sensitive sample values masked correctly in the visible preview.
+- [x] Stop at preview; no Approve & analyze action or cloud inference requested.
+- [ ] Extend coverage to public six-contract fixtures with exact mask/keep checks.
+- [ ] Confirm partial/unavailable/offline behavior on the physical phone.
+- [ ] Release attestation, native chat and actual-main/Hosting acceptance.
+
+Evidence distinction: launch/process/configuration checks are tool-verified.
+Status, latency, 4/4 coverage, count and visual masking are reported by Dhruv from
+the phone screen, not an automated capture or instrumented payload audit. This
+is the first real-phone local-model result, separate from Aarush's emulator/
+simulator cloud sample and #61's synthetic six-sample tests. One sample does not
+establish general masking recall, clause classification or legal/content quality.
+Production source remains #60/47e08be; same signed app.clauseguard 1.0/build 1 as
+the prior installation (published baseline #61/171bfcf; later changes docs only).
+Native release attestation is still shown unregistered in Console; enforcement
+remains on. No new token registration, cloud analysis, deployment or paid change.
+Next: prepare one public fixture at a time for local-only phone scoring, preserving
+observed misses/retained-term losses; no automatic inference retry or cloud send.
+
+
+## Prepared six-fixture physical-phone masking protocol — November 25, 2026
+
+- [x] Use actual splitter and current JSON fixtures; validate every expected
+  mask/keep string appears in source before deriving the checklist.
+- [x] Verify 60 total clauses, 70 required mask-string checks and 35 keep checks;
+  per-sample clauses are 10/10/10/11/9/10. Replacement counts are not mask totals.
+- [x] Prepare reports/PHONE_LOCAL_MASKING_20261125.md with exact source hashes,
+  source links, checklist and first-result reporting template. No model run.
+- [ ] Run unchanged NDA text on the physical phone, then remaining fixtures.
+
+The built-in four-clause smoke result is separate from all six pending fixtures.
+Stop at local preview; retain partial/failure observations, no automatic retry.
+
+
+## NDA physical-phone score and mirroring setup — November 25, 2026
+
+- [x] User explicitly authorized iPhone Mirroring for Clause Guard and test files,
+  completed Apple setup/authentication; notification forwarding declined and
+  future sessions set to Ask Every Time.
+- [x] Prepare exact six-fixture protocol; existing source samples match #60.
+- [x] Reject malformed automation transfers BEFORE inference (wrong clause count);
+  transfer exact source via TextEdit Copy, focused mirrored field and Paste.
+- [x] NDA: one local run after confirming 10 input clauses; 8 replacements,
+  21,006 ms; visually score mask 9/9 and keep 5/5 across complete c1–c10 preview.
+- [x] Preserve two classification disagreements: c2 and c7 confidentiality vs
+  expected other and liability/other respectively. No prompt/fixture change.
+- [x] Leave cloud approval unpressed; keep private config/signing out of uploads.
+- [ ] Owner review of the two NDA classification expectations.
+- [ ] Finish freelance local run and remaining four fixture scores.
+
+No app source/dependency changes or new cloud model calls. Current native result
+comes from the same signed app installed earlier. Coverage inference/limitations
+and exact checklists are in reports/PHONE_LOCAL_MASKING_20261125.md.
+
+
+## Physical masking matrix checkpoint and liveness priority — November 25, 2026
+
+- [x] Complete first local-only runs for NDA/freelance/lease/offer/note: 50 clauses,
+  62/62 required mask checks and 27/27 keep checks pass by direct mirrored UI review.
+- [x] Preserve 7 classification disagreements (43/50 fixture labels match).
+- [x] SaaS input verified 10 clauses and model ready; first actual run stalls at
+  reading clause 2 with no completed preview. Keep remaining 8 mask/8 keep unscored.
+- [x] Record all timings, review states, additional redactions and limitations in
+  reports/PHONE_LOCAL_MASKING_20261125.md; save screenshots locally.
+- [ ] Fix unbounded native raw-read wait, prove with a never-settling-plugin test,
+  then perform one separately recorded candidate recovery check.
+- [ ] Resolve classification findings with engine/native owners; no fixture edits.
+
+Next priority changed from more model scoring to local-read liveness. Original
+failed SaaS evidence must remain; no automatic model retry or cloud approval.
+Private/local signing project changes are preserved and excluded from publishing.
+
+
+## Native local-read deadline candidate — November 27, 2026
+
+- [x] Inspect latest #17/#60/#61 comments and refreshed remote refs; Aarush's
+  #17 cancellation review confirms JS must enforce the caller limit. No owner
+  code change accompanied that review. Preserve the five phone passes and SaaS stall.
+- [x] Add a 30-second deadline per NativeBridge.onDevice call and a shared raw-read
+  fence retained until actual native settlement, including after caller timeout.
+- [x] Stop further model reads in the affected masking batch after timeout/busy;
+  late native completion cannot resume that batch or mutate its finished preview.
+- [x] Seven regressions cover never-settling, late, overlap, status race, normal,
+  rejected/malformed/synchronous failure, and actual engine review-required fallback.
+- [x] Original bridge fails deadline regression; original engine fails late-answer
+  batch regression. Fixed source: 461 web + 185 engine tests (646), core/engine/web
+  typechecks, production build and diff whitespace check pass. Existing bundle-size
+  advisory remains. Fake timers leave IndexedDB's setImmediate real.
+- [x] Publish source/tests to the separate candidate branch; fetched 054c222
+  matches all three tested code files. Final complete-tree verification is recorded
+  in the pull request after this documentation batch.
+- [x] Publish #67 at 03371e1; complete fetched tree matches tested local commits.
+- [x] Signed candidate build/install/launch and one separately recorded physical
+  iPhone SaaS run after fresh no-cost/App Check checks: 20,463 ms, 9 replacements,
+  every clause read, required mask 8/8 and keep 8/8. No timeout observed.
+- [ ] Aarush/Likhil review requested on #67; resolve four new SaaS type mismatches
+  alongside the original seven. No automatic rerun.
+
+This bounds the JS caller, not Foundation Models execution or cancellation. A
+never-settling native read remains fenced; status reports unavailable and patterns
+remain available. No Swift/Kotlin, dependencies, private config or personal signing
+changes. Approval, leak checks, analysis validation and native chat gates remain.
+
+Main adoption update: owner merged #50 on November 26; origin/main is now
+1ac26a957587ab214d76b7613096bb3935d0f3a2. Its complete tree matches the previously
+prepared accdd41 candidate. The old pending-#50 statements above are historical.
+Actual-main six-sample content and Hosting acceptance (#30) are now independent
+next work after current no-cost/App Check readiness verification. #60/#61 native
+adoption remains separate; this candidate stays stacked on #61/5f340f7.
+No new cloud/model call, deployment, billing, API, IAM or attestation change.
+
+
+## SaaS recovery outcome and next independent gate — November 27, 2026
+
+Candidate #67's one phone run completed with review-required local masking.
+See the separate increment in reports/PHONE_LOCAL_MASKING_20261125.md for all
+checks and limits. Original stalled first run remains unchanged and unscored.
+Native cancellation and same-revision broader content quality remain unproven.
+No cloud approval, deployment, billing, permissions or release attestation change.
+Next independent step: freeze owner-merged main 1ac26a9 for #30's web acceptance,
+verify current model/no-cost/quota/App Check configuration before provider use,
+then run bounded six-fixture content/source/restoration checks and only release
+the verified main through the existing no-billing Hosting path. Native #67 owner
+review/adoption and Android physical-model readiness remain separate tracks.

@@ -13,6 +13,7 @@ import { purgeExpiredVaults, useExternalKey } from '@clause-guard/privacy-engine
 import { NativeBridge, nativeVaultKey } from './nativeBridge';
 import { WebBridge } from './webBridge';
 import { CloudChatBridge } from './cloudChat';
+import { followThemeForSystemBars } from './nativeSystemBars';
 
 function start(): ReactNode {
   try {
@@ -22,6 +23,7 @@ function start(): ReactNode {
     if (native) useExternalKey(nativeVaultKey);
     // Vaults from earlier visits can't be read again, so their real values are deleted once they expire.
     void purgeExpiredVaults().catch(() => undefined);
+    if (native) followThemeForSystemBars();
     const ai = native ? undefined : initAI();
     const bridge = ai ? new WebBridge(ai) : new NativeBridge();
     const chatBridge = ai ? new CloudChatBridge(ai) : undefined;
