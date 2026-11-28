@@ -294,13 +294,12 @@ describe('mask', () => {
     expect(result.needsReview).toBe(false);
   });
 
-  it('does not mask or flag the title of another agreement without a model', async () => {
-    const texts = ["You must sign the Company's standard Proprietary Information and Inventions Agreement before your first day."];
-    const result = await mask('doc-title', texts.map((text, index) => ({ id: `c${index + 1}`, index, text })), fakeBridge([]));
+  it('masks a private name inside the title of another document without a model', async () => {
+    const texts = ['Sign the standard Northwind Inventions Agreement before your first day.'];
+    const result = await mask('doc-named-title', texts.map((text, index) => ({ id: `c${index + 1}`, index, text })), fakeBridge([], { status: 'unavailable' }));
     if (!result.ok) throw new Error(JSON.stringify(result.leaks));
 
-    expect(result.clauses[0]!.text).toBe(texts[0]);
-    expect(result.needsReview).toBe(false);
+    expect(result.clauses[0]!.text).not.toContain('Northwind');
   });
 
   it('labels each masked clause with the type the on-device model gives it, in one call per clause', async () => {
