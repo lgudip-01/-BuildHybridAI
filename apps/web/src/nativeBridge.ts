@@ -1,7 +1,7 @@
 import { assertApproved } from './approvalGuard';
 import { Capacitor, registerPlugin } from '@capacitor/core';
 import type { AiBridge, AnalyzeResult, ApprovedBatch, OnDeviceStatus } from '@clause-guard/core/types';
-import { analyzeApprovedNative, type AnalysisPlugin } from './nativeAnalyzer';
+import { AnalysisTimeout, analyzeApprovedNative, type AnalysisPlugin, type ClauseResponse } from './nativeAnalyzer';
 import { ScanError, scannedText, type ScanPage } from './scanText';
 
 /** Native plugin implemented in Kotlin (Android) and Swift (iOS): apps/mobile/plugins/clause-guard-ai. */
@@ -26,9 +26,12 @@ interface ClauseGuardAIPlugin extends AnalysisPlugin {
 const Native = registerPlugin<ClauseGuardAIPlugin>('ClauseGuardAI');
 
 const LOCAL_READ_DEADLINE_MS = 30_000;
+// Slack on top of the native per-attempt timeouts before the caller gives up on an analysis call.
+const ANALYSIS_DEADLINE_GRACE_MS = 15_000;
 // The plugin is shared across bridge instances. Keep the fence until the native
 // request actually settles: a caller timeout does not cancel Apple/Nano work.
-let pendingLocalRead: Promise<{ text: string }> | undefined;
+// An abandoned analysis call that may be on the on-device model holds it too.
+let pendingLocalRead: Promise<unknown> | undefined;
 
 class LocalReadUnavailable extends Error {
   constructor(readonly code: 'local_read_timeout' | 'local_read_busy') {
@@ -68,6 +71,40 @@ export async function scanContract(): Promise<string | null> {
   }
   return scannedText(Array.isArray(pages) ? pages : []);
 }
+
+/**
+ * The plugin's analyzeClause with a caller deadline. Native tries each allowed source with its own `timeoutMs`
+ * (cloud, then on-device), so the caller waits for every attempt plus slack, and no longer.
+ */
+const boundedAnalysis: AnalysisPlugin = {
+  analyzeClause(request) {
+    if (pendingLocalRead) {
+      // A stuck on-device call still holds the model. Never queue analysis behind it.
+      if (request.pin === 'device') return Promise.reject(new LocalReadUnavailable('local_read_busy'));
+      request = { ...request, allowDeviceFallback: false };
+    }
+    const fallback = request.pin === null && request.allowDeviceFallback;
+    const mayUseDevice = request.pin === 'device' || fallback;
+    let call: Promise<ClauseResponse>;
+    try {
+      call = Native.analyzeClause(request);
+    } catch (error) {
+      return Promise.reject(error);
+    }
+    return new Promise<ClauseResponse>((resolve, reject) => {
+      const timer = setTimeout(() => {
+        // The abandoned call may still be on the on-device model: fence local reads until it settles.
+        if (mayUseDevice && !pendingLocalRead) {
+          const fence = call.then(() => undefined, () => undefined);
+          pendingLocalRead = fence;
+          void fence.then(() => { if (pendingLocalRead === fence) pendingLocalRead = undefined; });
+        }
+        reject(new AnalysisTimeout());
+      }, (fallback ? 2 : 1) * request.timeoutMs + ANALYSIS_DEADLINE_GRACE_MS);
+      call.then(reply => { clearTimeout(timer); resolve(reply); }, error => { clearTimeout(timer); reject(error); });
+    });
+  },
+};
 
 /** AiBridge for the Android and iOS apps. Same contract as WebBridge, backed by the native plugin. */
 export class NativeBridge implements AiBridge {
@@ -109,6 +146,6 @@ export class NativeBridge implements AiBridge {
 
   /** PREFER_IN_CLOUD in effect: cloud first, then on-device when allowed. Approval is checked around every native call. */
   analyze(batch: ApprovedBatch): Promise<AnalyzeResult> {
-    return analyzeApprovedNative(Native, batch);
+    return analyzeApprovedNative(boundedAnalysis, batch);
   }
 }
