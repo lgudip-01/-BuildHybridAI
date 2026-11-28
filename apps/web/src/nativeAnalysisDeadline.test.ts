@@ -144,3 +144,50 @@ it('clears its timer on a normal answer or a native rejection', async () => {
   expect(outcome.failed).toMatchObject([{ clauseId: 'c2', reason: 'model_error' }]);
   expect(vi.getTimerCount()).toBe(0);
 });
+
+it('keeps abandoned analysis fenced when a different masking read settles first', async () => {
+  const { bridge, batch } = await setup();
+  const analysis = deferred<ReturnType<typeof answer>>();
+  const masking = deferred<{ text: string }>();
+  native.analyzeClause.mockReturnValueOnce(analysis.promise);
+  native.onDevice.mockReturnValueOnce(masking.promise);
+  const settled = vi.fn();
+  void bridge.analyze(batch).then(settled, settled);
+  await vi.advanceTimersByTimeAsync(100_000);
+  const read = bridge.onDevice('fictional text').catch(() => undefined);
+  await vi.advanceTimersByTimeAsync(35_000);
+  await read;
+  expect(settled).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ code: 'analysis_unavailable' }));
+  masking.resolve({ text: 'late local reply' });
+  await vi.advanceTimersByTimeAsync(0);
+  // Finishing one operation must not reveal the model while the abandoned analysis still runs.
+  await expect(bridge.onDeviceStatus()).resolves.toBe('unavailable');
+  await expect(bridge.onDevice('another fictional read')).rejects.toMatchObject({ code: 'local_read_busy' });
+  expect(native.onDevice).toHaveBeenCalledTimes(1);
+  analysis.resolve(answer({ input: JSON.stringify({ id: 'c1' }) }));
+  await vi.advanceTimersByTimeAsync(0);
+  await expect(bridge.onDeviceStatus()).resolves.toBe('available');
+  expect(settled).toHaveBeenCalledTimes(1);
+});
+
+it('keeps every already-dispatched fallback analysis fenced until the last one settles', async () => {
+  const { bridge, batch } = await setup();
+  const { NativeBridge } = await import('./nativeBridge');
+  const first = deferred<ReturnType<typeof answer>>(), second = deferred<ReturnType<typeof answer>>();
+  native.analyzeClause.mockReturnValueOnce(first.promise).mockReturnValueOnce(second.promise);
+  const settled = vi.fn();
+  void bridge.analyze(batch).then(settled, settled);
+  void new NativeBridge().analyze(batch).then(settled, settled);
+  await vi.advanceTimersByTimeAsync(135_000);
+  expect(settled).toHaveBeenCalledTimes(2);
+  expect(native.analyzeClause).toHaveBeenCalledTimes(2);
+  first.resolve(answer({ input: JSON.stringify({ id: 'c1' }) }));
+  await vi.advanceTimersByTimeAsync(0);
+  await expect(bridge.onDeviceStatus()).resolves.toBe('unavailable');
+  await expect(bridge.onDevice('fictional text')).rejects.toMatchObject({ code: 'local_read_busy' });
+  expect(native.onDevice).not.toHaveBeenCalled();
+  second.reject(new Error('late native failure'));
+  await vi.advanceTimersByTimeAsync(0);
+  await expect(bridge.onDeviceStatus()).resolves.toBe('available');
+  expect(settled).toHaveBeenCalledTimes(2);
+});
