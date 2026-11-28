@@ -1729,3 +1729,23 @@ scaffold dependencies remain tracked separately.
 Consolidated main adoption PR: https://github.com/lgudip-01/-BuildHybridAI/pull/50 .
 This is a reviewable web candidate, not a main merge or mobile release. The
 complete earlier stacked history is preserved; no local/remote ref was reset.
+
+
+## Current-main cloud follow-up to #72 — November 28, 2026
+
+- [x] Refresh main at 7aa3b63: #64/#65/#66 merged; unsafe blanket document-title
+  exemption removed after #70 counterexamples. Preserve the email-domain fix.
+- [x] Frozen isolated main: 586 tests, three typechecks, nine Firebase checks and
+  configured build. Fresh Spark/no-billing, enforced App Check, pricing/quota
+  checks; existing localhost attestation passed with no new token registration.
+- [x] One reviewed batch per public fixture: 60/60 cloud, 70/70 masked/restored
+  fixture strings, 35/35 keep checks, no placeholders/drafts/failures. 59/60 types;
+  freelance ownership remains payment. Offer still requires review. Content
+  defects preserved; no inference retries or deployment.
+- [x] Record full public-fictional receipts in reports/main-cloud-20261128.json
+  and MAIN_CLOUD_CHECK_20261128.md. Hosting confirmed older than current main.
+- [ ] Main-based #69/#70/#71 adoption candidate, incorporating new main safety
+  and vault/review work, followed by owner review and accepted-revision checks.
+- [ ] Corrected-main content/Hosting gate; native/Android/attestation/camera/chat
+  and submission remain separate. #67 SaaS candidate already ran once locally;
+  main adoption and actual phone cloud checks remain unverified.
