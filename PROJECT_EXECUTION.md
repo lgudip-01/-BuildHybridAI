@@ -2336,3 +2336,20 @@ implementation. Paid iOS release attestation remains excluded by standing policy
 
 Details: INTEGRATION_READINESS_20261129.md in #81. Seven delivery packages still
 remain until their gates close; step 1's independent preparation is complete.
+
+## Independent scanner-quality preparation — November 29, 2026
+
+- [x] Owner adoption still pending; user requested the next independent step.
+  Preserve first phone outcomes and inspect existing #77 fixes before changes.
+- [x] Synthetic compressed-spacing regression fails old scanner source (one
+  closing group vs four); preserve failure, not an exact-phone-box replay.
+- [x] Conservative spacing/width/termination/form cue retains text and wrapping;
+  six added controls, 29 scanner tests / 680 branch tests pass, three types/build.
+- [x] Clean application to combined candidate bb59045: 751 tests, three types,
+  build, Firebase/engine-integration/privacy checks pass. #77 existing generic-
+  reference and classification-policy work retained; no duplicate model change.
+- [ ] Accepted-source owner adoption and physical OCR/content verification still
+  open; original eight-clause offer and classification/overmasking failures remain.
+  No model/cloud/device run, native build, billing/access or deployment change.
+
+Details and exact synthetic/physical evidence limits: SCAN_PARAGRAPH_QUALITY_20261129.md.

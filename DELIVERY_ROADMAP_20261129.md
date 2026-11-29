@@ -49,12 +49,15 @@ A step closes only when its acceptance checks pass; failures stay recorded.
 Owner: repository/native owners for adoption; our review and conflict checks.
 
 ### 2. Close demonstrated content and scanner quality gaps
-- [ ] Reconcile #77's existing generic-agreement protection and clause-type-v2
-  against the recorded phone failures; do not reimplement corrected older code.
-- [ ] Fix/test remaining OCR paragraph grouping with captured-input provenance;
-  preserve the offer-letter 8-vs-11 first result and all original type failures.
-- [ ] Recheck unsafe-title/name counterexamples; retain strict masking, ambiguity,
-  approval and output validation. No retry-until-green or universal accuracy claim.
+- [x] Reconcile #77's generic-agreement protection and clause-type-v2; its existing
+  regressions pass in the combined candidate. Actual phone behavior is still open.
+- [x] Supply conservative scanner paragraph cue with a synthetic failing control;
+  original phone boxes unavailable, so no exact-photo replay or repair claim.
+  680 branch tests / 751 combined tests, typechecks/build and privacy checks pass.
+- [x] Existing private-title/name counterexamples and approval/output checks pass;
+  no weakened privacy or model retries. Preserve original physical failures.
+- [ ] Verify actual accepted-revision phone segmentation/content after adoption;
+  original offer 8-vs-11 result, overmasking and type errors remain first evidence.
 Owner: our cloud/privacy integration; coordinate engine/native-owned changes.
 
 ### 3. Accept the final web cloud and chat path
