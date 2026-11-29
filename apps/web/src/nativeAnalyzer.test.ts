@@ -37,6 +37,18 @@ function sourceBatch(text: string): ApprovedBatch {
   return value;
 }
 
+it.each(['cloud', 'device'] as const)('rejects a routing/account reversal in actual native response validation: %s', source => {
+  const p = plugin(reply('c1', source, answer('c1', {
+    explanation:'Wire using routing [ACCOUNT_2] and account [ACCOUNT_1].', questions:[],
+  })));
+  return analyzeApprovedNative(p, sourceBatch('Wire to routing [ACCOUNT_1], account [ACCOUNT_2].')).then(result => {
+    expect(result.results).toEqual([]);
+    expect(result.failed).toMatchObject([{reason:'invalid_response', detail:expect.stringContaining('routing and account')}]);
+    expect(result.ranOn).toBe(source);
+    expect(p.analyzeClause).toHaveBeenCalledTimes(1);
+  });
+});
+
 const boundedCases = [
   { kind: 'signatory', text: 'By: [PERSON_1]\nTitle: CEO',
     review: sourceQuotedSignatoryReview, questions: SIGNATORY_REVIEW_QUESTIONS },

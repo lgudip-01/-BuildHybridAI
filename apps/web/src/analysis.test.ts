@@ -38,6 +38,46 @@ function output(id = 'c1', source = 'in_cloud', data: unknown = answer(id)) {
   return { response: { inferenceSource: source, text: () => JSON.stringify(data) } };
 }
 
+describe('captured offline payment-reference role error', () => {
+  const clause = "[PARTY_A]'s payment of [AMOUNT_1] is due to [PARTY_B] at [EMAIL_1] within 30 days. Wire to routing [ACCOUNT_1], account [ACCOUNT_2].";
+  // Restored first-run wording is retained in the offline report. Only its
+  // fictional values are replaced by their original approved source tokens here.
+  const captured = 'The clause specifies that [PARTY_A] must pay [AMOUNT_1] to [PARTY_B] via wire transfer within 30 days. The wire transfer should be sent to [ACCOUNT_1] routing [ACCOUNT_2] and payable to [ACCOUNT_2].';
+  it.each(['in_cloud', 'on_device'])('rejects the captured contradiction without changing its confirmed source: %s', async source => {
+    mocks.generate.mockResolvedValueOnce(output('c1', source, {...answer(), explanation:captured, questions:[]}));
+    const result = await new WebBridge(ai).analyze(batch(1, clause));
+    expect(result.results).toEqual([]);
+    expect(result.failed).toMatchObject([{reason:'invalid_response', detail:expect.stringContaining('routing and account')}]);
+    expect(result.ranOn).toBe(source === 'in_cloud' ? 'cloud' : 'device');
+    expect(mocks.generate).toHaveBeenCalledTimes(1);
+  });
+  it.each(['explanation', 'redline', 'questions'] as const)('rejects explicit reversal in %s', field => {
+    const text = 'Use routing number [ACCOUNT_2] and account number [ACCOUNT_1].';
+    const data = {...answer(), explanation:'Payment details are supplied.', questions:[], [field]:field === 'questions' ? [text] : text};
+    expect(() => validateExplanationGrounding(data, clause as CleanText)).toThrow('routing and account');
+  });
+  it.each([
+    'Wire to routing number [ACCOUNT_1] and bank account [ACCOUNT_2].',
+    'The account number is [ACCOUNT_2]; the routing number is [ACCOUNT_1].',
+    'Can we confirm routing [ACCOUNT_1] and account [ACCOUNT_2] before sending?',
+    'Use account [ACCOUNT_2], not routing [ACCOUNT_2].',
+  ])('preserves a role-consistent review or explicit negated comparison: %s', explanation => {
+    expect(() => validateExplanationGrounding({...answer(), explanation, questions:[]}, clause as CleanText)).not.toThrow();
+  });
+  it('derives roles from the source rather than token suffixes', () => {
+    const source = 'Wire to routing [ACCOUNT_9], account [ACCOUNT_3].' as CleanText;
+    expect(() => validateExplanationGrounding({...answer(), explanation:'Use routing [ACCOUNT_9] and account [ACCOUNT_3].', questions:[]}, source)).not.toThrow();
+    expect(() => validateExplanationGrounding({...answer(), explanation:'Use routing [ACCOUNT_3].', questions:[]}, source)).toThrow('routing and account');
+  });
+  it.each([
+    'Wire to account [ACCOUNT_1].',
+    'Routing/account information: [ACCOUNT_1], [ACCOUNT_2].',
+    'Routing [ACCOUNT_1] and account [ACCOUNT_1].',
+  ])('does not infer distinct roles from incomplete or ambiguous source wording: %s', source => {
+    expect(() => validateExplanationGrounding({...answer(), explanation:'Confirm the routing [ACCOUNT_1].', questions:[]}, source as CleanText)).not.toThrow();
+  });
+});
+
 describe('question grounding of captured main acceptance failures', () => {
   const cases = [
     // Actual current-main #74 outputs, preserved before adoption; no model rerun.
