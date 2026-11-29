@@ -94,8 +94,12 @@ const boundedAnalysis: AnalysisPlugin = {
     return new Promise<ClauseResponse>((resolve, reject) => {
       const timer = setTimeout(() => {
         // The abandoned call may still be on the on-device model: fence local reads until it settles.
-        if (mayUseDevice && !pendingLocalRead) {
-          const fence = call.then(() => undefined, () => undefined);
+        if (mayUseDevice) {
+          // Another read or abandoned analysis may already own the fence.
+          // Keep both: settling the earlier operation must not expose a model
+          // still occupied by this abandoned call. Rejections release it too.
+          const outstanding = pendingLocalRead ? [pendingLocalRead, call] : [call];
+          const fence = Promise.allSettled(outstanding).then(() => undefined);
           pendingLocalRead = fence;
           void fence.then(() => { if (pendingLocalRead === fence) pendingLocalRead = undefined; });
         }
