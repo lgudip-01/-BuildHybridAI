@@ -50,6 +50,44 @@ const model: ModelEntity[] = [
 const SENSITIVE = ['Acme', 'Dana', 'Reyes', 'January 1, 2026', '$12,500', 'dana@reyes.dev'];
 
 describe('mask', () => {
+  for (const available of [true, false]) {
+    it.each([
+      "You must sign\nthe Company's standard Proprietary Information and Inventions Agreement before your first day.",
+      "You must sign the Company's standard\nProprietary Information and Inventions Agreement before your first day.",
+      "You must sign the Company's standard Proprietary Information\r\nand Inventions Agreement before your first day.",
+      "🧾 Keep this opening.\r\n\r\nYou must sign\r\nthe Company's standard Proprietary Information\r\nand Inventions Agreement before your first day.",
+    ])(`preserves wrapped generic document references (model available: ${available}): %s`, async text => {
+      const result = await mask(crypto.randomUUID(), [{ id: 'c1', index: 0, text }], fakeBridge([], {
+        status: available ? 'available' : 'unavailable',
+        answer: JSON.stringify({ type: 'other', entities: [
+          { text: 'Proprietary Information and Inventions Agreement', kind: 'organization', party: false },
+        ] }),
+      }));
+      expect(result.ok).toBe(true);
+      if (!result.ok) throw new Error('Expected reviewable preview');
+      expect(result.clauses[0]!.text).toBe(text);
+      expect(result.ledger).toEqual([]);
+    });
+
+    it.each([
+      'Sign the standard Northwind Inventions\nAgreement before your first day.',
+      'Sign the standard Proprietary Information\nand Inventions Agreement LLC ("PIIA"). PIIA signs.',
+      'Sign the standard Proprietary Information\nand Inventions Agreement ("PIIA"). PIIA signs.',
+    ])(`keeps wrapped private document/company names masked (model available: ${available}): %s`, async text => {
+      const result = await mask(crypto.randomUUID(), [{ id: 'c1', index: 0, text }], fakeBridge([], {
+        status: available ? 'available' : 'unavailable',
+        answer: JSON.stringify({ type: 'other', entities: [
+          { text: 'Northwind Inventions Agreement', kind: 'organization', party: false },
+          { text: 'Proprietary Information and Inventions Agreement LLC', kind: 'organization', party: true },
+        ] }),
+      }));
+      expect(result.ok).toBe(true);
+      if (!result.ok) throw new Error('Expected private masking');
+      expect(result.clauses[0]!.text).not.toMatch(/Northwind|Proprietary|PIIA/);
+      expect(result.ledger.length).toBeGreaterThan(0);
+    });
+  }
+
   it.each([true, false])('keeps descriptive document references in the real preview (model available: %s)', async available => {
     const text = 'The parties evaluate a joint venture (the "Purpose"). Use information for the Purpose only. ' +
       'You must sign the Company\'s standard Proprietary Information and Inventions Agreement before your first day.';
