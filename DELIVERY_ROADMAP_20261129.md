@@ -75,12 +75,19 @@ Owner: repository/native owners for adoption; our review and conflict checks.
 Owner: our cloud/privacy integration; coordinate engine/native-owned changes.
 
 ### 3. Accept the final web cloud and chat path
-- [ ] Reverify actual no-cost/billing/quota/App Check prerequisites before inference.
-- [ ] One bounded six-sample matrix on accepted source: source-confirmed results,
-  content, masking, restoration, unknown placeholders, stale/reused approvals.
-- [ ] Actual chat answers with local question preview/approval, privacy/citations,
-  reset/stale handling; verify offline/error behavior and source labels.
-Owner: us. Depends on steps 1–2, existing free quota and working attestation.
+- [x] Reverified Nov 29: Spark/no linked billing, free model quota/pricing, existing
+  localhost App Check passes; enforcement unchanged. See DESKTOP_ACCEPTANCE_20261129.md.
+- [x] Accepted-main desktop matrix: 60/60 cloud clauses, 70/70 masked/restored
+  values, 35/35 terms retained, 60/60 local type labels. No failures, unresolved
+  tokens or generated drafts. Runtime validation/stale-approval unit evidence
+  remains separate from the actual model run; content limitations recorded.
+- [x] Three real diagnostic chat calls: rent/c5, deposit/c6 with masked history,
+  insurance insufficient_context. All HTTP 200; raw fixture values absent from
+  observed generation bodies. Question edit and document reset clear authority.
+- [ ] Product-flow/citation navigation and genuine offline/error/source checks.
+  Native Chrome controls currently find no window; no offline pass claimed.
+Owner: us. Desktop work prioritized by user while phone away; physical step 2 remains open.
+Product/release acceptance still depends on its own gates and working attestation.
 
 ### 4. Publish and verify the web demo
 - [ ] Deploy only the accepted, content-approved build through verified no-billing
@@ -138,3 +145,13 @@ wrapped generic captions and clause types on the actual iPhone. Preserve first
 failures; do not relabel synthetic regressions as repaired physical outcomes.
 Android readiness and accepted-revision cloud/device runs remain dependencies.
 Tests alone do not justify a percentage or completion date.
+
+
+## Desktop acceptance increment — November 29
+
+User prioritized independent desktop work while the phone was away. Step 3's
+six-fixture cloud matrix and three real chat requests are complete with the
+bounded results above. Step 3 stays open for product/offline/error verification;
+step 2 and phone gates remain open. Six overall delivery packages still remain,
+with substantial desktop acceptance now recorded. Next independent work is the
+product-flow/citation/offline gate, followed by Hosting only after its prerequisites.

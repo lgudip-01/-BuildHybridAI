@@ -2534,3 +2534,22 @@ Exact changes, failure provenance and limits: OCR_GENERIC_REFERENCE_20261129.md.
   historical. No new cloud/device run, deployment, billing/access or paid service.
 - [ ] Next: step 2 physical accepted-source OCR/content verification. Preserve
   original offer segmentation/type/generic-title failures and unscored NDA.
+
+
+## Accepted-main desktop cloud/chat increment — November 29, 2026
+
+- [x] User prioritizes desktop while phone away; freeze main 176722c and preserve
+  original checkouts. Verify current Spark/no linked billing/free quota/pricing,
+  enforced App Check and existing localhost registration before any inference.
+- [x] One approved batch per public fixture: 60/60 cloud clauses, 70/70 values
+  masked/restored, 35/35 kept terms, 60/60 local types; no failed clauses, unresolved
+  tokens or generated redlines. Preserve per-clause context/content limitations.
+- [x] Three actual chat requests: rent and deposit correctly restored/cited;
+  insurance insufficient_context. Body-only observer confirms masked history and
+  absence of raw lease fixture strings. Edits/reset clear preview/history.
+- [x] Configured production build passes; no runtime/prompt changes during checks.
+- [ ] Product citation navigation and true offline/error acceptance remain open.
+  Native Chrome controls find no window; no pretend offline result. Physical OCR
+  and Hosting remain separate. No deployment, billing, permissions or paid service.
+
+Full evidence, scope and next gates: DESKTOP_ACCEPTANCE_20261129.md.
