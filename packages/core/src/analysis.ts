@@ -30,7 +30,7 @@ export const ANALYSIS_REVIEW_RULES = 'Review from a neutral perspective when the
   'If a revision depends on the represented party or an unagreed commercial choice, leave redline empty and ask a neutral question about that choice. ' +
   'Do not present a clause-level omission as an established omission from the entire agreement.';
 
-export const GROUNDING_POLICY_VERSION = 'explanation-grounding-v5';
+export const GROUNDING_POLICY_VERSION = 'explanation-grounding-v6';
 export const QUESTION_GROUNDING_POLICY_VERSION = 'question-grounding-v1';
 export const QUESTION_GROUNDING_RULES = 'Questions must preserve the source facts and must not imply that a stated term is missing. ' +
   'Ask zero questions when no material uncertainty is supported; do not fill a question quota for headings or salutations. ' +
@@ -218,12 +218,43 @@ export function validateSourceQuotedSignatoryReview(analysis: Analysis, expected
   }
 }
 
+/** Explicit adjacent labels only: token numbers never imply financial roles. */
+function accountReferenceRoles(text: string): { routing: Set<string>; account: Set<string> } {
+  const roles = { routing: new Set<string>(), account: new Set<string>() };
+  const labels = /\b(routing|account)(?:\s+(?:number|no\.?))?\s*(?:(?:[:=#]|is)\s*)?(\[ACCOUNT_[A-Z0-9]+\])/gi;
+  for (const match of text.matchAll(labels)) {
+    const before = text.slice(0, match.index);
+    // A negated comparison is not an affirmative assignment of the reference.
+    if (/\b(?:(?:not|never|avoid)(?:\s+(?:use|using|the|a|an|as|number)){0,4}|rather than|instead of)\s*$/i.test(before)) continue;
+    roles[match[1]!.toLowerCase() as 'routing' | 'account'].add(match[2]!.toUpperCase());
+  }
+  return roles;
+}
+
+/** Narrow contradiction guard for the captured wire-instruction error, not
+ * general financial entailment, account ownership or payment authorization. */
+function validateAccountReferenceRoles(analysis: Analysis, source: CleanText): void {
+  const expected = accountReferenceRoles(source);
+  if (!expected.routing.size || !expected.account.size ||
+      [...expected.routing].some(token => expected.account.has(token))) return;
+  for (const field of [analysis.explanation, analysis.redline, ...analysis.questions]) {
+    const actual = accountReferenceRoles(field);
+    if ([...actual.routing].some(token => expected.account.has(token)) ||
+        [...actual.account].some(token => expected.routing.has(token))) {
+      const error = new AnalysisValidationError('invalid_response');
+      error.message = 'The review assigned routing and account references to contradictory roles. Review the source wording.';
+      throw error;
+    }
+  }
+}
+
 /** Narrow lexical guards for observed overclaims, not entailment verification.
  * Questions may ask about unknown terms; they do not establish facts in an explanation.
  * Call after validateAnalysis, so unsupported output cannot hide bad JSON/tokens.
  */
 export function validateExplanationGrounding(analysis: Analysis, source: CleanText): void {
   validateQuestionGrounding(analysis.questions, source);
+  validateAccountReferenceRoles(analysis, source);
   // A notice address plus a phone contact does not establish that every
   // communication must be by telephone. Narrow replay triage, not a general
   // interpretation of notice delivery rules or the imperative "Call".
