@@ -2229,6 +2229,22 @@ then run bounded six-fixture content/source/restoration checks and only release
 the verified main through the existing no-billing Hosting path. Native #67 owner
 review/adoption and Android physical-model readiness remain separate tracks.
 
+## Signing gap correction and integration readiness — November 29, 2026
+
+- [x] Re-read current #75–#80 heads/replies; main unchanged, branches unmerged.
+- [x] Reproduce #79 partial-input bypass using actual Groovy configuration;
+  password-only originally returns UNSIGNED. Preserve failing first control.
+- [x] Require all four inputs whenever any signing value is supplied. 22 actual-
+  source cases pass; four signing hygiene and five scanner checks pass.
+- [x] Combined #75/#76/#78/#77/#80/#79 + correction trial at 413cbdb: 745 tests,
+  three typechecks, production build, Firebase/engine/native guards pass.
+- [x] Actual combined iOS Debug simulator build succeeds without signing; all 63
+  web assets match the compiled bundle, logging none. No runtime provider call.
+- [ ] Owner review/adoption and accepted-main freeze: step 1 remains open until
+  these checks are complete. Android SDK/build and physical release gates remain
+  separate. No key, billing, provider, enforcement or deployment change.
+
+Evidence, exact refs, limits and landing guidance: INTEGRATION_READINESS_20261129.md.
 
 ## Native adoption/deadline review — November 28, 2026
 
