@@ -10,3 +10,7 @@ ios/App/build/
 *.apk
 local.properties
 .idea/
+# Release signing: the keystore and its passwords never enter git (see android/keystore.properties.example).
+**/keystore.properties
+*.jks
+*.keystore

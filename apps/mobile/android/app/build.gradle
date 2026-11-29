@@ -1,5 +1,35 @@
 apply plugin: 'com.android.application'
 
+// Release signing (#72 item 5). The keystore and its passwords never enter git: they come from
+// android/keystore.properties (git-ignored, see keystore.properties.example), and every value can come
+// from an environment variable instead. Without either, release builds stay unsigned as before.
+def keystorePropertiesFile = rootProject.file('keystore.properties')
+def keystoreProperties = new Properties()
+if (keystorePropertiesFile.exists()) {
+    keystorePropertiesFile.withInputStream { keystoreProperties.load(it) }
+}
+def signingValue = { String key, String env ->
+    def value = System.getenv(env) ?: keystoreProperties.getProperty(key)
+    return value?.trim() ? value.trim() : null
+}
+def releaseSigning = [
+    storeFile    : signingValue('storeFile', 'CLAUSE_GUARD_STORE_FILE'),
+    storePassword: signingValue('storePassword', 'CLAUSE_GUARD_STORE_PASSWORD'),
+    keyAlias     : signingValue('keyAlias', 'CLAUSE_GUARD_KEY_ALIAS'),
+    keyPassword  : signingValue('keyPassword', 'CLAUSE_GUARD_KEY_PASSWORD'),
+]
+def signRelease = releaseSigning.storeFile != null
+if (signRelease) {
+    // Name what is missing, never a value.
+    def missing = releaseSigning.findAll { it.value == null }.collect { it.key }
+    if (missing) {
+        throw new GradleException("Release signing is partly configured. Missing: ${missing.join(', ')}. Complete android/keystore.properties or remove it.")
+    }
+    if (!rootProject.file(releaseSigning.storeFile).isFile()) {
+        throw new GradleException('Release signing storeFile does not exist. Paths are absolute or relative to apps/mobile/android.')
+    }
+}
+
 android {
     namespace = "app.clauseguard"
     compileSdk = rootProject.ext.compileSdkVersion
@@ -16,10 +46,23 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    signingConfigs {
+        if (signRelease) {
+            release {
+                storeFile rootProject.file(releaseSigning.storeFile)
+                storePassword releaseSigning.storePassword
+                keyAlias releaseSigning.keyAlias
+                keyPassword releaseSigning.keyPassword
+            }
+        }
+    }
     buildTypes {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            if (signRelease) {
+                signingConfig signingConfigs.release
+            }
         }
     }
 }
