@@ -1,0 +1,1905 @@
+{
+  "date": "2026-11-28",
+  "revision": "7aa3b637f9651d0cd9705aa6f7f41d86fff2b79e",
+  "scope": "One reviewed batch per unchanged public fixture; existing diagnostic; no application retries. Runtime/privacy evidence; content gate remains open.",
+  "summary": [
+    {
+      "sample": "nda",
+      "validated": 10,
+      "maskChecks": 9,
+      "keepChecks": 5,
+      "restoredFixtureStrings": 9,
+      "needsReview": false,
+      "typeDisagreements": [],
+      "drafts": 0
+    },
+    {
+      "sample": "freelance",
+      "validated": 10,
+      "maskChecks": 15,
+      "keepChecks": 6,
+      "restoredFixtureStrings": 15,
+      "needsReview": false,
+      "typeDisagreements": [
+        {
+          "id": "c6",
+          "actual": "payment",
+          "expected": [
+            "ip"
+          ]
+        }
+      ],
+      "drafts": 0
+    },
+    {
+      "sample": "lease",
+      "validated": 10,
+      "maskChecks": 14,
+      "keepChecks": 5,
+      "restoredFixtureStrings": 14,
+      "needsReview": false,
+      "typeDisagreements": [],
+      "drafts": 0
+    },
+    {
+      "sample": "offer-letter",
+      "validated": 11,
+      "maskChecks": 10,
+      "keepChecks": 6,
+      "restoredFixtureStrings": 10,
+      "needsReview": true,
+      "typeDisagreements": [],
+      "drafts": 0
+    },
+    {
+      "sample": "promissory-note",
+      "validated": 9,
+      "maskChecks": 14,
+      "keepChecks": 5,
+      "restoredFixtureStrings": 14,
+      "needsReview": false,
+      "typeDisagreements": [],
+      "drafts": 0
+    },
+    {
+      "sample": "saas",
+      "validated": 10,
+      "maskChecks": 8,
+      "keepChecks": 8,
+      "restoredFixtureStrings": 8,
+      "needsReview": false,
+      "typeDisagreements": [],
+      "drafts": 0
+    }
+  ],
+  "captured": [
+    {
+      "preview": {
+        "sample": "nda",
+        "clauses": [
+          {
+            "id": "c1",
+            "text": "MUTUAL NON-DISCLOSURE AGREEMENT",
+            "type": "other"
+          },
+          {
+            "id": "c2",
+            "text": "This Mutual Non-Disclosure Agreement (the \"Agreement\") is entered into as of [DATE_1] by and between [PARTY_A], a Delaware corporation (\"[PARTY_A]\"), and [PARTY_B], a California limited liability company (\"[PARTY_B]\").",
+            "type": "other"
+          },
+          {
+            "id": "c3",
+            "text": "1. Purpose. The parties wish to evaluate a possible joint venture (the \"Purpose\"). Each party may disclose Confidential Information to the other for the Purpose only.",
+            "type": "confidentiality"
+          },
+          {
+            "id": "c4",
+            "text": "2. Obligations. The Receiving Party shall protect Confidential Information with at least the same degree of care it uses for its own, and no less than reasonable care. [PARTY_A]'s obligations survive for 3 years after termination.",
+            "type": "confidentiality"
+          },
+          {
+            "id": "c5",
+            "text": "3. Exclusions. Confidential Information does not include information that is or becomes public through no fault of the Receiving Party.",
+            "type": "confidentiality"
+          },
+          {
+            "id": "c6",
+            "text": "4. Notices. Notices to [PARTY_A] go to [PARTY_C], General Counsel, at [EMAIL_1] or [ADDRESS_1]. Notices to [PARTY_B] go to [PARTY_D] at [PHONE_1].",
+            "type": "other"
+          },
+          {
+            "id": "c7",
+            "text": "5. Remedies. A breach may cause irreparable harm, and the disclosing party may seek injunctive relief. [PARTY_B] acknowledges that damages alone may not be adequate.",
+            "type": "other"
+          },
+          {
+            "id": "c8",
+            "text": "6. Governing Law. This Agreement is governed by the laws of the State of Delaware.",
+            "type": "governing_law"
+          },
+          {
+            "id": "c9",
+            "text": "[PARTY_A]\nBy: [PARTY_C]\nTitle: General Counsel",
+            "type": "other"
+          },
+          {
+            "id": "c10",
+            "text": "[PARTY_B]\nBy: [PARTY_D]\nTitle: Chief Executive Officer",
+            "type": "other"
+          }
+        ],
+        "ledger": [
+          {
+            "placeholder": "[DATE_1]",
+            "kind": "DATE",
+            "clauseIds": [
+              "c2"
+            ]
+          },
+          {
+            "placeholder": "[PARTY_A]",
+            "kind": "PARTY",
+            "clauseIds": [
+              "c2",
+              "c4",
+              "c6",
+              "c9"
+            ]
+          },
+          {
+            "placeholder": "[PARTY_B]",
+            "kind": "PARTY",
+            "clauseIds": [
+              "c2",
+              "c6",
+              "c7",
+              "c10"
+            ]
+          },
+          {
+            "placeholder": "[PARTY_C]",
+            "kind": "PARTY",
+            "clauseIds": [
+              "c6",
+              "c9"
+            ]
+          },
+          {
+            "placeholder": "[EMAIL_1]",
+            "kind": "EMAIL",
+            "clauseIds": [
+              "c6"
+            ]
+          },
+          {
+            "placeholder": "[ADDRESS_1]",
+            "kind": "ADDRESS",
+            "clauseIds": [
+              "c6"
+            ]
+          },
+          {
+            "placeholder": "[PARTY_D]",
+            "kind": "PARTY",
+            "clauseIds": [
+              "c6",
+              "c10"
+            ]
+          },
+          {
+            "placeholder": "[PHONE_1]",
+            "kind": "PHONE",
+            "clauseIds": [
+              "c6"
+            ]
+          }
+        ],
+        "needsReview": false
+      },
+      "result": {
+        "status": "SAMPLE_ROUNDTRIP_COMPLETED",
+        "sample": "nda",
+        "ranOn": "cloud",
+        "totalClauses": 10,
+        "succeeded": 10,
+        "failed": [],
+        "restored": [
+          {
+            "clauseId": "c1",
+            "risk": "low",
+            "explanation": "The supplied text serves as the title for a mutual non-disclosure agreement.",
+            "redline": "",
+            "questions": [
+              "What specific terms and obligations will be included in the body of the agreement?",
+              "What is the intended duration and governing law for the agreement?"
+            ]
+          },
+          {
+            "clauseId": "c2",
+            "risk": "low",
+            "explanation": "This introductory clause identifies the agreement as a mutual non-disclosure agreement entered into as of March 3, 2026 between Northwind Analytics, Inc., a Delaware corporation, and Bellhaven Robotics LLC, a California limited liability company.",
+            "redline": "",
+            "questions": [
+              "Are there any specific definitions or surviving obligations intended to apply to this agreement beyond standard mutual confidentiality terms?"
+            ]
+          },
+          {
+            "clauseId": "c3",
+            "risk": "low",
+            "explanation": "The parties state their purpose is to evaluate a possible joint venture and permit each party to disclose Confidential Information to the other solely for that purpose.",
+            "redline": "",
+            "questions": [
+              "What specific categories of information are included in the definition of Confidential Information?",
+              "What is the agreed duration for which the confidentiality obligations and use restrictions remain in effect?"
+            ]
+          },
+          {
+            "clauseId": "c4",
+            "risk": "medium",
+            "explanation": "The Receiving Party must protect Confidential Information using at least the same degree of care it uses for its own information, and no less than reasonable care. Northwind Analytics, Inc.'s obligations survive for 3 years after termination.",
+            "redline": "",
+            "questions": [
+              "Does the Receiving Party refer specifically to Northwind Analytics, Inc., or are there mutual obligations for both parties?",
+              "What specific termination events trigger the start of the 3-year survival period?"
+            ]
+          },
+          {
+            "clauseId": "c5",
+            "risk": "medium",
+            "explanation": "Confidential Information excludes information that is or becomes public through no fault of the Receiving Party.",
+            "redline": "",
+            "questions": [
+              "What specific standard or burden of proof is required to establish that the information became public through no fault of the Receiving Party?",
+              "Are there any other standard exclusions intended to apply to the definition of Confidential Information, such as independently developed or lawfully acquired information?"
+            ]
+          },
+          {
+            "clauseId": "c6",
+            "risk": "medium",
+            "explanation": "Section 4 specifies that notices to Northwind Analytics, Inc. are directed to Priya Raman, General Counsel, at legal@northwind-analytics.com or 1180 Harbor Boulevard, Suite 400, Oakland, CA 94607, while notices to Bellhaven Robotics LLC are directed to Mr. Tomas Lindqvist at (415) 555-0142.",
+            "redline": "",
+            "questions": [
+              "What postal address and email address should be used for sending notices to Bellhaven Robotics LLC?",
+              "Does Bellhaven Robotics LLC require notices to be sent to a specific contact person or department?"
+            ]
+          },
+          {
+            "clauseId": "c7",
+            "risk": "medium",
+            "explanation": "The clause states that a breach may cause irreparable harm allowing the disclosing party to seek injunctive relief, and Bellhaven Robotics LLC acknowledges that damages alone may not be adequate.",
+            "redline": "",
+            "questions": [
+              "Is this injunctive relief remedy intended to be mutual for both parties in the event of a breach?",
+              "What specific types of breaches or disclosures are intended to trigger this right to seek injunctive relief?"
+            ]
+          },
+          {
+            "clauseId": "c8",
+            "risk": "low",
+            "explanation": "This clause establishes that the agreement is governed by the laws of the State of Delaware.",
+            "redline": "",
+            "questions": [
+              "Is Delaware the mutually intended jurisdiction for governing law and dispute resolution?",
+              "Should the governing law clause also specify a particular venue or forum for legal proceedings?"
+            ]
+          },
+          {
+            "clauseId": "c9",
+            "risk": "low",
+            "explanation": "Source-based signatory and identification review. The supplied block lists:\nNorthwind Analytics, Inc.\nBy: Priya Raman\nTitle: General Counsel\n\nVerify the printed identities, roles and signing status against the full document. This text alone is not evidence of a completed act or authority. The risk rating is a preliminary review priority.",
+            "redline": "",
+            "questions": [
+              "Are the printed identities, roles and any dates correct?",
+              "What records confirm signing status and authority?"
+            ]
+          },
+          {
+            "clauseId": "c10",
+            "risk": "low",
+            "explanation": "Source-based signatory and identification review. The supplied block lists:\nBellhaven Robotics LLC\nBy: Mr. Tomas Lindqvist\nTitle: Chief Executive Officer\n\nVerify the printed identities, roles and signing status against the full document. This text alone is not evidence of a completed act or authority. The risk rating is a preliminary review priority.",
+            "redline": "",
+            "questions": [
+              "Are the printed identities, roles and any dates correct?",
+              "What records confirm signing status and authority?"
+            ]
+          }
+        ],
+        "requestedReviewMethods": [
+          {
+            "clauseId": "c1",
+            "method": "general"
+          },
+          {
+            "clauseId": "c2",
+            "method": "general"
+          },
+          {
+            "clauseId": "c3",
+            "method": "general"
+          },
+          {
+            "clauseId": "c4",
+            "method": "general"
+          },
+          {
+            "clauseId": "c5",
+            "method": "general"
+          },
+          {
+            "clauseId": "c6",
+            "method": "general"
+          },
+          {
+            "clauseId": "c7",
+            "method": "general"
+          },
+          {
+            "clauseId": "c8",
+            "method": "general"
+          },
+          {
+            "clauseId": "c9",
+            "method": "source-quoted-signatory-v1"
+          },
+          {
+            "clauseId": "c10",
+            "method": "source-quoted-signatory-v1"
+          }
+        ],
+        "promptCheck": {
+          "configSource": "defaults",
+          "version": "clause-analysis-v3",
+          "model": "gemini-3.5-flash-lite",
+          "cloudReviewRulesPresent": true,
+          "deviceReviewRulesPresent": true,
+          "redlinePolicy": "commercial-review-v4",
+          "groundingPolicy": "explanation-grounding-v5",
+          "guaranteeReviewFormat": "source-quoted-guarantee-v1",
+          "signatoryReviewFormat": "source-quoted-signatory-v1",
+          "leaseTermReview": "general",
+          "cloudGroundingRulesPresent": true,
+          "deviceGroundingRulesPresent": true
+        }
+      }
+    },
+    {
+      "preview": {
+        "sample": "freelance",
+        "clauses": [
+          {
+            "id": "c1",
+            "text": "INDEPENDENT CONTRACTOR AGREEMENT",
+            "type": "other"
+          },
+          {
+            "id": "c2",
+            "text": "This Independent Contractor Agreement is made on [DATE_1] between [PARTY_A] (\"Client\") and [PARTY_B] (\"Contractor\"), an individual residing at [ADDRESS_1].",
+            "type": "other"
+          },
+          {
+            "id": "c3",
+            "text": "1. Services. Contractor will design and build the Client's mobile booking app as described in Exhibit A. [PARTY_B] will report to [PARTY_C], Head of Product.",
+            "type": "other"
+          },
+          {
+            "id": "c4",
+            "text": "2. Fees. Client will pay Contractor [AMOUNT_1] per hour, capped at [AMOUNT_2] for the project. Invoices are due monthly to [EMAIL_1] and are payable within 15 days.",
+            "type": "payment"
+          },
+          {
+            "id": "c5",
+            "text": "3. Payment Details. Payments go by wire to account number [ACCOUNT_1], routing number [ACCOUNT_2]. For euro payments, use IBAN [ACCOUNT_3].",
+            "type": "payment"
+          },
+          {
+            "id": "c6",
+            "text": "4. Ownership. All work product created under this Agreement is a work made for hire and belongs to the Client upon payment in full.",
+            "type": "payment"
+          },
+          {
+            "id": "c7",
+            "text": "5. Termination. Either party may end this Agreement with 14 days' written notice. [PARTY_C] may end it immediately for material breach.",
+            "type": "termination"
+          },
+          {
+            "id": "c8",
+            "text": "6. Independent Status. Contractor is not an employee and is responsible for all taxes. Contractor's tax ID is [ACCOUNT_4].",
+            "type": "other"
+          },
+          {
+            "id": "c9",
+            "text": "[PARTY_A]\nBy: [PARTY_C]",
+            "type": "other"
+          },
+          {
+            "id": "c10",
+            "text": "CONTRACTOR\nBy: [PARTY_B]",
+            "type": "other"
+          }
+        ],
+        "ledger": [
+          {
+            "placeholder": "[DATE_1]",
+            "kind": "DATE",
+            "clauseIds": [
+              "c2"
+            ]
+          },
+          {
+            "placeholder": "[PARTY_A]",
+            "kind": "PARTY",
+            "clauseIds": [
+              "c2",
+              "c9"
+            ]
+          },
+          {
+            "placeholder": "[PARTY_B]",
+            "kind": "PARTY",
+            "clauseIds": [
+              "c2",
+              "c3",
+              "c10"
+            ]
+          },
+          {
+            "placeholder": "[ADDRESS_1]",
+            "kind": "ADDRESS",
+            "clauseIds": [
+              "c2"
+            ]
+          },
+          {
+            "placeholder": "[PARTY_C]",
+            "kind": "PARTY",
+            "clauseIds": [
+              "c3",
+              "c7",
+              "c9"
+            ]
+          },
+          {
+            "placeholder": "[AMOUNT_1]",
+            "kind": "AMOUNT",
+            "clauseIds": [
+              "c4"
+            ]
+          },
+          {
+            "placeholder": "[AMOUNT_2]",
+            "kind": "AMOUNT",
+            "clauseIds": [
+              "c4"
+            ]
+          },
+          {
+            "placeholder": "[EMAIL_1]",
+            "kind": "EMAIL",
+            "clauseIds": [
+              "c4"
+            ]
+          },
+          {
+            "placeholder": "[ACCOUNT_1]",
+            "kind": "ACCOUNT",
+            "clauseIds": [
+              "c5"
+            ]
+          },
+          {
+            "placeholder": "[ACCOUNT_2]",
+            "kind": "ACCOUNT",
+            "clauseIds": [
+              "c5"
+            ]
+          },
+          {
+            "placeholder": "[ACCOUNT_3]",
+            "kind": "ACCOUNT",
+            "clauseIds": [
+              "c5"
+            ]
+          },
+          {
+            "placeholder": "[ACCOUNT_4]",
+            "kind": "ACCOUNT",
+            "clauseIds": [
+              "c8"
+            ]
+          }
+        ],
+        "needsReview": false
+      },
+      "result": {
+        "status": "SAMPLE_ROUNDTRIP_COMPLETED",
+        "sample": "freelance",
+        "ranOn": "cloud",
+        "totalClauses": 10,
+        "succeeded": 10,
+        "failed": [],
+        "restored": [
+          {
+            "clauseId": "c1",
+            "risk": "low",
+            "explanation": "This text serves as the title of an independent contractor agreement.",
+            "redline": "",
+            "questions": [
+              "What specific terms and conditions are included in the body of the independent contractor agreement?"
+            ]
+          },
+          {
+            "clauseId": "c2",
+            "risk": "low",
+            "explanation": "This is an introductory identification block stating that the Independent Contractor Agreement is made on 2 February 2026 between Larkspur Media Group Ltd as Client and Okonkwo Adebayo as Contractor residing at 77 Willow Lane, Austin, TX 78704.",
+            "redline": "",
+            "questions": [
+              "Does the agreement state the specific jurisdiction governing this Independent Contractor Agreement?",
+              "Are there any additional identifying details or entity types required for Larkspur Media Group Ltd?"
+            ]
+          },
+          {
+            "clauseId": "c3",
+            "risk": "medium",
+            "explanation": "Contractor must design and build the Client's mobile booking app as described in Exhibit A, and Okonkwo Adebayo will report to Hannah Kowalczyk, Head of Product.",
+            "redline": "",
+            "questions": [
+              "What specific reporting frequency, metrics, or deliverables are expected as part of Okonkwo Adebayo reporting to Hannah Kowalczyk?",
+              "Does the agreement define the specific legal entities or individuals represented by Okonkwo Adebayo and Hannah Kowalczyk?"
+            ]
+          },
+          {
+            "clauseId": "c4",
+            "risk": "low",
+            "explanation": "Client must pay Contractor $95 per hour up to a project cap of $38,000, with monthly invoices sent to okonkwo.adebayo@fastmail.com and payable within 15 days.",
+            "redline": "",
+            "questions": [
+              "What remedies or interest apply if invoices are not paid within the 15-day period?",
+              "Should the hourly rate or project cap be adjusted under specific circumstances?"
+            ]
+          },
+          {
+            "clauseId": "c5",
+            "risk": "low",
+            "explanation": "Payments are directed via wire to account number 004417829316 and routing number 111000614, with euro payments using IBAN DE89 3704 0044 0532 0130 00.",
+            "redline": "",
+            "questions": [
+              "Are there any specific payment due dates or schedules associated with these account details?",
+              "Which party is responsible for any wire transfer fees or intermediary bank charges?"
+            ]
+          },
+          {
+            "clauseId": "c6",
+            "risk": "medium",
+            "explanation": "The clause establishes that all work product created under this Agreement is a work made for hire belonging to the Client, subject to payment in full.",
+            "redline": "",
+            "questions": [
+              "What happens to ownership of the work product if payment is delayed or only partially made?",
+              "Does the creator retain any license to use the work product prior to full payment?"
+            ]
+          },
+          {
+            "clauseId": "c7",
+            "risk": "medium",
+            "explanation": "Either party may terminate the agreement upon 14 days' written notice, while Hannah Kowalczyk possesses an additional right to terminate immediately upon a material breach.",
+            "redline": "",
+            "questions": [
+              "Should both parties share the right to terminate immediately for material breach?",
+              "What specific notice method is required for the written termination notice?"
+            ]
+          },
+          {
+            "clauseId": "c8",
+            "risk": "low",
+            "explanation": "The clause states that Contractor is not an employee, is responsible for all taxes, and provides Contractor's tax ID as 47-3920185.",
+            "redline": "",
+            "questions": [
+              "Are there any specific documentation requirements or deadlines for the Contractor to provide proof of tax compliance or payment?"
+            ]
+          },
+          {
+            "clauseId": "c9",
+            "risk": "low",
+            "explanation": "Source-based signatory and identification review. The supplied block lists:\nLarkspur Media Group Ltd\nBy: Hannah Kowalczyk\n\nVerify the printed identities, roles and signing status against the full document. This text alone is not evidence of a completed act or authority. The risk rating is a preliminary review priority.",
+            "redline": "",
+            "questions": [
+              "Are the printed identities, roles and any dates correct?",
+              "What records confirm signing status and authority?"
+            ]
+          },
+          {
+            "clauseId": "c10",
+            "risk": "low",
+            "explanation": "Source-based signatory and identification review. The supplied block lists:\nCONTRACTOR\nBy: Okonkwo Adebayo\n\nVerify the printed identities, roles and signing status against the full document. This text alone is not evidence of a completed act or authority. The risk rating is a preliminary review priority.",
+            "redline": "",
+            "questions": [
+              "Are the printed identities, roles and any dates correct?",
+              "What records confirm signing status and authority?"
+            ]
+          }
+        ],
+        "requestedReviewMethods": [
+          {
+            "clauseId": "c1",
+            "method": "general"
+          },
+          {
+            "clauseId": "c2",
+            "method": "general"
+          },
+          {
+            "clauseId": "c3",
+            "method": "general"
+          },
+          {
+            "clauseId": "c4",
+            "method": "general"
+          },
+          {
+            "clauseId": "c5",
+            "method": "general"
+          },
+          {
+            "clauseId": "c6",
+            "method": "general"
+          },
+          {
+            "clauseId": "c7",
+            "method": "general"
+          },
+          {
+            "clauseId": "c8",
+            "method": "general"
+          },
+          {
+            "clauseId": "c9",
+            "method": "source-quoted-signatory-v1"
+          },
+          {
+            "clauseId": "c10",
+            "method": "source-quoted-signatory-v1"
+          }
+        ],
+        "promptCheck": {
+          "configSource": "defaults",
+          "version": "clause-analysis-v3",
+          "model": "gemini-3.5-flash-lite",
+          "cloudReviewRulesPresent": true,
+          "deviceReviewRulesPresent": true,
+          "redlinePolicy": "commercial-review-v4",
+          "groundingPolicy": "explanation-grounding-v5",
+          "guaranteeReviewFormat": "source-quoted-guarantee-v1",
+          "signatoryReviewFormat": "source-quoted-signatory-v1",
+          "leaseTermReview": "general",
+          "cloudGroundingRulesPresent": true,
+          "deviceGroundingRulesPresent": true
+        }
+      }
+    },
+    {
+      "preview": {
+        "sample": "lease",
+        "clauses": [
+          {
+            "id": "c1",
+            "text": "RESIDENTIAL LEASE AGREEMENT",
+            "type": "other"
+          },
+          {
+            "id": "c2",
+            "text": "This Lease is made on the [DATE_1] between [PARTY_A] (\"Landlord\") and [PARTY_B] and [PARTY_C] (\"Tenants\").",
+            "type": "other"
+          },
+          {
+            "id": "c3",
+            "text": "1. Premises. Landlord leases to Tenants the apartment at [ADDRESS_1] (the \"Premises\").",
+            "type": "other"
+          },
+          {
+            "id": "c4",
+            "text": "2. Term. The lease starts on [DATE_2] and ends on [DATE_3].",
+            "type": "termination"
+          },
+          {
+            "id": "c5",
+            "text": "3. Rent. Monthly rent is [AMOUNT_1], due on the first day of each month. Rent paid more than 5 days late incurs a late fee of [AMOUNT_2].",
+            "type": "payment"
+          },
+          {
+            "id": "c6",
+            "text": "4. Security Deposit. Tenants will pay a security deposit of [AMOUNT_3] before move-in. The deposit is returned within 21 days after Tenants move out, less lawful deductions.",
+            "type": "payment"
+          },
+          {
+            "id": "c7",
+            "text": "5. Maintenance. Tenants must report needed repairs promptly. [PARTY_A] can be reached at [PHONE_1] or [EMAIL_1].",
+            "type": "other"
+          },
+          {
+            "id": "c8",
+            "text": "6. Pets. No pets are allowed without Landlord's written consent.",
+            "type": "other"
+          },
+          {
+            "id": "c9",
+            "text": "7. Governing Law. This Lease is governed by the laws of the State of Oregon.",
+            "type": "governing_law"
+          },
+          {
+            "id": "c10",
+            "text": "Landlord: [PARTY_A]\nTenant: [PARTY_B]\nTenant: [PARTY_C]",
+            "type": "other"
+          }
+        ],
+        "ledger": [
+          {
+            "placeholder": "[DATE_1]",
+            "kind": "DATE",
+            "clauseIds": [
+              "c2"
+            ]
+          },
+          {
+            "placeholder": "[PARTY_A]",
+            "kind": "PARTY",
+            "clauseIds": [
+              "c2",
+              "c7",
+              "c10"
+            ]
+          },
+          {
+            "placeholder": "[PARTY_B]",
+            "kind": "PARTY",
+            "clauseIds": [
+              "c2",
+              "c10"
+            ]
+          },
+          {
+            "placeholder": "[PARTY_C]",
+            "kind": "PARTY",
+            "clauseIds": [
+              "c2",
+              "c10"
+            ]
+          },
+          {
+            "placeholder": "[ADDRESS_1]",
+            "kind": "ADDRESS",
+            "clauseIds": [
+              "c3"
+            ]
+          },
+          {
+            "placeholder": "[DATE_2]",
+            "kind": "DATE",
+            "clauseIds": [
+              "c4"
+            ]
+          },
+          {
+            "placeholder": "[DATE_3]",
+            "kind": "DATE",
+            "clauseIds": [
+              "c4"
+            ]
+          },
+          {
+            "placeholder": "[AMOUNT_1]",
+            "kind": "AMOUNT",
+            "clauseIds": [
+              "c5"
+            ]
+          },
+          {
+            "placeholder": "[AMOUNT_2]",
+            "kind": "AMOUNT",
+            "clauseIds": [
+              "c5"
+            ]
+          },
+          {
+            "placeholder": "[AMOUNT_3]",
+            "kind": "AMOUNT",
+            "clauseIds": [
+              "c6"
+            ]
+          },
+          {
+            "placeholder": "[PHONE_1]",
+            "kind": "PHONE",
+            "clauseIds": [
+              "c7"
+            ]
+          },
+          {
+            "placeholder": "[EMAIL_1]",
+            "kind": "EMAIL",
+            "clauseIds": [
+              "c7"
+            ]
+          }
+        ],
+        "needsReview": false
+      },
+      "result": {
+        "status": "SAMPLE_ROUNDTRIP_COMPLETED",
+        "sample": "lease",
+        "ranOn": "cloud",
+        "totalClauses": 10,
+        "succeeded": 10,
+        "failed": [],
+        "restored": [
+          {
+            "clauseId": "c1",
+            "risk": "low",
+            "explanation": "This clause serves as the title heading for a residential lease agreement.",
+            "redline": "",
+            "questions": [
+              "What specific terms and conditions are included in the body of the residential lease agreement?"
+            ]
+          },
+          {
+            "clauseId": "c2",
+            "risk": "low",
+            "explanation": "This introductory identification block states that the lease is made on 15th day of January, 2026 between Margaret O'Connell as Landlord and Wei Zhang and Lucia Fernandez as Tenants.",
+            "redline": "",
+            "questions": [
+              "Are there any additional terms or conditions associated with having multiple tenants (Wei Zhang and Lucia Fernandez) under this lease?",
+              "Should joint and several liability be explicitly stated for the Tenants in this introductory section or elsewhere?"
+            ]
+          },
+          {
+            "clauseId": "c3",
+            "risk": "low",
+            "explanation": "Landlord leases the apartment located at 2210 Cedar Avenue, Apt 5B, Portland, OR 97214 to Tenants.",
+            "redline": "",
+            "questions": [
+              "Are there any specific unit numbers or additional descriptions required to identify the Premises?",
+              "What is the intended term and commencement date of this lease?"
+            ]
+          },
+          {
+            "clauseId": "c4",
+            "risk": "low",
+            "explanation": "The clause establishes the lease term starting on February 1, 2026 and ending on January 31, 2027.",
+            "redline": "",
+            "questions": [
+              "Are there provisions for early termination or renewal options not included in this text?",
+              "Does the agreement specify what happens if possession is delayed past February 1, 2026?"
+            ]
+          },
+          {
+            "clauseId": "c5",
+            "risk": "medium",
+            "explanation": "Monthly rent is $2,150 due on the first day of each month, with a late fee of $75 incurred if paid more than 5 days late.",
+            "redline": "",
+            "questions": [
+              "What specific grace period or method of payment applies before the late fee is assessed?",
+              "Is interest charged on unpaid rent or late fees, and how is partial payment applied?"
+            ]
+          },
+          {
+            "clauseId": "c6",
+            "risk": "medium",
+            "explanation": "Tenants must pay a security deposit of Two Thousand One Hundred Fifty Dollars prior to move-in, and the deposit is to be returned within 21 days after Tenants move out, subject to lawful deductions.",
+            "redline": "",
+            "questions": [
+              "What specific categories of lawful deductions are permitted from the security deposit?",
+              "Where and in what manner should the security deposit be paid by Tenants?"
+            ]
+          },
+          {
+            "clauseId": "c7",
+            "risk": "low",
+            "explanation": "Tenants must report needed repairs promptly, and Margaret O'Connell can be reached at (503) 555-0187 or margaret.oconnell@gmail.com.",
+            "redline": "",
+            "questions": [
+              "What specific timeframe constitutes reporting repairs promptly under this clause?"
+            ]
+          },
+          {
+            "clauseId": "c8",
+            "risk": "medium",
+            "explanation": "The clause states that no pets are allowed without Landlord's written consent.",
+            "redline": "",
+            "questions": [
+              "What specific criteria or conditions must be met to obtain the Landlord's written consent for pets?",
+              "Are any specific types or sizes of pets exempt from this restriction?"
+            ]
+          },
+          {
+            "clauseId": "c9",
+            "risk": "low",
+            "explanation": "This Lease is governed by the laws of the State of Oregon.",
+            "redline": "",
+            "questions": [
+              "Should the governing law be changed to match the jurisdiction where the leased property is located or where the parties reside?",
+              "Is a specific venue or court selection clause required alongside this governing law provision?"
+            ]
+          },
+          {
+            "clauseId": "c10",
+            "risk": "low",
+            "explanation": "Source-based signatory and identification review. The supplied block lists:\nLandlord: Margaret O'Connell\nTenant: Wei Zhang\nTenant: Lucia Fernandez\n\nVerify the printed identities, roles and signing status against the full document. This text alone is not evidence of a completed act or authority. The risk rating is a preliminary review priority.",
+            "redline": "",
+            "questions": [
+              "Are the printed identities, roles and any dates correct?",
+              "What records confirm signing status and authority?"
+            ]
+          }
+        ],
+        "requestedReviewMethods": [
+          {
+            "clauseId": "c1",
+            "method": "general"
+          },
+          {
+            "clauseId": "c2",
+            "method": "general"
+          },
+          {
+            "clauseId": "c3",
+            "method": "general"
+          },
+          {
+            "clauseId": "c4",
+            "method": "general"
+          },
+          {
+            "clauseId": "c5",
+            "method": "general"
+          },
+          {
+            "clauseId": "c6",
+            "method": "general"
+          },
+          {
+            "clauseId": "c7",
+            "method": "general"
+          },
+          {
+            "clauseId": "c8",
+            "method": "general"
+          },
+          {
+            "clauseId": "c9",
+            "method": "general"
+          },
+          {
+            "clauseId": "c10",
+            "method": "source-quoted-signatory-v1"
+          }
+        ],
+        "promptCheck": {
+          "configSource": "defaults",
+          "version": "clause-analysis-v3",
+          "model": "gemini-3.5-flash-lite",
+          "cloudReviewRulesPresent": true,
+          "deviceReviewRulesPresent": true,
+          "redlinePolicy": "commercial-review-v4",
+          "groundingPolicy": "explanation-grounding-v5",
+          "guaranteeReviewFormat": "source-quoted-guarantee-v1",
+          "signatoryReviewFormat": "source-quoted-signatory-v1",
+          "leaseTermReview": "general",
+          "cloudGroundingRulesPresent": true,
+          "deviceGroundingRulesPresent": true
+        }
+      }
+    },
+    {
+      "preview": {
+        "sample": "offer-letter",
+        "clauses": [
+          {
+            "id": "c1",
+            "text": "OFFER OF EMPLOYMENT",
+            "type": "other"
+          },
+          {
+            "id": "c2",
+            "text": "Dear [PARTY_A],",
+            "type": "other"
+          },
+          {
+            "id": "c3",
+            "text": "[PARTY_B] (\"[PARTY_B]\") is pleased to offer you the position of Senior Data Engineer, reporting to [PARTY_C]. Your start date is [DATE_1].",
+            "type": "other"
+          },
+          {
+            "id": "c4",
+            "text": "1. Compensation. Your base salary is [AMOUNT_1] per year, paid every two weeks. You are eligible for an annual bonus of up to 15% of base salary.",
+            "type": "payment"
+          },
+          {
+            "id": "c5",
+            "text": "2. Equity. Subject to board approval, you will receive an option to buy [AMOUNT_2] shares, vesting over 4 years with a 1-year cliff.",
+            "type": "other"
+          },
+          {
+            "id": "c6",
+            "text": "3. Non-Competition. For 12 months after your employment ends, you will not work for a direct competitor of the Company within the United States.",
+            "type": "non_compete"
+          },
+          {
+            "id": "c7",
+            "text": "4. Confidentiality. You must sign the Company's standard [NAME_1] before your first day.",
+            "type": "confidentiality"
+          },
+          {
+            "id": "c8",
+            "text": "5. At-Will Employment. Your employment is at will. Either you or the Company may end it at any time, with or without cause.",
+            "type": "termination"
+          },
+          {
+            "id": "c9",
+            "text": "Please sign and return this letter to [EMAIL_1] by [DATE_2]. Questions can go to [PARTY_C] at [PHONE_1].",
+            "type": "other"
+          },
+          {
+            "id": "c10",
+            "text": "Sincerely,\n[PARTY_C]\nVP of Engineering, [PARTY_B]",
+            "type": "other"
+          },
+          {
+            "id": "c11",
+            "text": "Accepted: [PARTY_A]\nEmployee ID: [ACCOUNT_1]",
+            "type": "other"
+          }
+        ],
+        "ledger": [
+          {
+            "placeholder": "[PARTY_A]",
+            "kind": "PARTY",
+            "clauseIds": [
+              "c2",
+              "c11"
+            ]
+          },
+          {
+            "placeholder": "[PARTY_B]",
+            "kind": "PARTY",
+            "clauseIds": [
+              "c3",
+              "c10"
+            ]
+          },
+          {
+            "placeholder": "[PARTY_C]",
+            "kind": "PARTY",
+            "clauseIds": [
+              "c3",
+              "c9",
+              "c10"
+            ]
+          },
+          {
+            "placeholder": "[DATE_1]",
+            "kind": "DATE",
+            "clauseIds": [
+              "c3"
+            ]
+          },
+          {
+            "placeholder": "[AMOUNT_1]",
+            "kind": "AMOUNT",
+            "clauseIds": [
+              "c4"
+            ]
+          },
+          {
+            "placeholder": "[AMOUNT_2]",
+            "kind": "AMOUNT",
+            "clauseIds": [
+              "c5"
+            ]
+          },
+          {
+            "placeholder": "[NAME_1]",
+            "kind": "NAME",
+            "clauseIds": [
+              "c7"
+            ]
+          },
+          {
+            "placeholder": "[EMAIL_1]",
+            "kind": "EMAIL",
+            "clauseIds": [
+              "c9"
+            ]
+          },
+          {
+            "placeholder": "[DATE_2]",
+            "kind": "DATE",
+            "clauseIds": [
+              "c9"
+            ]
+          },
+          {
+            "placeholder": "[PHONE_1]",
+            "kind": "PHONE",
+            "clauseIds": [
+              "c9"
+            ]
+          },
+          {
+            "placeholder": "[ACCOUNT_1]",
+            "kind": "ACCOUNT",
+            "clauseIds": [
+              "c11"
+            ]
+          }
+        ],
+        "needsReview": true
+      },
+      "result": {
+        "status": "SAMPLE_ROUNDTRIP_COMPLETED",
+        "sample": "offer-letter",
+        "ranOn": "cloud",
+        "totalClauses": 11,
+        "succeeded": 11,
+        "failed": [],
+        "restored": [
+          {
+            "clauseId": "c1",
+            "risk": "low",
+            "explanation": "This text functions as a heading titled OFFER OF EMPLOYMENT.",
+            "redline": "",
+            "questions": [
+              "What specific terms, conditions, and compensation details will be included in the full employment offer?"
+            ]
+          },
+          {
+            "clauseId": "c2",
+            "risk": "low",
+            "explanation": "This is a salutation addressed to Samuel Osei.",
+            "redline": "",
+            "questions": [
+              "What is the intended content and purpose of the communication following this salutation?"
+            ]
+          },
+          {
+            "clauseId": "c3",
+            "risk": "medium",
+            "explanation": "Quillfeather Software Corp. offers the position of Senior Data Engineer to the recipient, reporting to Dr. Anika Bose, with a start date of April 6, 2026.",
+            "redline": "",
+            "questions": [
+              "What are the compensation, benefits, and at-will employment terms associated with this offer?",
+              "Does Quillfeather Software Corp. require a signed formal employment agreement prior to April 6, 2026?"
+            ]
+          },
+          {
+            "clauseId": "c4",
+            "risk": "medium",
+            "explanation": "Your base salary is $148,000 per year, paid every two weeks, and you are eligible for an annual bonus of up to 15% of base salary.",
+            "redline": "",
+            "questions": [
+              "What are the specific performance metrics or criteria required to qualify for the annual bonus?",
+              "Are there any deductions, withholdings, or specific pay periods that govern the bi-weekly disbursement?"
+            ]
+          },
+          {
+            "clauseId": "c5",
+            "risk": "medium",
+            "explanation": "Subject to board approval, you will receive an option to buy 12,000 shares that vest over 4 years with a 1-year cliff.",
+            "redline": "",
+            "questions": [
+              "What is the exercise price and expiration date for the option to buy 12,000 shares?",
+              "What happens to the unvested shares upon termination of service or a change in control?"
+            ]
+          },
+          {
+            "clauseId": "c6",
+            "risk": "high",
+            "explanation": "For 12 months after your employment ends, you will not work for a direct competitor of the Company within the United States.",
+            "redline": "",
+            "questions": [
+              "What specific geographic scope and definition of a direct competitor apply to this restriction?",
+              "Does the agreement provide any compensation or garden leave during the 12-month post-employment period?"
+            ]
+          },
+          {
+            "clauseId": "c7",
+            "risk": "medium",
+            "explanation": "You must sign the Company's standard Proprietary Information and Inventions Agreement before your first day.",
+            "redline": "",
+            "questions": [
+              "What specific terms or obligations are contained within the Proprietary Information and Inventions Agreement?",
+              "What are the consequences if the Proprietary Information and Inventions Agreement is not signed before the first day?"
+            ]
+          },
+          {
+            "clauseId": "c8",
+            "risk": "low",
+            "explanation": "Either party may terminate the employment at any time, with or without cause, because the employment is at will.",
+            "redline": "",
+            "questions": [
+              "Does the agreement require advance notice or severance upon termination?",
+              "Are there specific procedures required for either party to exercise this termination right?"
+            ]
+          },
+          {
+            "clauseId": "c9",
+            "risk": "low",
+            "explanation": "The clause instructs the recipient to sign and return the letter to recruiting@quillfeather.io by March 20, 2026 and directs questions to Dr. Anika Bose at +1 646-555-0193.",
+            "redline": "",
+            "questions": [
+              "What are the specific consequences if the letter is not returned by March 20, 2026?"
+            ]
+          },
+          {
+            "clauseId": "c10",
+            "risk": "low",
+            "explanation": "Source-based signatory and identification review. The supplied block lists:\nSincerely,\nDr. Anika Bose\nVP of Engineering, Quillfeather Software Corp.\n\nVerify the printed identities, roles and signing status against the full document. This text alone is not evidence of a completed act or authority. The risk rating is a preliminary review priority.",
+            "redline": "",
+            "questions": [
+              "Are the printed identities, roles and any dates correct?",
+              "What records confirm signing status and authority?"
+            ]
+          },
+          {
+            "clauseId": "c11",
+            "risk": "low",
+            "explanation": "Source-based signatory and identification review. The supplied block lists:\nAccepted: Samuel Osei\nEmployee ID: QF-20418\n\nVerify the printed identities, roles and signing status against the full document. This text alone is not evidence of a completed act or authority. The risk rating is a preliminary review priority.",
+            "redline": "",
+            "questions": [
+              "Are the printed identities, roles and any dates correct?",
+              "What records confirm signing status and authority?"
+            ]
+          }
+        ],
+        "requestedReviewMethods": [
+          {
+            "clauseId": "c1",
+            "method": "general"
+          },
+          {
+            "clauseId": "c2",
+            "method": "general"
+          },
+          {
+            "clauseId": "c3",
+            "method": "general"
+          },
+          {
+            "clauseId": "c4",
+            "method": "general"
+          },
+          {
+            "clauseId": "c5",
+            "method": "general"
+          },
+          {
+            "clauseId": "c6",
+            "method": "general"
+          },
+          {
+            "clauseId": "c7",
+            "method": "general"
+          },
+          {
+            "clauseId": "c8",
+            "method": "general"
+          },
+          {
+            "clauseId": "c9",
+            "method": "general"
+          },
+          {
+            "clauseId": "c10",
+            "method": "source-quoted-signatory-v1"
+          },
+          {
+            "clauseId": "c11",
+            "method": "source-quoted-signatory-v1"
+          }
+        ],
+        "promptCheck": {
+          "configSource": "defaults",
+          "version": "clause-analysis-v3",
+          "model": "gemini-3.5-flash-lite",
+          "cloudReviewRulesPresent": true,
+          "deviceReviewRulesPresent": true,
+          "redlinePolicy": "commercial-review-v4",
+          "groundingPolicy": "explanation-grounding-v5",
+          "guaranteeReviewFormat": "source-quoted-guarantee-v1",
+          "signatoryReviewFormat": "source-quoted-signatory-v1",
+          "leaseTermReview": "general",
+          "cloudGroundingRulesPresent": true,
+          "deviceGroundingRulesPresent": true
+        }
+      }
+    },
+    {
+      "preview": {
+        "sample": "promissory-note",
+        "clauses": [
+          {
+            "id": "c1",
+            "text": "PROMISSORY NOTE",
+            "type": "other"
+          },
+          {
+            "id": "c2",
+            "text": "Principal: [AMOUNT_1]\nDate: [DATE_1]",
+            "type": "other"
+          },
+          {
+            "id": "c3",
+            "text": "FOR VALUE RECEIVED, the undersigned, [PARTY_A] (\"Borrower\"), promises to pay to the order of [PARTY_B] (\"Lender\") the principal sum of [AMOUNT_2], with interest at 6.5% per year.",
+            "type": "payment"
+          },
+          {
+            "id": "c4",
+            "text": "1. Payments. Borrower will pay [AMOUNT_3] on the 1st day of each month, beginning on the [DATE_2], until the principal and interest are paid in full.",
+            "type": "payment"
+          },
+          {
+            "id": "c5",
+            "text": "2. Payment Method. Payments are made by automatic debit from Borrower's checking account [ACCOUNT_1] at [PARTY_B], routing number [ACCOUNT_2].",
+            "type": "payment"
+          },
+          {
+            "id": "c6",
+            "text": "3. Prepayment. Borrower may prepay all or part of this Note at any time without penalty.",
+            "type": "payment"
+          },
+          {
+            "id": "c7",
+            "text": "4. Default. If any payment is more than 10 days late, Lender may declare the full balance due immediately. [PARTY_C] agrees to pay reasonable collection costs.",
+            "type": "payment"
+          },
+          {
+            "id": "c8",
+            "text": "5. Guarantor. [PARTY_D], of [ADDRESS_1], guarantees all of Borrower's obligations under this Note.",
+            "type": "other"
+          },
+          {
+            "id": "c9",
+            "text": "Borrower: [PARTY_A]\nSSN: [ACCOUNT_3]\nGuarantor: [PARTY_D]",
+            "type": "other"
+          }
+        ],
+        "ledger": [
+          {
+            "placeholder": "[AMOUNT_1]",
+            "kind": "AMOUNT",
+            "clauseIds": [
+              "c2"
+            ]
+          },
+          {
+            "placeholder": "[DATE_1]",
+            "kind": "DATE",
+            "clauseIds": [
+              "c2"
+            ]
+          },
+          {
+            "placeholder": "[PARTY_A]",
+            "kind": "PARTY",
+            "clauseIds": [
+              "c3",
+              "c9"
+            ]
+          },
+          {
+            "placeholder": "[PARTY_B]",
+            "kind": "PARTY",
+            "clauseIds": [
+              "c3",
+              "c5"
+            ]
+          },
+          {
+            "placeholder": "[AMOUNT_2]",
+            "kind": "AMOUNT",
+            "clauseIds": [
+              "c3"
+            ]
+          },
+          {
+            "placeholder": "[AMOUNT_3]",
+            "kind": "AMOUNT",
+            "clauseIds": [
+              "c4"
+            ]
+          },
+          {
+            "placeholder": "[DATE_2]",
+            "kind": "DATE",
+            "clauseIds": [
+              "c4"
+            ]
+          },
+          {
+            "placeholder": "[ACCOUNT_1]",
+            "kind": "ACCOUNT",
+            "clauseIds": [
+              "c5"
+            ]
+          },
+          {
+            "placeholder": "[ACCOUNT_2]",
+            "kind": "ACCOUNT",
+            "clauseIds": [
+              "c5"
+            ]
+          },
+          {
+            "placeholder": "[PARTY_C]",
+            "kind": "PARTY",
+            "clauseIds": [
+              "c7"
+            ]
+          },
+          {
+            "placeholder": "[PARTY_D]",
+            "kind": "PARTY",
+            "clauseIds": [
+              "c8",
+              "c9"
+            ]
+          },
+          {
+            "placeholder": "[ADDRESS_1]",
+            "kind": "ADDRESS",
+            "clauseIds": [
+              "c8"
+            ]
+          },
+          {
+            "placeholder": "[ACCOUNT_3]",
+            "kind": "ACCOUNT",
+            "clauseIds": [
+              "c9"
+            ]
+          }
+        ],
+        "needsReview": false
+      },
+      "result": {
+        "status": "SAMPLE_ROUNDTRIP_COMPLETED",
+        "sample": "promissory-note",
+        "ranOn": "cloud",
+        "totalClauses": 9,
+        "succeeded": 9,
+        "failed": [],
+        "restored": [
+          {
+            "clauseId": "c1",
+            "risk": "low",
+            "explanation": "This clause serves as the title heading identifying the document as a promissory note.",
+            "redline": "",
+            "questions": [
+              "What are the specific principal amount, interest rate, and repayment terms of the promissory note?",
+              "Who are the designated borrower and lender for this note?"
+            ]
+          },
+          {
+            "clauseId": "c2",
+            "risk": "low",
+            "explanation": "The clause states a principal amount of $25,000.00 and a date of June 12, 2026.",
+            "redline": "",
+            "questions": [
+              "What specific agreement or instrument does this principal and date reference?",
+              "Are there any associated interest rates or repayment terms tied to this principal amount?"
+            ]
+          },
+          {
+            "clauseId": "c3",
+            "risk": "medium",
+            "explanation": "Rafael Mendoza, acting as Borrower, promises to pay Coastal Ridge Credit Union, acting as Lender, the principal sum of Twenty-Five Thousand Dollars with interest at 6.5% per year.",
+            "redline": "",
+            "questions": [
+              "What is the repayment schedule or maturity date for this loan?",
+              "Where and how are payments to be delivered to Coastal Ridge Credit Union?"
+            ]
+          },
+          {
+            "clauseId": "c4",
+            "risk": "medium",
+            "explanation": "The Borrower must pay $489.15 on the first day of each month starting on 1st day of August, 2026 until principal and interest are fully paid.",
+            "redline": "",
+            "questions": [
+              "What is the applicable interest rate and how is the total principal amount determined?",
+              "What specific payment methods or accounts are authorized for these monthly payments?"
+            ]
+          },
+          {
+            "clauseId": "c5",
+            "risk": "medium",
+            "explanation": "Payments are made by automatic debit from Borrower's checking account 3301 8842 0067 at Coastal Ridge Credit Union, routing number 322271627.",
+            "redline": "",
+            "questions": [
+              "What specific authorization or advance notice is required before each automatic debit is initiated?",
+              "What procedure applies if the checking account lacks sufficient funds on the payment date?"
+            ]
+          },
+          {
+            "clauseId": "c6",
+            "risk": "low",
+            "explanation": "The Borrower may prepay all or part of this Note at any time without penalty.",
+            "redline": "",
+            "questions": [
+              "Does the agreement require any advance notice to the Lender before making a prepayment?",
+              "Are there any minimum amounts required for partial prepayments?"
+            ]
+          },
+          {
+            "clauseId": "c7",
+            "risk": "medium",
+            "explanation": "If any payment is more than 10 days late, Lender may declare the full balance due immediately, and Mr. Mendoza agrees to pay reasonable collection costs.",
+            "redline": "",
+            "questions": [
+              "What specific grace period or notice is required before Lender can accelerate the full balance?",
+              "Does Mr. Mendoza refer to the Borrower or another obligated party?"
+            ]
+          },
+          {
+            "clauseId": "c8",
+            "risk": "medium",
+            "explanation": "Source-based guarantee review. The supplied clause states:\n5. Guarantor. Isabel Mendoza, of 509 Juniper Court, Sacramento, CA 95818, guarantees all of Borrower's obligations under this Note.\n\nReview the obligations defined in the full Note or agreement and check for conditions, limits and amendment provisions elsewhere. Do not assume those details from the phrase \u201call obligations.\u201d The risk rating is a preliminary review priority, not a legal conclusion.",
+            "redline": "",
+            "questions": [
+              "Which obligations are included in the Note or agreement?",
+              "Are any limits or conditions defined elsewhere?",
+              "How do later amendments affect the guarantee?"
+            ]
+          },
+          {
+            "clauseId": "c9",
+            "risk": "low",
+            "explanation": "Source-based signatory and identification review. The supplied block lists:\nBorrower: Rafael Mendoza\nSSN: 621-48-3307\nGuarantor: Isabel Mendoza\n\nVerify the printed identities, roles and signing status against the full document. This text alone is not evidence of a completed act or authority. The risk rating is a preliminary review priority.",
+            "redline": "",
+            "questions": [
+              "Are the printed identities, roles and any dates correct?",
+              "What records confirm signing status and authority?"
+            ]
+          }
+        ],
+        "requestedReviewMethods": [
+          {
+            "clauseId": "c1",
+            "method": "general"
+          },
+          {
+            "clauseId": "c2",
+            "method": "general"
+          },
+          {
+            "clauseId": "c3",
+            "method": "general"
+          },
+          {
+            "clauseId": "c4",
+            "method": "general"
+          },
+          {
+            "clauseId": "c5",
+            "method": "general"
+          },
+          {
+            "clauseId": "c6",
+            "method": "general"
+          },
+          {
+            "clauseId": "c7",
+            "method": "general"
+          },
+          {
+            "clauseId": "c8",
+            "method": "source-quoted-guarantee-v1"
+          },
+          {
+            "clauseId": "c9",
+            "method": "source-quoted-signatory-v1"
+          }
+        ],
+        "promptCheck": {
+          "configSource": "defaults",
+          "version": "clause-analysis-v3",
+          "model": "gemini-3.5-flash-lite",
+          "cloudReviewRulesPresent": true,
+          "deviceReviewRulesPresent": true,
+          "redlinePolicy": "commercial-review-v4",
+          "groundingPolicy": "explanation-grounding-v5",
+          "guaranteeReviewFormat": "source-quoted-guarantee-v1",
+          "signatoryReviewFormat": "source-quoted-signatory-v1",
+          "leaseTermReview": "general",
+          "cloudGroundingRulesPresent": true,
+          "deviceGroundingRulesPresent": true
+        }
+      }
+    },
+    {
+      "preview": {
+        "sample": "saas",
+        "clauses": [
+          {
+            "id": "c1",
+            "text": "SOFTWARE AS A SERVICE AGREEMENT",
+            "type": "other"
+          },
+          {
+            "id": "c2",
+            "text": "This Software as a Service Agreement is effective [DATE_1] between [PARTY_A] (\"Provider\") and [PARTY_B] (\"Customer\").",
+            "type": "other"
+          },
+          {
+            "id": "c3",
+            "text": "1. Subscription. Provider grants Customer a non-exclusive right to use the [PARTY_C] platform for up to 250 named users during the Term.",
+            "type": "other"
+          },
+          {
+            "id": "c4",
+            "text": "2. Fees. Customer will pay [AMOUNT_1] per year, invoiced annually in advance. Late payments accrue interest at 1% per month.",
+            "type": "payment"
+          },
+          {
+            "id": "c5",
+            "text": "3. Service Levels. Provider will make the platform available 99.9% of each calendar month. If it misses this target, Customer receives a service credit of 5% of the monthly fee.",
+            "type": "payment"
+          },
+          {
+            "id": "c6",
+            "text": "4. Data Protection. Provider processes personal data only on Customer's documented instructions and in line with the GDPR. Provider's data protection officer is [PARTY_D] ([EMAIL_1]).",
+            "type": "other"
+          },
+          {
+            "id": "c7",
+            "text": "5. Limitation of Liability. Except for breaches of confidentiality, each party's total liability is capped at the fees paid in the 12 months before the claim.",
+            "type": "liability"
+          },
+          {
+            "id": "c8",
+            "text": "6. Term and Termination. The initial Term is 36 months and renews for 12-month periods unless either party gives 90 days' notice.",
+            "type": "termination"
+          },
+          {
+            "id": "c9",
+            "text": "7. Governing Law. This Agreement is governed by the laws of the Netherlands, and the courts of Amsterdam have exclusive jurisdiction.",
+            "type": "governing_law"
+          },
+          {
+            "id": "c10",
+            "text": "For [PARTY_A]: [PARTY_E], Managing Director\nFor [PARTY_B]: [PARTY_F], Chief Operating Officer",
+            "type": "other"
+          }
+        ],
+        "ledger": [
+          {
+            "placeholder": "[DATE_1]",
+            "kind": "DATE",
+            "clauseIds": [
+              "c2"
+            ]
+          },
+          {
+            "placeholder": "[PARTY_A]",
+            "kind": "PARTY",
+            "clauseIds": [
+              "c2",
+              "c10"
+            ]
+          },
+          {
+            "placeholder": "[PARTY_B]",
+            "kind": "PARTY",
+            "clauseIds": [
+              "c2",
+              "c10"
+            ]
+          },
+          {
+            "placeholder": "[PARTY_C]",
+            "kind": "PARTY",
+            "clauseIds": [
+              "c3"
+            ]
+          },
+          {
+            "placeholder": "[AMOUNT_1]",
+            "kind": "AMOUNT",
+            "clauseIds": [
+              "c4"
+            ]
+          },
+          {
+            "placeholder": "[PARTY_D]",
+            "kind": "PARTY",
+            "clauseIds": [
+              "c6"
+            ]
+          },
+          {
+            "placeholder": "[EMAIL_1]",
+            "kind": "EMAIL",
+            "clauseIds": [
+              "c6"
+            ]
+          },
+          {
+            "placeholder": "[PARTY_E]",
+            "kind": "PARTY",
+            "clauseIds": [
+              "c10"
+            ]
+          },
+          {
+            "placeholder": "[PARTY_F]",
+            "kind": "PARTY",
+            "clauseIds": [
+              "c10"
+            ]
+          }
+        ],
+        "needsReview": false
+      },
+      "result": {
+        "status": "SAMPLE_ROUNDTRIP_COMPLETED",
+        "sample": "saas",
+        "ranOn": "cloud",
+        "totalClauses": 10,
+        "succeeded": 10,
+        "failed": [],
+        "restored": [
+          {
+            "clauseId": "c1",
+            "risk": "low",
+            "explanation": "This clause serves as the title heading for a Software as a Service Agreement.",
+            "redline": "",
+            "questions": [
+              "What specific terms and conditions are included in the full Software as a Service Agreement?"
+            ]
+          },
+          {
+            "clauseId": "c2",
+            "risk": "low",
+            "explanation": "This introductory clause establishes that the Software as a Service Agreement is effective as of 2026-05-01 between Halcyon Cloud Systems GmbH, designated as the Provider, and Verdant Logistics B.V., designated as the Customer.",
+            "redline": "",
+            "questions": [
+              "Are there any specific operational or execution dates that need to be aligned with 2026-05-01?"
+            ]
+          },
+          {
+            "clauseId": "c3",
+            "risk": "low",
+            "explanation": "Provider grants Customer a non-exclusive right to use the Halcyon Fleet platform for up to 250 named users during the Term.",
+            "redline": "",
+            "questions": [
+              "Does the agreement define the fees or payment terms associated with the subscription for the 250 named users?",
+              "Are there any specific usage restrictions or overage terms applicable if Customer exceeds the limit of 250 named users?"
+            ]
+          },
+          {
+            "clauseId": "c4",
+            "risk": "medium",
+            "explanation": "Customer must pay EUR 84,000 per year, invoiced annually in advance, with late payments accruing interest at 1% per month.",
+            "redline": "",
+            "questions": [
+              "What is the grace period before late interest begins to accrue?",
+              "Should the monthly interest rate for late payments be capped at a specific maximum percentage?"
+            ]
+          },
+          {
+            "clauseId": "c5",
+            "risk": "medium",
+            "explanation": "Provider must make the platform available 99.9% of each calendar month, and Customer receives a service credit of 5% of the monthly fee if the target is missed.",
+            "redline": "",
+            "questions": [
+              "How is platform availability measured and calculated for the 99.9% target?",
+              "Is the service credit the sole and exclusive remedy for failing to meet the service level?"
+            ]
+          },
+          {
+            "clauseId": "c6",
+            "risk": "low",
+            "explanation": "Provider must process personal data only on Customer's documented instructions and in line with the GDPR, and designates Johanna Weiss at dpo@halcyon-cloud.de as its data protection officer.",
+            "redline": "",
+            "questions": [
+              "Should the clause include specific security measures or audit rights regarding the personal data processed?",
+              "Are there specific timelines or methods required for Customer to provide its documented instructions to Provider?"
+            ]
+          },
+          {
+            "clauseId": "c7",
+            "risk": "medium",
+            "explanation": "Each party's total liability is capped at the fees paid in the 12 months before the claim, excluding breaches of confidentiality.",
+            "redline": "",
+            "questions": [
+              "Should the liability cap exclude other high-risk areas such as indemnification obligations or intellectual property infringement?",
+              "Do the fees paid in the 12 months before the claim adequately reflect the potential exposure for each party?"
+            ]
+          },
+          {
+            "clauseId": "c8",
+            "risk": "medium",
+            "explanation": "The clause establishes an initial term of 36 months that automatically renews for successive 12-month periods unless either party provides 90 days' notice of non-renewal.",
+            "redline": "",
+            "questions": [
+              "What specific method of delivery is required for the notice of non-renewal?",
+              "Should there be an option to prevent automatic renewal at the end of the initial term without requiring prior notice?"
+            ]
+          },
+          {
+            "clauseId": "c9",
+            "risk": "low",
+            "explanation": "This Agreement is governed by the laws of the Netherlands and grants exclusive jurisdiction to the courts of Amsterdam.",
+            "redline": "",
+            "questions": [
+              "Do both parties agree to submit to the exclusive jurisdiction of the courts of Amsterdam?",
+              "Should any specific exceptions be made to the choice of Dutch law?"
+            ]
+          },
+          {
+            "clauseId": "c10",
+            "risk": "low",
+            "explanation": "Source-based signatory and identification review. The supplied block lists:\nFor Halcyon Cloud Systems GmbH: Stefan Brandt, Managing Director\nFor Verdant Logistics B.V.: Eline de Vries, Chief Operating Officer\n\nVerify the printed identities, roles and signing status against the full document. This text alone is not evidence of a completed act or authority. The risk rating is a preliminary review priority.",
+            "redline": "",
+            "questions": [
+              "Are the printed identities, roles and any dates correct?",
+              "What records confirm signing status and authority?"
+            ]
+          }
+        ],
+        "requestedReviewMethods": [
+          {
+            "clauseId": "c1",
+            "method": "general"
+          },
+          {
+            "clauseId": "c2",
+            "method": "general"
+          },
+          {
+            "clauseId": "c3",
+            "method": "general"
+          },
+          {
+            "clauseId": "c4",
+            "method": "general"
+          },
+          {
+            "clauseId": "c5",
+            "method": "general"
+          },
+          {
+            "clauseId": "c6",
+            "method": "general"
+          },
+          {
+            "clauseId": "c7",
+            "method": "general"
+          },
+          {
+            "clauseId": "c8",
+            "method": "general"
+          },
+          {
+            "clauseId": "c9",
+            "method": "general"
+          },
+          {
+            "clauseId": "c10",
+            "method": "source-quoted-signatory-v1"
+          }
+        ],
+        "promptCheck": {
+          "configSource": "defaults",
+          "version": "clause-analysis-v3",
+          "model": "gemini-3.5-flash-lite",
+          "cloudReviewRulesPresent": true,
+          "deviceReviewRulesPresent": true,
+          "redlinePolicy": "commercial-review-v4",
+          "groundingPolicy": "explanation-grounding-v5",
+          "guaranteeReviewFormat": "source-quoted-guarantee-v1",
+          "signatoryReviewFormat": "source-quoted-signatory-v1",
+          "leaseTermReview": "general",
+          "cloudGroundingRulesPresent": true,
+          "deviceGroundingRulesPresent": true
+        }
+      }
+    }
+  ]
+}
