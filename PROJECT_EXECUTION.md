@@ -2553,3 +2553,24 @@ Exact changes, failure provenance and limits: OCR_GENERIC_REFERENCE_20261129.md.
   and Hosting remain separate. No deployment, billing, permissions or paid service.
 
 Full evidence, scope and next gates: DESKTOP_ACCEPTANCE_20261129.md.
+
+
+## Product source navigation and failure increment — November 29, 2026
+
+- [x] Inspect main b09b06e/source and preserve published/local evidence. Fresh
+  Spark/no linked billing/enforced App Check/free pricing/quota verified.
+- [x] Reproduce actual product citation: fragment/focus changes but source stays
+  closed. Preserve screenshot and failing regression before correcting it.
+- [x] Open only the cited details while preserving native/modifier navigation.
+  Five DOM cases, 555 web + 219 engine tests, three typechecks/build pass.
+- [x] Actual candidate product mouse/Enter citation opens/focuses masked c2;
+  real cloud answer restores amount/timing. Close and contract-edit revoke chat.
+- [x] Actual unregistered-origin product send fails safely; no answer or reusable
+  approval, fresh preview needed. No exact HTTP-status or offline claim.
+- [ ] Genuine offline/device-fallback/source check: native Chrome has no visible
+  window; user asked to make it visible. No network setting changed.
+- [ ] Built-in NDA preamble non_compete first outcome preserved; later other is
+  variability, not proof of correction. Add to quality roadmap.
+
+Evidence and limits: PRODUCT_ACCEPTANCE_20261129.md. No deployment, phone run,
+provider activation, billing/access change or paid service.
