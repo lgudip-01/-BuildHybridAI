@@ -35,6 +35,18 @@ export interface AnalysisPlugin {
   analyzeClause(request: ClauseRequest): Promise<ClauseResponse>;
 }
 
+/**
+ * The caller stopped waiting for a native analysis call. The native call may still be running (Swift task
+ * cancellation does not reliably stop a model call), so the rest of the batch is skipped, not queued behind it.
+ */
+export class AnalysisTimeout extends Error {
+  readonly code = 'analysis_timeout';
+  constructor() {
+    super('The model did not answer in time.');
+    this.name = 'AnalysisTimeout';
+  }
+}
+
 /** Same placeholder rules as the web analyzer, derived only from this clause's own masked text. */
 function placeholderRules(allowed: ReadonlySet<string>): string {
   return '\nApplication placeholder constraint: for only the supplied clause, the complete permitted token list is ' +
@@ -60,7 +72,7 @@ export async function analyzeApprovedNative(plugin: AnalysisPlugin, batch: Appro
   const failed: ClauseFailure[] = [];
   let ranOn: 'cloud' | 'device' | undefined;
 
-  for (const clause of batch.clauses) {
+  for (const [index, clause] of batch.clauses.entries()) {
     assertApproved(batch); // Invalidate queued sends after a remask.
     const allowed = clausePlaceholders(clause);
     const rules = placeholderRules(allowed);
@@ -105,6 +117,14 @@ export async function analyzeApprovedNative(plugin: AnalysisPlugin, batch: Appro
     } catch (error) {
       // A stale approval aborts the entire batch, even when the native call itself rejected.
       assertApproved(batch);
+      if (error instanceof AnalysisTimeout) {
+        failed.push({ clauseId: clause.id, reason: 'model_error', detail: error.message });
+        // No more native calls in this batch: they would wait behind the abandoned one.
+        for (const rest of batch.clauses.slice(index + 1)) {
+          failed.push({ clauseId: rest.id, reason: 'model_error', detail: 'Skipped because an earlier clause did not answer in time.' });
+        }
+        break;
+      }
       failed.push(error instanceof AnalysisValidationError
         ? { clauseId: clause.id, reason: error.reason, detail: error.message, ...(source && { ranOn: source }) }
         : { clauseId: clause.id, reason: 'model_error', detail: 'The model request could not be completed.', ...(source && { ranOn: source }) });

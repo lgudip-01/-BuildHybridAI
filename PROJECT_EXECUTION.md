@@ -2245,3 +2245,26 @@ review/adoption and Android physical-model readiness remain separate tracks.
   separate. No key, billing, provider, enforcement or deployment change.
 
 Evidence, exact refs, limits and landing guidance: INTEGRATION_READINESS_20261129.md.
+
+## Native adoption/deadline review — November 28, 2026
+
+- [x] Inspect exact #75/23901fd and #76/34f33da stack. Independent baseline:
+  681 web/engine tests, three typechecks/build; no real device/provider call.
+- [x] Review Cloud AI approval/projection/source/privacy boundaries, startup,
+  model coverage and camera error/image lifecycle. Native static/parity checks pass.
+- [x] Reproduce two #76 interleavings that clear the local fence while abandoned
+  analysis remains active. Original seven tests pass; both added cases fail.
+- [x] Join outstanding promises at analysis timeout; release only the current
+  aggregate after all settle. Preserve deadlines, skip-rest, validation and native
+  code. Corrected stack: 683 tests, three typechecks/build pass.
+- [ ] Aarush adoption with #75/#76, coordinated #77 source adoption, then freeze
+  accepted combined revision for genuine device/main checks. Existing runtime
+  evidence remains separately labeled; native chat/Android/attestation/camera and
+  submission gates remain open. No cloud/model, billing/access or deployment change.
+
+Evidence and limits: NATIVE_ADOPTION_REVIEW_20261128.md.
+
+Native/web compatibility preflight: corrected runtime 21f7a27 combined with #77
+4bdb74f in a separate trial passes 745 tests, three typechecks/build. No source
+conflicts; both roadmap append histories retained. Owner adoption and actual
+accepted-revision device/main checks remain open. Trial is not a main merge.
