@@ -91,6 +91,55 @@ describe('scanPageText', () => {
       { text: 'Kept', x: 0.1, y: 0.3, w: 0.2, h: 0.01 },
     ])).toBe('Kept');
   });
+
+  it('keeps closing paragraphs separate when glyph boxes are tall and paragraph spacing is compressed', () => {
+    // Synthetic layout, not the lost phone OCR boxes. Its closing tail reproduces the observed grouping failure.
+    const texts = [
+      '1. Term. Either party may end the relationship at any time,',
+      'with or without cause.',
+      'Return the signed letter to notices@example.test before Friday.',
+      'Questions may be sent to the same address.',
+      'Sincerely,',
+      'Priya Raman',
+      'Director, Northwind Labs LLC',
+      'Accepted: Alex Moreno',
+      'Employee ID: NW-31847',
+    ];
+    const tops = [0.10, 0.12, 0.146, 0.166, 0.192, 0.212, 0.232, 0.258, 0.278];
+    const widths = [0.8, 0.29, 0.8, 0.48, 0.13, 0.18, 0.42, 0.31, 0.29];
+    const lines = texts.map((text, i) => ({ text, x: 0.1, y: tops[i]!, w: widths[i]!, h: 0.02 }));
+    const clauses = splitClauses(scanPageText(lines));
+    expect(clauses.map(c => c.text.split('\n')[0])).toEqual([
+      '1. Term. Either party may end the relationship at any time, with or without cause.',
+      'Return the signed letter to notices@example.test before Friday. Questions may be sent to the same address.',
+      'Sincerely,',
+      'Accepted: Alex Moreno',
+    ]);
+    expect(clauses[2]!.text).toContain('Priya Raman\nDirector, Northwind Labs LLC');
+    expect(clauses[3]!.text).toContain('Employee ID: NW-31847');
+    expect(clauses.map(c => c.text).join(' ').replace(/\s+/g, ' ')).toBe(texts.join(' '));
+  });
+
+  it.each([
+    { end: 'This short sentence ends.', width: 0.3, gap: 0.02 },
+    { end: 'A complete line continues across the printed page.', width: 0.8, gap: 0.026 },
+    { end: 'A short unfinished line continues', width: 0.3, gap: 0.026 },
+    { end: 'Please contact Dr.', width: 0.3, gap: 0.026 },
+  ])('does not invent a paragraph without all three layout cues: $end', ({ end, width, gap }) => {
+    const lines = [
+      { text: 'The same paragraph begins with a full printed line', x: 0.1, y: 0.10, w: 0.8, h: 0.02 },
+      { text: end, x: 0.1, y: 0.12, w: width, h: 0.02 },
+      { text: 'and this line still belongs to it.', x: 0.1, y: 0.12 + gap, w: 0.6, h: 0.02 },
+      { text: 'The final line stays in the same block.', x: 0.1, y: 0.14 + gap, w: 0.6, h: 0.02 },
+    ];
+    expect(splitClauses(scanPageText(lines))).toHaveLength(1);
+  });
+
+  it('does not infer extra paragraphs when OCR supplies no horizontal measurements', () => {
+    const lines = ['A line begins the paragraph', 'A short ending.', 'Continuation after a larger gap.', 'Final line.']
+      .map((text, i) => ({ text, x: 0.1, y: [0.1, 0.12, 0.146, 0.166][i]!, w: 0, h: 0.02 }));
+    expect(splitClauses(scanPageText(lines))).toHaveLength(1);
+  });
 });
 
 describe('fixNumberMisreads', () => {
