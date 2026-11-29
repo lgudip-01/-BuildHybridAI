@@ -48,12 +48,38 @@ export function scanPageText(lines: ScanLine[]): string {
   // tighter: on Vision reads of the six samples, lines within a paragraph were at most 1.45 typical heights apart
   // and new paragraphs at least 1.64. Scale so the break falls at 1.55.
   const height = (typical * PARAGRAPH_GAP) / 1.8;
-  return pageText(rows.map((row) => {
+  const layout = rows.map((row) => {
     row.sort((a, b) => a.x - b.x);
     const top = Math.min(...row.map((line) => line.y));
+    const measured = row.filter(line => line.w > 0);
+    return {
+      str: row.map((line) => line.text.trim()).join(' '), top,
+      left: measured.length ? Math.min(...measured.map(line => line.x)) : undefined,
+      right: measured.length ? Math.max(...measured.map(line => line.x + line.w)) : undefined,
+    };
+  });
+  const pitches = layout.slice(1).map((row, i) => row.top - layout[i]!.top).filter(gap => gap > 0).sort((a, b) => a - b);
+  const pitch = pitches.length >= 3 ? pitches[Math.floor(pitches.length / 2)]! : 0;
+  const measured = layout.filter(row => row.left !== undefined && row.right !== undefined);
+  const left = Math.min(...measured.map(row => row.left!));
+  const right = Math.max(...measured.map(row => row.right!));
+  const width = right - left;
+  const paragraphBefore = new Set<number>();
+  const items = layout.map((row, i) => {
+    const previous = layout[i - 1];
+    // A photographed page can have tall glyph boxes but compressed paragraph gaps. Infer an extra break
+    // only after a short line, with >25% extra spacing and a return to the left margin. Require either
+    // sentence-ending punctuation or an explicit form line (e.g. "Accepted:") beginning the next block.
+    // Keep ordinary wrapped sentences, abbreviations, unmeasured boxes and signature continuations intact.
+    if (previous && pitch > 0 && width > 0 && previous.right !== undefined && row.left !== undefined
+      && row.top - previous.top > pitch * 1.25
+      && previous.right < right - width * 0.2 && row.left <= left + width * 0.1
+      && (/[.!?]["'”’)\]]*$/.test(previous.str) || /^[^\n:]{1,40}:[^\S\n]*\S/.test(row.str))
+      && !/\b(?:Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St|No)\.$/i.test(previous.str)) paragraphBefore.add(i);
     // pageText expects PDF coordinates, where y grows upward from the page's bottom edge.
-    return { str: row.map((line) => line.text.trim()).join(' '), transform: [0, 0, 0, 0, 0, 1 - top], height, hasEOL: true };
-  }));
+    return { str: row.str, transform: [0, 0, 0, 0, 0, 1 - row.top], height, hasEOL: true };
+  });
+  return pageText(items, paragraphBefore);
 }
 
 // A token of only digits, letter O's and number separators, with at least one digit: "9o", "$12,5oo", "2O26".
