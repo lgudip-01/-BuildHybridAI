@@ -44,6 +44,13 @@ key's SHA-256 registered in Firebase. Debug builds are unaffected. Without the s
 `node checkReleaseSigning.mjs` checks that no key or keystore.properties is tracked and that the
 Gradle file contains no secrets.
 
+`node checkReleaseSigningBehavior.mjs` executes the real signing-configuration block with synthetic
+inputs using an installed Groovy runtime (`CLAUSE_GUARD_GROOVY_CLASSPATH`; optionally
+`CLAUSE_GUARD_JAVA`). It checks all 16 input-presence combinations plus properties, overrides and
+missing-file errors. Any supplied signing field requires all four fields; only no inputs produces an
+unsigned release. This check never downloads tools or reads a real keystore/config and does not
+replace a signed APK build and certificate verification.
+
 ## Firebase config files
 
 Put `google-services.json` in `android/app/` and `GoogleService-Info.plist` in `ios/App/App/`
