@@ -2353,3 +2353,42 @@ remain until their gates close; step 1's independent preparation is complete.
   No model/cloud/device run, native build, billing/access or deployment change.
 
 Details and exact synthetic/physical evidence limits: SCAN_PARAGRAPH_QUALITY_20261129.md.
+## Signing gap correction and integration readiness — November 29, 2026
+
+- [x] Re-read current #75–#80 heads/replies; main unchanged, branches unmerged.
+- [x] Reproduce #79 partial-input bypass using actual Groovy configuration;
+  password-only originally returns UNSIGNED. Preserve failing first control.
+- [x] Require all four inputs whenever any signing value is supplied. 22 actual-
+  source cases pass; four signing hygiene and five scanner checks pass.
+- [x] Combined #75/#76/#78/#77/#80/#79 + correction trial at 413cbdb: 745 tests,
+  three typechecks, production build, Firebase/engine/native guards pass.
+- [x] Actual combined iOS Debug simulator build succeeds without signing; all 63
+  web assets match the compiled bundle, logging none. No runtime provider call.
+- [ ] Owner review/adoption and accepted-main freeze: step 1 remains open until
+  these checks are complete. Android SDK/build and physical release gates remain
+  separate. No key, billing, provider, enforcement or deployment change.
+
+Evidence, exact refs, limits and landing guidance: INTEGRATION_READINESS_20261129.md.
+
+## Native adoption/deadline review — November 28, 2026
+
+- [x] Inspect exact #75/23901fd and #76/34f33da stack. Independent baseline:
+  681 web/engine tests, three typechecks/build; no real device/provider call.
+- [x] Review Cloud AI approval/projection/source/privacy boundaries, startup,
+  model coverage and camera error/image lifecycle. Native static/parity checks pass.
+- [x] Reproduce two #76 interleavings that clear the local fence while abandoned
+  analysis remains active. Original seven tests pass; both added cases fail.
+- [x] Join outstanding promises at analysis timeout; release only the current
+  aggregate after all settle. Preserve deadlines, skip-rest, validation and native
+  code. Corrected stack: 683 tests, three typechecks/build pass.
+- [ ] Aarush adoption with #75/#76, coordinated #77 source adoption, then freeze
+  accepted combined revision for genuine device/main checks. Existing runtime
+  evidence remains separately labeled; native chat/Android/attestation/camera and
+  submission gates remain open. No cloud/model, billing/access or deployment change.
+
+Evidence and limits: NATIVE_ADOPTION_REVIEW_20261128.md.
+
+Native/web compatibility preflight: corrected runtime 21f7a27 combined with #77
+4bdb74f in a separate trial passes 745 tests, three typechecks/build. No source
+conflicts; both roadmap append histories retained. Owner adoption and actual
+accepted-revision device/main checks remain open. Trial is not a main merge.
