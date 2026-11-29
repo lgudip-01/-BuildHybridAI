@@ -2320,3 +2320,19 @@ so log privacy remains unverified. No app data/settings changed.
 
 The current phase is integration/quality/release verification, not initial
 implementation. Paid iOS release attestation remains excluded by standing policy.
+
+## Step 1 integration-preparation increment — November 29, 2026
+
+- [x] #79 partial-input bug reproduced against actual Groovy source; #81 supplies
+  narrow correction and 22 passing synthetic configuration cases. No real key.
+- [x] Combined candidate 413cbdb verified: 745 tests, three typechecks/build,
+  Firebase/engine/native/privacy/parity checks; iOS Debug simulator build passes,
+  63 bundled web files match and logging remains none.
+- [x] Publish #81, full-tree verify, tag Aarush/Likhil in #79/#75 for coordinated
+  adoption. Main unchanged; original folders/branches preserved.
+- [ ] Step 1 remains open for owner adoption and actual accepted-main freeze.
+  No Android APK build, real phone/cloud run, signing identity, billing/provider,
+  deployment or paid service in this increment. Do not advance acceptance claims.
+
+Details: INTEGRATION_READINESS_20261129.md in #81. Seven delivery packages still
+remain until their gates close; step 1's independent preparation is complete.

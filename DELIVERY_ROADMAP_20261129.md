@@ -36,9 +36,13 @@ These are work packages, not a promise of seven tool calls or seven user actions
 A step closes only when its acceptance checks pass; failures stay recorded.
 
 ### 1. Finish integration review and coordinate accepted source
-- [ ] #79: reject partial signing inputs when storeFile is absent; current source
-  gates all validation on storeFile alone. Four hygiene checks pass, but this
-  behavior has not been runtime-verified here; no local Gradle distribution found.
+- [x] #79 signing-gap correction supplied in #81: original actual-source Groovy
+  control fails password-only input; corrected code passes 22 combinations and
+  properties/override/error cases. Four signing hygiene/five scan checks pass.
+- [x] Combined compatibility source 413cbdb (#75/#76/#78/#77/#80/#79 + correction)
+  passes 745 tests, three typechecks/build and native/privacy/parity guards.
+  Actual iOS Debug simulator build succeeds; 63 bundled web assets match,
+  logging none. No new Android APK, phone/cloud acceptance or main merge.
 - [ ] Coordinate owner adoption of #75/#76/#78, #77, #80 and corrected #79.
 - [ ] Preserve both roadmap histories; freeze actual accepted SHA and verify its
   tree/tests/typechecks/web/native build evidence. No owner merge inferred.
