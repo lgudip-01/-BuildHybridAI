@@ -1841,3 +1841,17 @@ and model measurements remain unchanged and tied to their original revisions.
   conditional on the actual release; no extension or paid native release claim.
 
 Provenance, merge decisions and limits: WEB_QUALITY_ADOPTION_20261128.md.
+
+## OCR-wrapped generic-reference follow-up — November 29, 2026
+
+- [x] User is checking teammate merge authorization; keep GitHub merges pending.
+- [x] Independently reproduce six #77 caption/action line-break overmasks with
+  real-engine preview tests. Preserve original failure; no device replay claim.
+- [x] Match wrapped context within one paragraph using original text offsets;
+  reject company-suffix/defined-alias exemptions and separate-paragraph context.
+- [x] 18 new tests; branch 666 tests, three types/build. Combined c12e324:
+  769 tests, three types/build, Firebase/integration/scanner privacy checks pass.
+- [ ] Engine owner review/adoption and accepted-revision physical/cloud checks
+  remain separate. No merge, provider/device call, signing or billing change.
+
+Exact changes, failure provenance and limits: OCR_GENERIC_REFERENCE_20261129.md.
