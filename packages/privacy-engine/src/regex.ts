@@ -165,6 +165,7 @@ const JURISDICTION =
 const DEFINED_TERM = /\(\s*(?:the\s+)?["“]([^"”\n]{2,60})["”]\s*\)/g;
 
 const TRAILING_ORG_SUFFIX = new RegExp(`[,\\s]+(?:${ORG_SUFFIX})\\.?$`);
+const IDENTIFIED_REFERENCE_TAIL = new RegExp(`^(?:[,\\s]+(?:${ORG_SUFFIX})${END}|\\s*\\(\\s*(?:the\\s+)?["“])`, 'iu');
 
 /** "Acme Holdings, Inc." → "Acme Holdings" */
 export function stripOrgSuffix(value: string): string {
@@ -189,14 +190,28 @@ function genericReferenceRanges(text: string): [number, number][] {
     for (const match of definitions) ranges.push(match.indices![1]!);
     for (const match of text.matchAll(/\bthe\s+Purpose\b/giu)) ranges.push([match.index, match.index + match[0].length]);
   }
-  for (const match of text.matchAll(/\bstandard[^\S\r\n]+((?:[\p{L}-]+[^\S\r\n]+){1,11}Agreement)\b/dgiu)) {
-    // A descriptive-looking company can also be a sentence subject. Require
-    // a document action before the caption, not merely the word standard.
-    if (!/\b(?:sign(?:s|ed|ing)?|execut(?:e|es|ed|ing)|review(?:s|ed|ing)?|attach(?:es|ed|ing)?|deliver(?:s|ed|ing)?)\b[^.!?\n]{0,100}$/i.test(text.slice(0, match.index))) continue;
-    // Only descriptive vocabulary is exempted; Northwind Inventions Agreement
-    // still contains a private stem and is therefore not a generic reference.
-    const description = match[1]!.replace(/\b(?:proprietary|inventions?)\b/giu, '');
-    if (isGeneric(description)) ranges.push(match.indices![1]!);
+  let offset = 0;
+  // Split with captured separators so offsets still refer to the unchanged original text. A wrapped
+  // line may continue an action/caption; a blank line must never lend context to another paragraph.
+  for (const [index, part] of text.split(/(\r?\n[^\S\r\n]*\r?\n)/).entries()) {
+    if (index % 2 === 0) {
+      // Replace each CR/LF with one space: even CRLF keeps its original two-character offset.
+      const flow = part.replace(/[\r\n]/g, ' ');
+      for (const match of flow.matchAll(/\bstandard[^\S\r\n]+((?:[\p{L}-]+[^\S\r\n]+){1,11}Agreement)\b/dgiu)) {
+        // A descriptive-looking company can also be a sentence subject. Require
+        // a document action before the caption, not merely the word standard.
+        if (!/\b(?:sign(?:s|ed|ing)?|execut(?:e|es|ed|ing)|review(?:s|ed|ing)?|attach(?:es|ed|ing)?|deliver(?:s|ed|ing)?)\b[^.!?\n]{0,100}$/i.test(flow.slice(0, match.index))) continue;
+        // A corporate suffix or defined alias can identify a private company/document even when its
+        // caption uses only descriptive words. Never exempt the visible prefix of that longer name.
+        if (IDENTIFIED_REFERENCE_TAIL.test(flow.slice(match.index + match[0].length))) continue;
+        // Only descriptive vocabulary is exempted; Northwind Inventions Agreement
+        // still contains a private stem and is therefore not a generic reference.
+        const description = match[1]!.replace(/\b(?:proprietary|inventions?)\b/giu, '');
+        const [start, end] = match.indices![1]!;
+        if (isGeneric(description)) ranges.push([start + offset, end + offset]);
+      }
+    }
+    offset += part.length;
   }
   return ranges;
 }
