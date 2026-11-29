@@ -2574,3 +2574,27 @@ Full evidence, scope and next gates: DESKTOP_ACCEPTANCE_20261129.md.
 
 Evidence and limits: PRODUCT_ACCEPTANCE_20261129.md. No deployment, phone run,
 provider activation, billing/access change or paid service.
+
+
+## Genuine offline/recovery and payment-reference increment — November 29, 2026
+
+- [x] Verify live source 7e36688 and identical local runtime tree. Resolve native
+  control mismatch by opening a visible native test tab in the existing profile.
+- [x] Actual DevTools Offline, ERR_INTERNET_DISCONNECTED; local masking succeeds
+  (26,582 ms/10 ledger entries). One approved analysis: 4/4, truthful device labels.
+- [x] Offline chat refuses, approval consumed. Restore No throttling; no automatic
+  resend. Fresh preview/approval returns one correctly restored cloud answer/c2.
+- [x] Fresh Spark/no linked billing/free pricing/quota/enforced App Check verified
+  before recovery. No new access, billing, provider activation or deployment.
+- [x] Preserve first device c2 routing/account role error. Eight failing web/native
+  checks reproduce acceptance of the contradiction; shared source-derived guard
+  rejects it, including output fields, while correct/ambiguous controls pass.
+- [x] Grounding receipt v6; prompts/models unchanged. 572 web + 219 engine tests,
+  types/configured build/Firebase/integration/shared/native source checks pass.
+  No live model rerun after validation changed; prior first outcome remains intact.
+- [x] Step 3 bounded desktop functional acceptance complete. Five packages remain;
+  source/physical quality still open, no blanket accuracy or phone acceptance.
+- [ ] Next independent priority: built-in preamble classification variability;
+  then remaining web release gates. Phone/Android prerequisites remain separate.
+
+Evidence and scope: OFFLINE_ACCEPTANCE_20261129.md.

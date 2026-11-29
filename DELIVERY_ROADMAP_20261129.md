@@ -2,16 +2,23 @@
 
 ## Verified checkpoint
 
-Accepted source: **04388a1dbdff98c99fa181f843982d0664cff63b**, merged November 29
+Integration foundation: **04388a1dbdff98c99fa181f843982d0664cff63b**, merged November 29
 with the user's confirmed teammate authorization. PRs #75–#83 are merged in
 stack order. Both original project folders, local divergent history and every
 existing worktree remain preserved. Hosting is unchanged; this is source/build
 acceptance, not live cloud or physical-device acceptance.
 
-Actual-main verification: **550 web + 219 engine tests**, three typechecks, web
+Foundation actual-main verification: **550 web + 219 engine tests**, three typechecks, web
 production build, Firebase/engine-integration/native/privacy/signing guards and
 unsigned iOS Debug simulator build passed. All 63 bundled web assets match.
-See MERGED_MAIN_ACCEPTANCE_20261129.md for exact evidence and limits.
+See MERGED_MAIN_ACCEPTANCE_20261129.md for that foundation's evidence and limits.
+
+Latest live product/offline/recovery source: **7e36688**. The subsequent narrow
+shared financial-reference guard (grounding v6) passes **572 web + 219 engine =
+791 tests**, types, configured build and guards. Its published correction tree is
+verified separately from the real offline run; no model rerun after validation
+changed. See OFFLINE_ACCEPTANCE_20261129.md. Steps 1 and 3 are complete within
+those bounded scopes; five delivery packages remain. Hosting remains older.
 
 The following earlier checkpoint is historical; it describes evidence available
 before this adoption. Its pending-adoption statements are superseded here.
@@ -40,7 +47,7 @@ Already completed in our scope:
 - Teammates received bounded camera results in #62 and cost/attestation gates in
   #72. No cloud/provider/billing/deployment change in this checkpoint.
 
-## Delivery steps — step 1 complete, six remain
+## Delivery steps — steps 1 and 3 complete, five remain
 
 These are work packages, not a promise of seven tool calls or seven user actions.
 A step closes only when its acceptance checks pass; failures stay recorded.
@@ -70,6 +77,9 @@ Owner: repository/native owners for adoption; our review and conflict checks.
   680 branch tests / 751 combined tests, typechecks/build and privacy checks pass.
 - [x] Existing private-title/name counterexamples and approval/output checks pass;
   no weakened privacy or model retries. Preserve original physical failures.
+- [x] Captured offline routing/account reversal rejected by source-derived shared
+  analysis guard; first failure preserved. Remaining semantic/ownership errors
+  are outside this narrow correction; never equate validation with accuracy.
 - [ ] Address the captured built-in NDA preamble misclassification: first real
   Chrome run non_compete, later other with unchanged classification source.
   Preserve variability; do not infer a repair from later success.
@@ -77,7 +87,7 @@ Owner: repository/native owners for adoption; our review and conflict checks.
   original offer 8-vs-11 result, overmasking and type errors remain first evidence.
 Owner: our cloud/privacy integration; coordinate engine/native-owned changes.
 
-### 3. Accept the final web cloud and chat path
+### 3. Accept the final web cloud and chat path — desktop functional checks complete
 - [x] Reverified Nov 29: Spark/no linked billing, free model quota/pricing, existing
   localhost App Check passes; enforcement unchanged. See DESKTOP_ACCEPTANCE_20261129.md.
 - [x] Accepted-main desktop matrix: 60/60 cloud clauses, 70/70 masked/restored
@@ -90,9 +100,14 @@ Owner: our cloud/privacy integration; coordinate engine/native-owned changes.
 - [x] Actual Workbench chat answer/source/citation/reset and real failure/recovery
   checked. Citation defect reproduced/fixed: cited collapsed source now opens,
   receives focus and supports Enter; five DOM cases, 774 tests/types/build pass.
-- [ ] Genuine offline/device-fallback/source verification. Native Chrome controls
-  still find no window; user asked to bring Chrome onto the visible desktop.
-  No network change or offline pass claimed. See PRODUCT_ACCEPTANCE_20261129.md.
+- [x] Genuine DevTools Offline: local mask 26,582 ms/10 values; one approved
+  analysis returned 4/4 with truthful on-device labels. Chat refused offline.
+  Restored No throttling; no auto-resend. Fresh preview/approval produced one
+  correct cloud recovery answer. See OFFLINE_ACCEPTANCE_20261129.md.
+- [x] Preserve first offline financial-reference error; shared web/native analysis
+  guard rejects explicit routing/account token reversals. Eight original failures,
+  791 final tests/types/build/guards pass. No inference rerun after validation fix.
+  Bounded correction, not universal financial-role or chat entailment verification.
 Owner: us. Desktop work prioritized by user while phone away; physical step 2 remains open.
 Product/release acceptance still depends on its own gates and working attestation.
 
@@ -146,12 +161,12 @@ for the currently planned web/native demo unless the owner adds it to scope.
 
 ## Position in the timeline
 
-We are beyond implementation and source integration. **Step 1 is complete; six
-acceptance/release packages remain. Step 2 is next:** verify the adopted scanner,
-wrapped generic captions and clause types on the actual iPhone. Preserve first
-failures; do not relabel synthetic regressions as repaired physical outcomes.
-Android readiness and accepted-revision cloud/device runs remain dependencies.
-Tests alone do not justify a percentage or completion date.
+We are beyond implementation/source integration and bounded desktop functional
+acceptance. **Steps 1 and 3 are complete; five packages remain.** Next independent
+priority: the captured built-in preamble classification gap. Physical scanner,
+generic-caption and clause-type evidence still needs the iPhone; first failures
+remain retained. Hosting and Android/device/release gates are separate. Tests do
+not establish universal accuracy, a percentage or a completion date.
 
 
 ## Desktop acceptance increment — November 29
@@ -171,3 +186,15 @@ fix/evidence are in PRODUCT_ACCEPTANCE_20261129.md. Genuine offline isolation is
 still pending native Chrome access. Step 3 remains open, Hosting not deployed.
 The new built-in NDA type counterexample joins step 2's quality work; all earlier
 fixture/phone outcomes retain their original scope.
+
+
+## Offline acceptance increment — November 29
+
+Native visible-tab control resolved the blocker without another human action.
+Genuine offline/fallback/chat-rejection/recovery completed. The first local
+financial-reference contradiction exposed by that run is preserved and protected
+by a narrow shared rejection guard, not a repaired model response. Step 3's bounded
+desktop functional checks are complete; five delivery packages remain. Step 2's
+classification and physical quality gates remain open. Next independent work is
+the preserved preamble misclassification, then the gated web release work. No
+Hosting deployment, payment, API activation or security weakening.
