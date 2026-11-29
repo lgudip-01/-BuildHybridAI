@@ -1729,3 +1729,129 @@ scaffold dependencies remain tracked separately.
 Consolidated main adoption PR: https://github.com/lgudip-01/-BuildHybridAI/pull/50 .
 This is a reviewable web candidate, not a main merge or mobile release. The
 complete earlier stacked history is preserved; no local/remote ref was reset.
+
+
+## Question grounding and Likhil's shared-word error — November 27, 2026
+
+- [x] Investigate #13/#17/#18 and #66/#67/#68 updates. Likhil's Halcyon error
+  is fixed in still-unmerged #66, not main/Hosting; previous work had not adopted it.
+- [x] Reproduce old-main failure and verify unchanged #66: 582 tests/typecheck.
+  Public approval posted; follow-up branch is based directly on d7b53da.
+- [x] Implement question-grounding-v1 rules and narrow shared rejection guards,
+  preserving approved dispatch, schema/placeholder/factual checks and no retries.
+- [x] Twenty meaningful captured-failure/counterexample cases; 602 tests, three
+  typechecks/build pass. One reviewed three-clause UI cloud batch: 3/3 validated,
+  restored values, no generated drafts. No broad six-sample repeat.
+- [x] Credit Likhil's closed #18 twelve-file main import check and main chat
+  authority review; retain prior six-sample and physical-phone failures separately.
+- [x] Publish source/tests on this separate stacked candidate; fetched 7673843
+  matches all three tested source/test files. Final complete-tree verification
+  accompanies the PR after the documentation upload.
+- [ ] Owner adoption required before claiming Halcyon/question fixes live.
+- [ ] Resolve remaining generic redaction/classification findings, carry #56
+  banner correction through coordinated adoption, then corrected-main acceptance
+  and Hosting release. No new deployment, billing or permission change here.
+
+Evidence, runtime observations and lexical-guard limits:
+QUESTION_GROUNDING_20261127.md. Native/Android/attestation/chat and submission
+gates remain separate. #66's original source/tests are unchanged in this branch.
+
+
+## Generic-reference masking candidate — November 27, 2026
+
+- [x] Refresh GitHub; main remains 1ac26a9; #68/#69 have no new review comments.
+  Separate candidate starts from published #69/59b5533.
+- [x] Reproduce generic Purpose/agreement-caption redaction in real mask() with
+  patterns and synthetic model entities; preserve original captured failures.
+- [x] Add contextual filters to both entity paths without a global word exemption.
+  Private-name/company counterexamples remain masked.
+- [x] Countertest/fix explicit non-prefix aliases; duplicate aliases refuse chat;
+  private aliases colliding with ordinary vocabulary block document analysis.
+- [x] Original source fails nine new mask regressions; fixed source passes.
+  Six fixtures x two modes retain 70/70 mask and 35/35 keep checks per mode.
+- [x] 627 tests, three typechecks, build and whitespace checks pass.
+- [x] Investigate classification: current instructions already state structural
+  other/main-subject rule. No broad relabeling or fixture weakening; errors remain.
+- [x] Publish and verify all five implementation/test files; complete-tree
+  verification accompanies the PR after this evidence batch.
+- [ ] Engine-owner review/adoption of this stacked candidate.
+- [ ] Bounded genuine local-model acceptance of the concrete accepted revision,
+  classification increment, coordinated corrected-main/Hosting release.
+
+Evidence and privacy/conservative-blocking limits:
+GENERIC_REFERENCE_MASKING_20261127.md. No new provider call or deployment.
+#66/#69 source and prior runtime/phone failures remain preserved.
+
+
+## Clause taxonomy and bounded evaluation — November 27, 2026
+
+- [x] Start from #70/f833dc3; main remains 1ac26a9; preserve local work and stack.
+- [x] Add clause-type-v2 definitions without label overrides or fixture changes.
+- [x] Add loopback/development-only 17-case joint-reader diagnostic with caller
+  deadlines, fixed safe reporting and no cloud analysis/retries.
+- [x] 640 tests, three typechecks/build and whitespace checks pass; no dependency
+  changes or production diagnostic output.
+- [x] One genuine Chrome run: 16/17 overall, 10/11 prior-mismatch cohort, 6/6
+  controls. NDA c2 remains wrong. Phone failures are not claimed fixed by Chrome.
+- [x] Record actual receipt and limits in CLASSIFICATION_EVALUATION_20261127.md
+  and reports/classification-local-20261127.json.
+- [ ] Review/adopt the stacked candidate; no main merge or deployment here.
+- [ ] Genuine full-mask acceptance on accepted revision, preserve #56 banner
+  correction, then corrected-main/Hosting acceptance. Native gates remain separate.
+
+
+## Current-main cloud follow-up to #72 — November 28, 2026
+
+- [x] Refresh main at 7aa3b63: #64/#65/#66 merged; unsafe blanket document-title
+  exemption removed after #70 counterexamples. Preserve the email-domain fix.
+- [x] Frozen isolated main: 586 tests, three typechecks, nine Firebase checks and
+  configured build. Fresh Spark/no-billing, enforced App Check, pricing/quota
+  checks; existing localhost attestation passed with no new token registration.
+- [x] One reviewed batch per public fixture: 60/60 cloud, 70/70 masked/restored
+  fixture strings, 35/35 keep checks, no placeholders/drafts/failures. 59/60 types;
+  freelance ownership remains payment. Offer still requires review. Content
+  defects preserved; no inference retries or deployment.
+- [x] Record full public-fictional receipts in reports/main-cloud-20261128.json
+  and MAIN_CLOUD_CHECK_20261128.md. Hosting confirmed older than current main.
+- [ ] Main-based #69/#70/#71 adoption candidate, incorporating new main safety
+  and vault/review work, followed by owner review and accepted-revision checks.
+- [ ] Corrected-main content/Hosting gate; native/Android/attestation/camera/chat
+  and submission remain separate. #67 SaaS candidate already ran once locally;
+  main adoption and actual phone cloud checks remain unverified.
+
+
+## Consolidated web quality adoption — November 28, 2026
+
+This checkpoint supersedes historical branch/main status above; earlier test
+and model measurements remain unchanged and tied to their original revisions.
+
+- [x] Main 7aa3b63 plus #69/#70/#71 and #74 reconciled in a separate candidate.
+  No source conflicts; tracker append conflict resolved by preserving both.
+- [x] Preserve #64 vault/startup, #65 email-domain and #66 Halcyon changes, and
+  7aa3b63's private-title safety correction. Existing safety regressions pass.
+- [x] Four #74 captured-output replays fail with main's old shared guard and
+  pass with the combined guard, on cloud and device paths; no model rerun.
+- [x] 648 tests, three typechecks, nine Firebase checks/build and whitespace
+  checks pass. No dependency, provider, access, billing or Hosting changes.
+- [ ] Owner adoption review, accepted-revision genuine full masking, then
+  corrected-main cloud/content/Hosting gates. #74 is baseline evidence only.
+- [ ] Native/mobile/main/Android/chat/attestation/camera gates remain separate.
+  Carry existing #56 banner correction; preserve #67's local SaaS evidence.
+- [ ] #73 submission/video drafts and truthful README/platform claims remain
+  conditional on the actual release; no extension or paid native release claim.
+
+Provenance, merge decisions and limits: WEB_QUALITY_ADOPTION_20261128.md.
+
+## OCR-wrapped generic-reference follow-up — November 29, 2026
+
+- [x] User is checking teammate merge authorization; keep GitHub merges pending.
+- [x] Independently reproduce six #77 caption/action line-break overmasks with
+  real-engine preview tests. Preserve original failure; no device replay claim.
+- [x] Match wrapped context within one paragraph using original text offsets;
+  reject company-suffix/defined-alias exemptions and separate-paragraph context.
+- [x] 18 new tests; branch 666 tests, three types/build. Combined c12e324:
+  769 tests, three types/build, Firebase/integration/scanner privacy checks pass.
+- [ ] Engine owner review/adoption and accepted-revision physical/cloud checks
+  remain separate. No merge, provider/device call, signing or billing change.
+
+Exact changes, failure provenance and limits: OCR_GENERIC_REFERENCE_20261129.md.

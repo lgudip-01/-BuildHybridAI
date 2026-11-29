@@ -1,7 +1,19 @@
 import { describe, expect, it } from 'vitest';
-import { findNames, findPatterns, isGeneric } from './regex';
+import { findNames, findPatterns, isGeneric, isGenericReference } from './regex';
 
 const found = (text: string) => findPatterns(text).map((s) => [s.kind, s.value]);
+
+describe('wrapped generic references', () => {
+  const caption = 'Proprietary Information and Inventions Agreement';
+  it.each(['\n\n', '\n \n', '\r\n\r\n'])('does not borrow a document action across a paragraph boundary %j', gap => {
+    expect(isGenericReference(`You must sign${gap}the standard ${caption}.`, caption)).toBe(false);
+    expect(isGenericReference(`Sign the standard Proprietary Information${gap}and Inventions Agreement.`, caption)).toBe(false);
+  });
+  it('requires every occurrence to be contextual, including a later independent wrapped name', () => {
+    const text = `Sign the standard ${caption}.\n${caption} signs this contract.`;
+    expect(isGenericReference(text, caption)).toBe(false);
+  });
+});
 
 describe('findPatterns', () => {
   it.each([
