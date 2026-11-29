@@ -2303,3 +2303,20 @@ Post-scan container inventory: 101 entries/33 files; Documents empty, tmp no fil
 no image/PDF suffixes. Opaque WebKit/Metal caches and system SplashBoard snapshot
 exist; no blanket image-deletion claim. Runtime device logs were not captured,
 so log privacy remains unverified. No app data/settings changed.
+
+## Refreshed delivery plan — November 29, 2026
+
+- [x] Refreshed mention/review searches, refs and relevant issue/PR timelines;
+  camera/attestation requests already answered, main unchanged at 7aa3b63.
+- [x] Credit Aarush's independent combined 745-test/four-build evidence on #75.
+- [x] Review #79 source and run its four signing-hygiene plus five scanner checks.
+  Partial signing fields without storeFile bypass validation; notify author and
+  require a negative-case regression. No full Gradle/signing acceptance claimed.
+- [x] Reconcile #77's existing generic-title and clause-type-v2 work with camera
+  failures; avoid duplicate fixes. OCR paragraph grouping remains separate.
+- [ ] Execute the seven remaining delivery packages in DELIVERY_ROADMAP_20261129.md:
+  integration/adoption; quality gaps; web cloud/chat acceptance; Hosting; iPhone;
+  Android; freeze/technical handoff. Close only with actual acceptance evidence.
+
+The current phase is integration/quality/release verification, not initial
+implementation. Paid iOS release attestation remains excluded by standing policy.

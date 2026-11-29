@@ -1,0 +1,117 @@
+# Cloud AI / Firebase delivery roadmap — November 29, 2026
+
+## Verified checkpoint
+
+Main remains 7aa3b637f9651d0cd9705aa6f7f41d86fff2b79e. The primary checkout's
+local divergent history and every existing worktree remain preserved. New fixes
+and evidence are reviewable branches, not accepted-main or deployed behavior.
+
+Refreshed refs, mention searches, outstanding review requests and recent PRs;
+read current #62/#72/#13/#17/#30/#75/#77/#78/#79/#80 discussions. No new unanswered
+camera/attestation comment follows our #62/#72 replies. #75 still requests our
+review; our source review is already posted. Aarush independently reproduced
+745 combined tests, typechecks, four native builds and simulator fallback.
+Credit those as his build evidence, not our phone/cloud acceptance.
+
+Already completed in our scope:
+- Cloud analyzer, strict schemas/placeholders, approval boundaries, source
+  reporting/restoration, bounded failures and guarded chat interfaces implemented.
+- Actual-main six-fixture cloud matrix: 60/60 validated, 70/70 mask/restoration,
+  35/35 fixture keep on 7aa3b63 (#74); content weaknesses preserved.
+- Main-based question-grounding/generic-term/taxonomy adoption prepared in #77;
+  abandoned-native-call fence corrected in #78; combined local trial 745 tests.
+- Physical iPhone local model exercised; five camera previews independently
+  inspected: 61/61 mask, 30/30 fixture keep. Original NDA is user-reported/unscored.
+- Camera X-dismissal preserves SaaS and its original masked preview. Post-scan
+  Documents/tmp empty; opaque caches/system snapshot and runtime logs unverified.
+- Incremental optional Firebase plist signing defect reproduced/fixed and actual
+  config absent/present signature transitions verified; published #80, full tree
+  matched locally. Eight config and five scanner source/privacy checks pass.
+- Teammates received bounded camera results in #62 and cost/attestation gates in
+  #72. No cloud/provider/billing/deployment change in this checkpoint.
+
+## Seven remaining delivery steps
+
+These are work packages, not a promise of seven tool calls or seven user actions.
+A step closes only when its acceptance checks pass; failures stay recorded.
+
+### 1. Finish integration review and coordinate accepted source
+- [ ] #79: reject partial signing inputs when storeFile is absent; current source
+  gates all validation on storeFile alone. Four hygiene checks pass, but this
+  behavior has not been runtime-verified here; no local Gradle distribution found.
+- [ ] Coordinate owner adoption of #75/#76/#78, #77, #80 and corrected #79.
+- [ ] Preserve both roadmap histories; freeze actual accepted SHA and verify its
+  tree/tests/typechecks/web/native build evidence. No owner merge inferred.
+Owner: repository/native owners for adoption; our review and conflict checks.
+
+### 2. Close demonstrated content and scanner quality gaps
+- [ ] Reconcile #77's existing generic-agreement protection and clause-type-v2
+  against the recorded phone failures; do not reimplement corrected older code.
+- [ ] Fix/test remaining OCR paragraph grouping with captured-input provenance;
+  preserve the offer-letter 8-vs-11 first result and all original type failures.
+- [ ] Recheck unsafe-title/name counterexamples; retain strict masking, ambiguity,
+  approval and output validation. No retry-until-green or universal accuracy claim.
+Owner: our cloud/privacy integration; coordinate engine/native-owned changes.
+
+### 3. Accept the final web cloud and chat path
+- [ ] Reverify actual no-cost/billing/quota/App Check prerequisites before inference.
+- [ ] One bounded six-sample matrix on accepted source: source-confirmed results,
+  content, masking, restoration, unknown placeholders, stale/reused approvals.
+- [ ] Actual chat answers with local question preview/approval, privacy/citations,
+  reset/stale handling; verify offline/error behavior and source labels.
+Owner: us. Depends on steps 1–2, existing free quota and working attestation.
+
+### 4. Publish and verify the web demo
+- [ ] Deploy only the accepted, content-approved build through verified no-billing
+  Hosting; match served assets to its source/build.
+- [ ] Verify judge URL with normal web attestation, desktop and phone layouts,
+  keyboard/accessibility and deletion; close finished task tabs.
+Owner: us. Depends on step 3; no plan upgrade, billing linkage or paid service.
+
+### 5. Close iPhone functional and privacy evidence
+- [ ] Install accepted configured/signed revision and verify local masking through
+  genuine approval, cloud analysis and restored output on the physical iPhone.
+- [ ] Resolve/retain NDA scoring gap, OCR grouping, measured Save-to-text latency,
+  runtime console and bounded image-storage evidence after relevant fixes.
+- [ ] Verify native chat or explicitly retain its release stop and document the
+  resulting demo limitation; a source implementation alone is not acceptance.
+Owner: us with occasional device authentication/camera help when tools cannot act.
+Depends on steps 1–3. Private free Personal Team testing, not public iOS release.
+
+### 6. Close Android device and no-cost attestation gates
+- [ ] Aarush confirms private release-key owner/backup workflow and actual public
+  certificate SHA-256; never publish key/password/debug token.
+- [ ] Likhil supplies model, Android version and Play services; verify actual Nano
+  support separately from camera/Play Integrity compatibility.
+- [ ] Review concrete no-cost outside-Play registration before activation; keep
+  device integrity required and enforcement intact. Stop at billing/new terms.
+- [ ] Signed-release physical run, source confirmation, masking/cloud/restoration,
+  scanner/log/cleanup checks. Emulator or unsigned APK does not satisfy this.
+Owner: us for Console verification; Aarush/Likhil for release identity/device.
+Depends on those prerequisites; no completion date claimed without them.
+
+### 7. Freeze and hand off an honest demo
+- [ ] Publish final accepted SHA/build, evidence, known limits, supported platform
+  distinctions and a repeatable fictional-data demo checklist.
+- [ ] Reconcile remaining issues; retain only necessary private test access and
+  coordinate safe debug-token cleanup after testing.
+- [ ] Supply factual Cloud AI/Firebase/platform notes to video/submission owners.
+Owner: us for technical handoff; teammates own video/Devpost submission.
+Depends on prior evidence or explicit, documented scope decisions.
+
+## Excluded paid paths and separate team work
+
+Paid Apple Developer/App Attest and paid store enrollment remain prohibited.
+Public mobile web and private free-signed iOS testing are distinct from a public
+native store release. Android remains a candidate until physical proof exists.
+Video production, participant eligibility, Devpost submission and extension UI
+are team deliverables; they are not silently counted as completed by our checks.
+The extension's initial scaffold is still an external dependency, not a blocker
+for the currently planned web/native demo unless the owner adds it to scope.
+
+## Position in the timeline
+
+We are beyond initial implementation and in integration, quality correction and
+release verification. Seven delivery packages remain above. Tests and older
+branch runs do not justify a percentage or a completion date; owner adoption,
+Android readiness and actual accepted-revision device runs are still dependencies.
