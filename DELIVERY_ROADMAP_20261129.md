@@ -70,6 +70,9 @@ Owner: repository/native owners for adoption; our review and conflict checks.
   680 branch tests / 751 combined tests, typechecks/build and privacy checks pass.
 - [x] Existing private-title/name counterexamples and approval/output checks pass;
   no weakened privacy or model retries. Preserve original physical failures.
+- [ ] Address the captured built-in NDA preamble misclassification: first real
+  Chrome run non_compete, later other with unchanged classification source.
+  Preserve variability; do not infer a repair from later success.
 - [ ] Verify actual accepted-revision phone segmentation/content after adoption;
   original offer 8-vs-11 result, overmasking and type errors remain first evidence.
 Owner: our cloud/privacy integration; coordinate engine/native-owned changes.
@@ -84,8 +87,12 @@ Owner: our cloud/privacy integration; coordinate engine/native-owned changes.
 - [x] Three real diagnostic chat calls: rent/c5, deposit/c6 with masked history,
   insurance insufficient_context. All HTTP 200; raw fixture values absent from
   observed generation bodies. Question edit and document reset clear authority.
-- [ ] Product-flow/citation navigation and genuine offline/error/source checks.
-  Native Chrome controls currently find no window; no offline pass claimed.
+- [x] Actual Workbench chat answer/source/citation/reset and real failure/recovery
+  checked. Citation defect reproduced/fixed: cited collapsed source now opens,
+  receives focus and supports Enter; five DOM cases, 774 tests/types/build pass.
+- [ ] Genuine offline/device-fallback/source verification. Native Chrome controls
+  still find no window; user asked to bring Chrome onto the visible desktop.
+  No network change or offline pass claimed. See PRODUCT_ACCEPTANCE_20261129.md.
 Owner: us. Desktop work prioritized by user while phone away; physical step 2 remains open.
 Product/release acceptance still depends on its own gates and working attestation.
 
@@ -155,3 +162,12 @@ bounded results above. Step 3 stays open for product/offline/error verification;
 step 2 and phone gates remain open. Six overall delivery packages still remain,
 with substantial desktop acceptance now recorded. Next independent work is the
 product-flow/citation/offline gate, followed by Hosting only after its prerequisites.
+
+
+## Product acceptance increment — November 29
+
+Citation navigation and actual product failure/reset checks are complete; source
+fix/evidence are in PRODUCT_ACCEPTANCE_20261129.md. Genuine offline isolation is
+still pending native Chrome access. Step 3 remains open, Hosting not deployed.
+The new built-in NDA type counterexample joins step 2's quality work; all earlier
+fixture/phone outcomes retain their original scope.

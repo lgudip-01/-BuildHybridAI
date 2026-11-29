@@ -47,7 +47,14 @@ export function ChatPanel({ conversation, citationPrefix = 'review-' }: { conver
         <p className="meta">Answered in cloud · Details restored on this device · Not legal advice</p>
         <p className="chat-text">{message.answer}</p>
         {message.citations.length > 0 && <nav aria-label={`Sources for answer ${index + 1}`}>
-          {message.citations.map(id => <a key={id} href={`#${citationPrefix}${encodeURIComponent(id)}`}>Clause {id}</a>)}
+          {message.citations.map(id => <a key={id} href={`#${citationPrefix}${encodeURIComponent(id)}`}
+            onClick={event => {
+              if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+              const target = event.currentTarget.ownerDocument.getElementById(`${citationPrefix}${id}`);
+              // A fragment focuses the details element but does not open its own body.
+              // Keep native scrolling/focus and ordinary links to analysis cards.
+              if (target instanceof HTMLDetailsElement) target.open = true;
+            }}>Clause {id}</a>)}
         </nav>}
       </li>)}
     </ol>}
