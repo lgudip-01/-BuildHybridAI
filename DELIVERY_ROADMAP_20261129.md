@@ -2,9 +2,19 @@
 
 ## Verified checkpoint
 
-Main remains 7aa3b637f9651d0cd9705aa6f7f41d86fff2b79e. The primary checkout's
-local divergent history and every existing worktree remain preserved. New fixes
-and evidence are reviewable branches, not accepted-main or deployed behavior.
+Accepted source: **04388a1dbdff98c99fa181f843982d0664cff63b**, merged November 29
+with the user's confirmed teammate authorization. PRs #75–#83 are merged in
+stack order. Both original project folders, local divergent history and every
+existing worktree remain preserved. Hosting is unchanged; this is source/build
+acceptance, not live cloud or physical-device acceptance.
+
+Actual-main verification: **550 web + 219 engine tests**, three typechecks, web
+production build, Firebase/engine-integration/native/privacy/signing guards and
+unsigned iOS Debug simulator build passed. All 63 bundled web assets match.
+See MERGED_MAIN_ACCEPTANCE_20261129.md for exact evidence and limits.
+
+The following earlier checkpoint is historical; it describes evidence available
+before this adoption. Its pending-adoption statements are superseded here.
 
 Refreshed refs, mention searches, outstanding review requests and recent PRs;
 read current #62/#72/#13/#17/#30/#75/#77/#78/#79/#80 discussions. No new unanswered
@@ -30,7 +40,7 @@ Already completed in our scope:
 - Teammates received bounded camera results in #62 and cost/attestation gates in
   #72. No cloud/provider/billing/deployment change in this checkpoint.
 
-## Seven remaining delivery steps
+## Delivery steps — step 1 complete, six remain
 
 These are work packages, not a promise of seven tool calls or seven user actions.
 A step closes only when its acceptance checks pass; failures stay recorded.
@@ -43,9 +53,13 @@ A step closes only when its acceptance checks pass; failures stay recorded.
   passes 745 tests, three typechecks/build and native/privacy/parity guards.
   Actual iOS Debug simulator build succeeds; 63 bundled web assets match,
   logging none. No new Android APK, phone/cloud acceptance or main merge.
-- [ ] Coordinate owner adoption of #75/#76/#78, #77, #80 and corrected #79.
-- [ ] Preserve both roadmap histories; freeze actual accepted SHA and verify its
-  tree/tests/typechecks/web/native build evidence. No owner merge inferred.
+- [x] User confirmed teammate merge authorization; #75–#83 merged in dependency
+  order, including all four child corrections before their parent stacks.
+- [x] Preserve both tracker append histories and original branches; freeze actual
+  accepted source 04388a1. Runtime/config/test tree equals reviewed c12e324.
+  All 769 tests, three typechecks, production build, native/privacy/signing guards
+  and actual-main unsigned iOS simulator compile pass. Android APK/physical runs
+  remain separate step 6 gates, not implied by source integration.
 Owner: repository/native owners for adoption; our review and conflict checks.
 
 ### 2. Close demonstrated content and scanner quality gaps
@@ -118,7 +132,9 @@ for the currently planned web/native demo unless the owner adds it to scope.
 
 ## Position in the timeline
 
-We are beyond initial implementation and in integration, quality correction and
-release verification. Seven delivery packages remain above. Tests and older
-branch runs do not justify a percentage or a completion date; owner adoption,
-Android readiness and actual accepted-revision device runs are still dependencies.
+We are beyond implementation and source integration. **Step 1 is complete; six
+acceptance/release packages remain. Step 2 is next:** verify the adopted scanner,
+wrapped generic captions and clause types on the actual iPhone. Preserve first
+failures; do not relabel synthetic regressions as repaired physical outcomes.
+Android readiness and accepted-revision cloud/device runs remain dependencies.
+Tests alone do not justify a percentage or completion date.

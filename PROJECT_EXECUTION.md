@@ -2516,3 +2516,21 @@ Provenance, merge decisions and limits: WEB_QUALITY_ADOPTION_20261128.md.
   remain separate. No merge, provider/device call, signing or billing change.
 
 Exact changes, failure provenance and limits: OCR_GENERIC_REFERENCE_20261129.md.
+
+
+## Authorized integration completed — November 29, 2026
+
+- [x] User confirmed teammate merge approval. Merge #75–#83 in dependency order;
+  child corrections precede parent integration. Preserve all branches/folders.
+- [x] Resolve only tracker append conflicts by retaining both histories. Verify
+  all nine original heads are ancestors and every appended history remains.
+- [x] Freeze actual main 04388a1dbdff98c99fa181f843982d0664cff63b. Runtime,
+  config and tests equal the reviewed c12e324 integration candidate.
+- [x] Actual-main 550 web + 219 engine tests, three typechecks, production build,
+  Firebase/engine/native/privacy guards and 22 signing cases pass. Actual iOS
+  Debug simulator compile succeeds without signing; 63 web assets match.
+- [x] Close roadmap step 1; six acceptance/release packages remain. Evidence and
+  scope: MERGED_MAIN_ACCEPTANCE_20261129.md. Earlier pending-merge notes are
+  historical. No new cloud/device run, deployment, billing/access or paid service.
+- [ ] Next: step 2 physical accepted-source OCR/content verification. Preserve
+  original offer segmentation/type/generic-title failures and unscored NDA.
