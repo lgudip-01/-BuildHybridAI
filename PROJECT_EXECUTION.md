@@ -2229,6 +2229,130 @@ then run bounded six-fixture content/source/restoration checks and only release
 the verified main through the existing no-billing Hosting path. Native #67 owner
 review/adoption and Android physical-model readiness remain separate tracks.
 
+
+## New tags and scanner/attestation requests — November 28, 2026
+
+- [x] Re-read recent refs/issues/PRs and tags; main unchanged at 7aa3b63.
+  Aarush approved #78 and plans coordinated #75/#76 adoption. #77 addresses
+  Likhil's existing main-integration request; owner adoption still pending.
+- [x] Verify official iOS free-account App Attest restriction, Android Cloud-only
+  setup/outside-Play requirements and quotas. Fresh Spark/no linked billing;
+  native production providers remain unregistered. No activation/access change.
+- [x] Prepare #75 scanner build with existing free identity and ignored config.
+  Discover/reproduce incremental config copy invalidating signature despite
+  BUILD SUCCEEDED; declare generated-resource output and pin the regression.
+- [x] Actual config absent/present incremental builds and deep/strict signatures
+  pass after the fix; config and all 63 web assets match, logging none. Installed
+  final configured build. No physical camera/model/cloud acceptance claimed.
+- [ ] Human camera capture of six public fixtures plus cancellation/log/storage
+  checks; first-run failures preserved. Mirroring cannot access the camera.
+- [ ] Aarush release certificate SHA-256/keystore ownership and Likhil's physical
+  Android model/version/Play services information, then scoped no-cost setup.
+- [ ] Owner source adoption, accepted-main/device checks, native chat/release
+  attestation and submission gates remain separate. No paid iOS enrollment.
+
+Sources, precise readiness and first-capture camera matrix: REPO_REQUESTS_20261128.md.
+NDA: user reported 10 scanned clauses and 18,770 ms masking with important values
+masked. User force-closed before independent inspection; original preview lost,
+mask/keep and coverage checks remain unscored. No repeat or cloud approval.
+
+Freelance physical screen-camera first run: ten clauses, 18,370 ms, 14 ledger
+entries; visual 15/15 mask and 6/6 keep checks, including masked OCR-misread
+signature surname. Forced scan warning present; no cloud approval or rerun.
+Type quality 7/10 with three mismatches preserved. Save-to-text latency unmeasured.
+Four untouched captures plus cancellation/log/storage checks remain; NDA remains
+user-reported/unscored. Detailed evidence: REPO_REQUESTS_20261128.md.
+
+Lease first physical screen-camera run — November 29: 10 clauses, 23,254 ms,
+12 ledger entries; visual 14/14 mask and 5/5 keep. Scan warning present. Types
+8/10, title/pets governing-law mislabels preserved. OCR asterisk/registered-mark
+artifacts retained in evidence. No cloud approval or rerun. Three untouched
+captures and cancellation/log/storage gates remain; NDA still independently
+unscored. Details: REPO_REQUESTS_20261128.md.
+
+Offer-letter first physical screen-camera run — November 29: eight clauses vs
+expected eleven; closing content present but merged into at-will group. 15,778 ms,
+12 ledger entries; visual 10/10 mask and 6/6 fixture keep. Review warning states
+all scanned clauses read, names need confirmation. Additional generic agreement
+title overmask and greeting governing-law misclassification preserved as failures.
+No cloud approval/rerun. Two untouched captures, cancel/log/storage and targeted
+content/segmentation follow-up remain. Details: REPO_REQUESTS_20261128.md.
+
+Promissory-note first physical screen-camera run — November 29: nine clauses,
+17,819 ms, 13 ledger entries; visual 14/14 mask and 5/5 keep, scan warning present.
+Types 7/9: title/prepayment misclassified. OCR POR/FOR and quotation artifacts
+preserved. Operator-inserted tab immediately removed before first mask; restoration
+verified and provenance disclosed. No cloud approval/rerun. Last untouched capture:
+SaaS; cancel/log/storage and targeted quality fixes remain. NDA still unscored.
+
+SaaS first physical screen-camera run — November 29: ten clauses, 21,538 ms,
+nine ledger entries; visual 8/8 mask, 8/8 keep; scan warning present. Types 5/10,
+incorrect governing-law/confidentiality labels preserved. No cloud approval/rerun.
+All six first captures reported; five independently inspected: 61/61 mask,
+30/30 fixture keep, with offer-letter extra agreement-title overmask and paragraph
+merging outstanding. NDA independently unscored after user force-close.
+Next checklist: physical camera cancel retains SaaS text/preview; inspect device
+logs/storage if available; publish exact evidence and scoped quality follow-ups.
+
+Physical camera cancellation — November 29: user dismissed scanner via top-left X;
+independent UI inspection confirms ten-clause SaaS and original nine-replacement,
+21,538 ms preview/warning preserved. Pass; no model rerun or cloud approval.
+Next: device log/storage privacy evidence, publish findings and targeted fixes.
+
+Post-scan container inventory: 101 entries/33 files; Documents empty, tmp no files,
+no image/PDF suffixes. Opaque WebKit/Metal caches and system SplashBoard snapshot
+exist; no blanket image-deletion claim. Runtime device logs were not captured,
+so log privacy remains unverified. No app data/settings changed.
+
+## Refreshed delivery plan — November 29, 2026
+
+- [x] Refreshed mention/review searches, refs and relevant issue/PR timelines;
+  camera/attestation requests already answered, main unchanged at 7aa3b63.
+- [x] Credit Aarush's independent combined 745-test/four-build evidence on #75.
+- [x] Review #79 source and run its four signing-hygiene plus five scanner checks.
+  Partial signing fields without storeFile bypass validation; notify author and
+  require a negative-case regression. No full Gradle/signing acceptance claimed.
+- [x] Reconcile #77's existing generic-title and clause-type-v2 work with camera
+  failures; avoid duplicate fixes. OCR paragraph grouping remains separate.
+- [ ] Execute the seven remaining delivery packages in DELIVERY_ROADMAP_20261129.md:
+  integration/adoption; quality gaps; web cloud/chat acceptance; Hosting; iPhone;
+  Android; freeze/technical handoff. Close only with actual acceptance evidence.
+
+The current phase is integration/quality/release verification, not initial
+implementation. Paid iOS release attestation remains excluded by standing policy.
+
+## Step 1 integration-preparation increment — November 29, 2026
+
+- [x] #79 partial-input bug reproduced against actual Groovy source; #81 supplies
+  narrow correction and 22 passing synthetic configuration cases. No real key.
+- [x] Combined candidate 413cbdb verified: 745 tests, three typechecks/build,
+  Firebase/engine/native/privacy/parity checks; iOS Debug simulator build passes,
+  63 bundled web files match and logging remains none.
+- [x] Publish #81, full-tree verify, tag Aarush/Likhil in #79/#75 for coordinated
+  adoption. Main unchanged; original folders/branches preserved.
+- [ ] Step 1 remains open for owner adoption and actual accepted-main freeze.
+  No Android APK build, real phone/cloud run, signing identity, billing/provider,
+  deployment or paid service in this increment. Do not advance acceptance claims.
+
+Details: INTEGRATION_READINESS_20261129.md in #81. Seven delivery packages still
+remain until their gates close; step 1's independent preparation is complete.
+
+## Independent scanner-quality preparation — November 29, 2026
+
+- [x] Owner adoption still pending; user requested the next independent step.
+  Preserve first phone outcomes and inspect existing #77 fixes before changes.
+- [x] Synthetic compressed-spacing regression fails old scanner source (one
+  closing group vs four); preserve failure, not an exact-phone-box replay.
+- [x] Conservative spacing/width/termination/form cue retains text and wrapping;
+  six added controls, 29 scanner tests / 680 branch tests pass, three types/build.
+- [x] Clean application to combined candidate bb59045: 751 tests, three types,
+  build, Firebase/engine-integration/privacy checks pass. #77 existing generic-
+  reference and classification-policy work retained; no duplicate model change.
+- [ ] Accepted-source owner adoption and physical OCR/content verification still
+  open; original eight-clause offer and classification/overmasking failures remain.
+  No model/cloud/device run, native build, billing/access or deployment change.
+
+Details and exact synthetic/physical evidence limits: SCAN_PARAGRAPH_QUALITY_20261129.md.
 ## Signing gap correction and integration readiness — November 29, 2026
 
 - [x] Re-read current #75–#80 heads/replies; main unchanged, branches unmerged.

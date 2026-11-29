@@ -35,9 +35,12 @@ assert resource_positions and order.index(phase_id) > max(resource_positions)
 assert phase["shellPath"] == "/bin/sh"
 assert str(phase["alwaysOutOfDate"]) == "1"
 assert str(phase["runOnlyForDeploymentPostprocessing"]) == "0"
+assert phase.get("outputPaths") == [
+    "$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/GoogleService-Info.plist"
+], "Declare the bundled resource so incremental builds invalidate the app signature."
 script = phase["shellScript"]
 subprocess.run(["/bin/sh", "-n"], input=script, text=True, check=True)
-print("PASS: parsed Xcode phase is scheduled once after Resources for every build; shell syntax valid")
+print("PASS: Xcode phase declares signed-resource output and runs once after Resources; shell syntax valid")
 
 with tempfile.TemporaryDirectory(prefix="clauseguard-config-bundle-") as scratch:
     root = Path(scratch)
