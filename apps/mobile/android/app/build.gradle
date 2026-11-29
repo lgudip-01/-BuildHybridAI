@@ -18,7 +18,8 @@ def releaseSigning = [
     keyAlias     : signingValue('keyAlias', 'CLAUSE_GUARD_KEY_ALIAS'),
     keyPassword  : signingValue('keyPassword', 'CLAUSE_GUARD_KEY_PASSWORD'),
 ]
-def signRelease = releaseSigning.storeFile != null
+// Any supplied value means signing was requested; reject incomplete inputs rather than silently building unsigned.
+def signRelease = releaseSigning.values().any { it != null }
 if (signRelease) {
     // Name what is missing, never a value.
     def missing = releaseSigning.findAll { it.value == null }.collect { it.key }
