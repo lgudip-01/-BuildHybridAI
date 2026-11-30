@@ -29,7 +29,7 @@ Hybrid inference splits the work. A small model on the device can find what's pr
 1. **Load a contract.** Paste it, or import a PDF or Word file. The file is read in the browser and never uploaded.
 2. **Mask it on the device.** Gemini Nano reads each clause, finds people and companies, and labels the clause type. Pattern rules catch emails, phone numbers, amounts, dates, account numbers, addresses, web addresses and IDs. Every value becomes a placeholder such as `[PARTY_A]` or `[AMOUNT_1]`. The same company keeps the same placeholder everywhere, including short forms like "Northwind" for "Northwind Analytics, Inc.".
 3. **Check before sending.** A leak check scans the masked text again and blocks the send if any known value or pattern match is still there. You see the exact text that will leave the device. You can mask anything else by hand, then approve.
-4. **Analyze in the cloud.** Gemini returns a risk level, a plain-English explanation, a suggested rewrite and questions to ask the other side for each clause, in a fixed JSON shape that is checked before it's shown.
+4. **Analyze in the cloud.** Gemini returns a risk level, a plain-English explanation and questions to ask the other side for each clause, plus a suggested rewrite when one can be grounded in the clause's own text. Every answer has a fixed JSON shape that is checked before it's shown.
 5. **Restore on the device.** The real names come back from an encrypted local vault, and each clause card shows whether it ran in the cloud or on the device.
 6. **Ask questions.** Chat about the contract. Each question is masked on the device the same way, shown to you, and sent only after you approve it. The answer comes back with the names restored.
 7. **Delete it.** One button removes the document and its saved values. Saved values also expire on their own after a day.
@@ -50,9 +50,7 @@ Everything runs through **Firebase AI Logic**. Each job uses the inference mode 
 - **Firebase Hosting** serves the web app.
 - **Privacy engine (TypeScript, shared by web and mobile):** pattern rules plus the model's reading, a leak check that fails closed, and an approval guard that only accepts the untouched, current result of a masking run. A copied, edited or outdated preview can't be sent. Real values are kept in an AES-GCM vault in IndexedDB with a non-extractable key, and in the Android Keystore or iOS Keychain on phones.
 - **Web:** React and Vite. PDF import uses pdf.js and Word import uses mammoth, both in the browser.
-- **Mobile:** Capacitor wraps the same React app. A Kotlin plugin uses Firebase AI Logic with Gemini Nano on Android, and a Swift plugin uses Apple Foundation Models on iOS.
-
-*Keep the Mobile bullet only if the mobile PRs are merged into main before the deadline. Otherwise say the mobile apps are in progress and select Web only.*
+- **Mobile:** Capacitor wraps the same React app. A Kotlin plugin uses Firebase AI Logic with Gemini Nano on Android, and a Swift plugin uses Firebase AI Logic with Apple Foundation Models on iOS. Phones can also scan a paper contract with the camera and read it on the device. The mobile apps are development builds, not published in a store; the hosted web app also works in a phone's browser.
 
 ## Challenges we ran into
 
@@ -69,7 +67,7 @@ On six sample contracts (an NDA, a freelance agreement, a lease, an offer letter
 - **Leak check:** each of the 70 real values was planted back into the masked text, and the send was blocked 70 times out of 70.
 - **Failure cases:** with the model missing, crashing, answering in prose, or finding no names, every value was still masked.
 - **Imports:** all 12 PDF and Word versions of the samples split into the same clauses as the pasted text.
-- **Tests:** 586 automated tests cover the privacy engine, the approval guard, chat and the web app.
+- **Tests:** 791 automated tests cover the privacy engine, the approval guard, chat, the web app and the native bridges.
 
 ## What we learned
 
@@ -93,9 +91,9 @@ The repository started on November 12, 2026, during the submission period. All o
 
 ## Platforms to select
 - **Web (Chrome):** yes.
-- **Android and iOS:** only if the mobile PRs are merged into main before the deadline and the video shows the app running on a phone.
+- **Android and iOS:** the native code is on main (#75), but only select them if the final video shows that app running on a phone. The current cut shows the web app only.
 
 *Before submitting:*
 - Every team member must be added to the Devpost project.
 - Each member must confirm their eligibility in #30.
-- The README still describes a Chrome extension. Either build it or reword that line, because judges check that the app works as described.
+- The README no longer promises a Chrome extension; it is listed under What's next.

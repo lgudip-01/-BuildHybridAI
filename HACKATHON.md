@@ -105,20 +105,20 @@ $30,000 in total.
 
 ## Where Clause Guard stands
 
-As of November 17, 2026. Stage one is pass or fail, so every unchecked **required** item below can disqualify the submission.
+As of November 29, 2026, main at a950f46. Stage one is pass or fail, so every unchecked **required** item below can disqualify the submission.
 
 | Requirement | Status | Owner |
 | --- | --- | --- |
-| Firebase AI Logic imported and called at runtime (required) | Done: `apps/web/src/webBridge.ts` runs Gemini Nano through `getGenerativeModel` and `generateContent` | Likhil Gudipati |
-| Hybrid inference: on-device with cloud fallback (core of the challenge) | On-device masking works; the cloud call `analyze()` is still a stub | Dhruv Vyas |
-| App Check (required by Firebase AI Logic) | Not in the code yet | Dhruv Vyas |
-| Web (Chrome) app runs | Done: on the six sample contracts, Gemini Nano masks 70/70 values and keeps 34/34 terms | Likhil Gudipati, Sai Nagadheeraj Kamsani |
-| Android and iOS apps (Grand Prize consideration) | Scaffold and iOS project merged; native AI calls not done | Aarush Goel |
+| Firebase AI Logic imported and called at runtime (required) | Done: on the web, `apps/web/src/webBridge.ts` masks with Gemini Nano (`InferenceMode.ONLY_ON_DEVICE`) and `apps/web/src/cloudAnalyzer.ts` analyzes with Gemini; the Android and iOS plugins call the Firebase AI Logic SDKs | Likhil Gudipati, Dhruv Vyas |
+| Hybrid inference: on-device with cloud fallback (core of the challenge) | Done: masking runs only on the device; analysis prefers the cloud and falls back to the on-device model. On main, 60/60 sample clauses come back from the cloud with every name restored (#74) | Dhruv Vyas |
+| App Check (required by Firebase AI Logic) | Done on the web with reCAPTCHA Enterprise, and debug tokens for development. Native release attestation is out of scope: App Attest needs the paid Apple program, and Play Integrity needs console setup (#72) | Dhruv Vyas |
+| Web (Chrome) app runs | Done: with real Gemini Nano, the six samples mask 70/70 values and keep 35/35 terms; PDF and Word import, review, approval, results and chat all work | Likhil Gudipati, Sai Nagadheeraj Kamsani |
+| Android and iOS apps (Grand Prize consideration) | Native code merged to main (#75). Cloud analysis passes on the Android emulator and iOS simulator; on-device masking ran on a physical iPhone. Not distributed in a store; mobile web is the cross-platform demo path | Aarush Goel |
 | Public repo with an open source license shown in About (required) | Done: public, MIT | Team |
 | Instructions to run the project in the repo (required) | Done: "Run it locally" in the README | Likhil Gudipati |
-| Hosted web app to test (encouraged) | Not started (Firebase Hosting) | Dhruv Vyas |
-| Demo video, 3 minutes or less, public on YouTube, English (required) | Not started | Varun Akella |
-| Devpost text description and platform selection (required) | Not started | Varun Akella |
-| All five members added to the Devpost project (required) | Not confirmed | Varun Akella |
-| Every member confirms eligibility | Not confirmed | Team |
+| Hosted web app to test (encouraged) | Live at https://clause-guard-hackathon.web.app, serving the #50 build; redeploy from main before the freeze (`BETA_RELEASE_PLAN.md`) | Dhruv Vyas |
+| Demo video, 3 minutes or less, public on YouTube, English (required) | Draft cut (2:08, English subtitles) in `submission/`; team review in #30, then upload to YouTube as Public | Varun Akella (covered by Likhil) |
+| Devpost text description and platform selection (required) | Draft in `submission/devpost.md`. Select Web/Chrome; add Android or iOS only if the video shows that app running | Varun Akella (covered by Likhil) |
+| All five members added to the Devpost project (required) | Not confirmed: whoever owns the Devpost project invites everyone, and each member accepts | Team |
+| Every member confirms eligibility | Sai confirmed in #30; the others still need to | Team |
 | Last commit before Nov 30, 2:00 PM PT | Plan to freeze the repo the morning of Nov 30 | Team |

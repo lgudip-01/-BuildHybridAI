@@ -18,7 +18,7 @@ The contract's sensitive details never leave your device. Names, amounts, and da
 
 | Platform | App | On-device model | Cloud model |
 | --- | --- | --- | --- |
-| **Web** (Chrome desktop) | Web app and Chrome extension (side panel) | Gemini Nano 4 | Gemini |
+| **Web** (Chrome desktop) | Web app, also usable in mobile browsers | Gemini Nano 4 | Gemini |
 | **Android** | Mobile app | Gemini Nano 4 | Gemini |
 | **iOS** | Mobile app | Apple Foundation Models | Gemini |
 
@@ -32,12 +32,12 @@ All three run their AI through **Firebase AI Logic**. They share one React inter
 
 | Step | What happens | Where |
 | --- | --- | --- |
-| 1. Load | Upload a PDF or DOCX, capture the contract from a web page (extension), or share a file into the app (mobile) | On device |
+| 1. Load | Paste the text, import a PDF or DOCX, or scan a paper contract with the phone camera (mobile apps) | On device |
 | 2. Split | Break the contract into clauses (plain code) | On device |
 | 3. Classify | Label each clause type (payment, termination, IP, and so on) | On device |
 | 4. Mask | Replace sensitive details with placeholders like `[PARTY_A]` and `[AMOUNT_1]`, using pattern matching plus the on-device model | On device |
 | 5. Leak check | Scan the masked text a second time and block the send if anything slipped through | On device |
-| 6. Analyze | Gemini returns a risk level, explanation, suggested edit, and questions to ask for each clause | Cloud (on device when offline) |
+| 6. Analyze | Gemini returns a risk level, explanation and questions to ask for each clause, and a suggested edit when one can be grounded in the clause | Cloud (on device when offline) |
 | 7. Unmask | Put the real details back and show a risk heatmap and clause cards | On device |
 
 ---
@@ -72,8 +72,7 @@ The cloud answer follows a JSON schema, so every clause comes back in the same s
 | Area | Tools |
 | --- | --- |
 | Language | TypeScript (shared code), Kotlin (Android bridge), Swift (iOS bridge) |
-| Interface | React and Vite, one UI for the web app, the extension side panel, and both mobile apps |
-| Extension | Chrome extension (Manifest V3, side panel) |
+| Interface | React and Vite, one UI for the web app and both mobile apps |
 | Mobile | Capacitor, which wraps the shared React app as an Android app and an iOS app |
 | AI | Firebase AI Logic SDKs for Web, Android, and iOS (hybrid inference) |
 | On-device models | Gemini Nano 4 (Chrome and Android), Apple Foundation Models (iOS) |
