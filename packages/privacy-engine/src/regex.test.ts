@@ -150,6 +150,14 @@ describe('findNames', () => {
     expect(names(text, true)).toEqual([['NAME', 'Hannah Lee']]);
   });
 
+  it('does not join a role word to the name it is coordinated with', () => {
+    expect(names('Tenant agrees to follow the head lease between Tenant and Kirkstall Lettings Ltd, which Tenant has not seen.', true))
+      .toEqual(expect.arrayContaining([['ORG', 'Kirkstall Lettings Ltd']]));
+    expect(names('Tenant agrees to follow the head lease between Tenant and Kirkstall Lettings Ltd, which Tenant has not seen.', true)
+      .some(([, value]) => String(value).includes('Tenant'))).toBe(false);
+    expect(names('Payment goes to Acme Corp and Landlord.', true).some(([, value]) => String(value).includes('Landlord'))).toBe(false);
+  });
+
   it('skips role words like "the Company"', () => {
     expect(names('The Company and the Receiving Party agree.', true)).toEqual([]);
   });

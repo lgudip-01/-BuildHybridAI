@@ -323,7 +323,7 @@ export function findNames(text: string, broad: boolean): Span[] {
     );
   }
   return spans
-    .map((s) => trimLeadingArticle(text, s))
+    .map((s) => trimCoordinatedRoles(text, trimLeadingArticle(text, s)))
     .filter(s => !genericReferences.some(([start, end]) => s.start >= start && s.end <= end))
     .filter((s) => !isGeneric(stripOrgSuffix(s.value)))
     .filter((s) => s.kind !== 'NAME' || !(JOB_TITLE.test(s.value) || JURISDICTION.test(s.value)));
@@ -337,6 +337,21 @@ export function looksLikePersonName(value: string): boolean {
 /** Quoted defined terms, such as "Northwind" in `("Northwind")`. Most are roles ("Client"); mask.ts keeps only short forms of a found name. */
 export function findDefinedTerms(text: string): string[] {
   return [...text.matchAll(DEFINED_TERM)].map((m) => m[1]!.trim());
+}
+
+// A role word joined to a name by "and" is not part of it: in "the head lease between Tenant and
+// Kirkstall Lettings Ltd", the name is only the company. Two real names, such as "Wei Zhang and Lucia
+// Fernandez", are left for separateCoordinatedNames().
+const LEADING_ROLE = /^([\p{L}'’-]+(?:\s+[\p{L}'’-]+)?)\s+(?:and|&)\s+/u;
+const TRAILING_ROLE = /\s+(?:and|&)\s+([\p{L}'’-]+(?:\s+[\p{L}'’-]+)?)$/u;
+
+function trimCoordinatedRoles(text: string, span: Span): Span {
+  let { start, end } = span;
+  const lead = LEADING_ROLE.exec(span.value);
+  if (lead && isGeneric(lead[1]!)) start += lead[0].length;
+  const tail = TRAILING_ROLE.exec(text.slice(start, end));
+  if (tail && isGeneric(tail[1]!)) end -= tail[0].length;
+  return start === span.start && end === span.end ? span : { ...span, start, end, value: text.slice(start, end) };
 }
 
 // Words a capitalized match can pick up in front of a name: "This Lease", or "For" in a signature block's
