@@ -15,137 +15,141 @@ Every name, salary and bank number in there went along with it.
 Clause Guard fixes that.
 
 5
-00:00:14,249 --> 00:00:18,700
-It reviews your contract, without the cloud ever learning who's in it.
+00:00:14,249 --> 00:00:20,067
+It hides the private details it finds right on your device, before the cloud sees anything.
 
 6
-00:00:19,690 --> 00:00:20,695
+00:00:21,120 --> 00:00:22,125
 Here's how.
 
 7
-00:00:20,695 --> 00:00:24,067
+00:00:22,125 --> 00:00:25,497
 Firebase AI Logic lets us split the work.
 
 8
-00:00:24,067 --> 00:00:28,689
+00:00:25,497 --> 00:00:30,119
 Gemini Nano runs right here in Chrome and finds the private details.
 
 9
-00:00:28,689 --> 00:00:33,742
-Only placeholders go up to Gemini in the cloud, which does the legal reasoning.
+00:00:30,119 --> 00:00:35,302
+Only the masked text goes up to Gemini in the cloud, for the legal reasoning.
 
 10
-00:00:33,742 --> 00:00:36,801
+00:00:35,302 --> 00:00:38,362
 Then the real names come back, on your device.
 
 11
-00:00:37,760 --> 00:00:39,220
+00:00:39,290 --> 00:00:40,750
 Let's try a lease.
 
 12
-00:00:39,220 --> 00:00:46,460
+00:00:40,750 --> 00:00:47,990
 Masking happens entirely on the device, one clause at a time, with Nano and pattern rules double-checking each other.
 
 13
-00:00:46,460 --> 00:00:52,827
-Every person, amount and account gets a placeholder, and the same tenant keeps the same one everywhere.
+00:00:47,990 --> 00:00:54,735
+Every person, amount and account it finds gets a placeholder, and the same tenant keeps the same one everywhere.
 
 14
-00:00:53,590 --> 00:00:55,962
+00:00:55,720 --> 00:00:58,092
 Nothing leaves until you say so.
 
 15
-00:00:55,962 --> 00:01:01,118
+00:00:58,092 --> 00:01:03,248
 You see exactly what was hidden, you can mask anything else yourself, and then you approve.
 
 16
-00:01:02,990 --> 00:01:11,521
+00:01:05,120 --> 00:01:13,651
 In the cloud, Gemini gives each clause a risk level, a plain-English explanation and questions to ask, as structured JSON that we validate.
 
 17
-00:01:11,521 --> 00:01:16,143
+00:01:13,651 --> 00:01:18,273
 The names are put back from an encrypted vault, right here on the device.
 
 18
-00:01:16,143 --> 00:01:21,000
-App Check protects every call, and Remote Config holds the prompts.
+00:01:18,273 --> 00:01:23,429
+App Check protects every cloud call, and Remote Config holds the prompts.
 
 19
-00:01:21,790 --> 00:01:23,185
+00:01:24,520 --> 00:01:25,915
 Got a follow-up?
 
 20
-00:01:23,185 --> 00:01:24,318
+00:01:25,915 --> 00:01:27,048
 Just ask.
 
 21
-00:01:24,318 --> 00:01:28,511
+00:01:27,048 --> 00:01:31,241
 Your question is masked first, and you see it before it's sent.
 
 22
-00:01:28,511 --> 00:01:33,420
+00:01:31,241 --> 00:01:36,150
 This lease doesn't cover leaving early, so the answer says that, instead of guessing.
 
 23
-00:01:35,360 --> 00:01:38,214
+00:01:38,090 --> 00:01:40,944
 And it works on contracts it's never seen.
 
 24
-00:01:38,214 --> 00:01:43,852
+00:01:40,944 --> 00:01:46,582
 We generated this courier agreement for the video, and imported it as a PDF.
 
 25
-00:01:43,852 --> 00:01:51,313
+00:01:46,582 --> 00:01:54,043
 Clause Guard flags the rate changes, deactivation without notice, and the two-year non-compete as high risk.
 
 26
-00:01:51,313 --> 00:01:54,724
+00:01:54,043 --> 00:01:57,454
 A room rental with accented names and an IBAN?
 
 27
-00:01:54,724 --> 00:01:56,638
+00:01:57,454 --> 00:01:59,368
 Masked just as cleanly.
 
 28
-00:01:57,990 --> 00:01:59,749
+00:02:00,720 --> 00:02:02,479
 And it's not just Chrome.
 
 29
-00:01:59,749 --> 00:02:02,979
+00:02:02,479 --> 00:02:05,709
 On Android, Gemini Nano does the masking.
 
 30
-00:02:02,979 --> 00:02:06,013
+00:02:05,709 --> 00:02:08,743
 On iPhone, Apple's on-device model does.
 
 31
-00:02:06,013 --> 00:02:09,411
-You can even scan a paper contract with the camera.
+00:02:08,743 --> 00:02:12,766
+Both phones can scan a paper contract with the camera, too.
 
 32
-00:02:09,411 --> 00:02:15,674
-And on a real iPhone, every private value in our sample was masked before anything left the phone.
+00:02:13,720 --> 00:02:15,831
+Here it is on a real iPhone.
 
 33
-00:02:16,620 --> 00:02:18,341
-We didn't just eyeball it.
+00:02:15,831 --> 00:02:24,555
+Apple's model reads each clause on the phone, and every name, amount and account it finds becomes a placeholder before anything is sent.
 
 34
-00:02:18,341 --> 00:02:25,958
-With real Gemini Nano on six sample contracts, every private value was masked, and every legal term was kept.
+00:02:25,520 --> 00:02:27,241
+We didn't just eyeball it.
 
 35
-00:02:25,958 --> 00:02:31,869
-In the cloud, all sixty clauses came back valid, and nearly eight hundred tests guard the engine.
+00:02:27,241 --> 00:02:36,863
+With real Gemini Nano on six sample contracts, all seventy private values we planted were masked, and all thirty-five legal terms we checked stayed readable.
 
 36
-00:02:32,820 --> 00:02:33,968
-Clause Guard.
+00:02:36,863 --> 00:02:43,296
+In the cloud, all sixty clause reviews passed validation, and nearly eight hundred tests guard the engine.
 
 37
-00:02:33,968 --> 00:02:36,676
-Read the fine print, and keep it private.
+00:02:44,250 --> 00:02:45,398
+Clause Guard.
 
 38
-00:02:36,676 --> 00:02:40,270
+00:02:45,398 --> 00:02:48,106
+Read the fine print, and keep it private.
+
+39
+00:02:48,106 --> 00:02:51,700
 Try it at clause-guard-hackathon dot web dot app.

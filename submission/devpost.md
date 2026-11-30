@@ -98,7 +98,8 @@ The repository started on November 12, 2026, during the submission period. All o
 
 ## Platforms to select
 - **Web (Chrome):** yes.
-- **Android and iOS:** the native code is on main (#75), but only select them if the final video shows that app running on a phone. The current cut has a mobile scene with the real-iPhone test, but no recording of the app on a phone yet.
+- **iOS:** yes. The video shows the app masking a sample on a real iPhone 16 Pro Max at 2:13.
+- **Android:** no. The native code is on main (#75) and ran on the emulator, but the video has no recording of the Android app.
 
 *Before submitting:*
 - Every team member must be added to the Devpost project.
