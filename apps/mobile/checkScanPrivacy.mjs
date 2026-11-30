@@ -22,11 +22,14 @@ for (const [name, source, banned] of [
 }
 console.log('PASS: neither native scanner logs');
 
-// 2. iOS keeps page images in memory only.
-assert.doesNotMatch(swift, /UIImageWriteToSavedPhotosAlbum|PHPhotoLibrary|PHAsset|FileManager|\.write\(to:|jpegData|pngData|heicData/,
+// 2. Our code does not save images. VisionKit itself can cache them: source
+// checks cannot certify runtime disk behavior; physical inventory is required.
+assert.doesNotMatch(swift, /UIImageWriteToSavedPhotosAlbum|PHPhotoLibrary|PHAsset|\.write\(to:|jpegData|pngData|heicData/,
   'iOS scanner must not save page images');
 assert.match(swift, /autoreleasepool/, 'iOS scanner must release each page image before the next');
-console.log('PASS: iOS scanner never writes page images to disk or the photo library');
+assert.match(swift, /try ScanImageCache\.clear/, 'iOS must clear the observed SDK scan cache');
+assert.match(swift, /catch \{ cleanedResult = \.failure\(\.failed\) \}/, 'cleanup failure must not return recognized text');
+console.log('PASS: iOS source avoids image saving and requires cache cleanup; runtime inventory still required');
 
 // 3. Android asks for images only, camera only, and deletes them on every path.
 assert.doesNotMatch(kotlin, /RESULT_FORMAT_PDF/, 'Android scanner must not request a PDF copy');
