@@ -423,6 +423,19 @@ describe('mask', () => {
     expect(result.clauses[0]!.text).not.toContain('Northwind');
   });
 
+  it('keeps a role word readable when it is joined to a company by "and"', async () => {
+    const texts = [
+      'This Room Sublease is made between Siobhán Ní Bhriain ("Tenant") and Zoë Lefèvre ("Subtenant").',
+      'Subtenant agrees to follow the head lease between Tenant and Kirkstall Lettings Ltd, which Subtenant has not seen.',
+    ];
+    const result = await mask('doc-role-coordination', texts.map((text, index) => ({ id: `c${index + 1}`, index, text })), fakeBridge([], { status: 'unavailable' }));
+    if (!result.ok) throw new Error(JSON.stringify(result.leaks));
+
+    expect(result.clauses[0]!.text).toContain('("Tenant")');
+    expect(result.clauses[1]!.text).toMatch(/between Tenant and \[ORG_\d+\]/);
+    expect(result.clauses.map(c => c.text).join(' ')).not.toMatch(/Kirkstall|Siobhán|Zoë/);
+  });
+
   it('labels each masked clause with the type the on-device model gives it, in one call per clause', async () => {
     const working = fakeBridge(model);
     const prompts: string[] = [];
