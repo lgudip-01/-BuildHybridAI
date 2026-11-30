@@ -117,7 +117,7 @@ As of November 29, 2026, main at a950f46. Stage one is pass or fail, so every un
 | Public repo with an open source license shown in About (required) | Done: public, MIT | Team |
 | Instructions to run the project in the repo (required) | Done: "Run it locally" in the README | Likhil Gudipati |
 | Hosted web app to test (encouraged) | Live at https://clause-guard-hackathon.web.app, serving the #50 build; redeploy from main before the freeze (`BETA_RELEASE_PLAN.md`) | Dhruv Vyas |
-| Demo video, 3 minutes or less, public on YouTube, English (required) | Draft cut (2:08, English subtitles) in `submission/`; team review in #30, then upload to YouTube as Public | Varun Akella (covered by Likhil) |
+| Demo video, 3 minutes or less, public on YouTube, English (required) | Cut (2:42, English subtitles, with a mobile scene) in `submission/`; team review in #30, then upload to YouTube as Public | Varun Akella (covered by Likhil) |
 | Devpost text description and platform selection (required) | Draft in `submission/devpost.md`. Select Web/Chrome; add Android or iOS only if the video shows that app running | Varun Akella (covered by Likhil) |
 | All five members added to the Devpost project (required) | Not confirmed: whoever owns the Devpost project invites everyone, and each member accepts | Team |
 | Every member confirms eligibility | Sai confirmed in #30; the others still need to | Team |
