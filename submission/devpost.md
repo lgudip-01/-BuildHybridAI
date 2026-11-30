@@ -11,6 +11,13 @@ Clause Guard
 Contract review that hides the names, amounts and dates on your device before Gemini reads anything.
 
 ## Try it
+
+The demo uses free cloud quotas. Please run one sample at a time and leave about
+a minute between full-contract runs. If cloud analysis is unavailable, the app
+labels any device fallback as a preliminary scan and shows recovery guidance.
+Wait a minute for a busy cloud; reload a long-open tab if access has expired,
+then mask, review and approve again. Requests are never resent automatically.
+
 - Web app (Chrome desktop): https://clause-guard-hackathon.web.app
 - Code: https://github.com/lgudip-01/-BuildHybridAI
 

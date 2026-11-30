@@ -37,6 +37,26 @@ it('keeps source-based review labels visible and distinguishes a device scan', (
   expect(html).toContain('On-device preliminary scan');
   expect(html).toContain('Source-based guarantee review');
   expect(html).toContain('No replacement wording proposed');
+  expect(html).toContain('Cloud analysis was unavailable');
+  expect(html).toContain('wait a minute');
+  expect(html).toContain('reload the page');
+  expect(html).toContain('mask, review and approve again');
+});
+
+it('provides recovery guidance when no model could complete, without claiming a cause', () => {
+  const html = renderToStaticMarkup(<AnalysisResults clauses={[clauses[0]!]}
+    outcome={{restored:[], failed:[{clauseId:'c1',reason:'model_error',detail:'PRIVATE_ERROR'}]}} />);
+  expect(html).toContain('Cloud analysis was unavailable');
+  expect(html).toContain('If the cloud is busy');
+  expect(html).toContain('If this tab has been open a long time');
+  expect(html).not.toContain('PRIVATE_ERROR');
+  expect(html).not.toContain('On-device preliminary scan');
+});
+
+it('does not show cloud-unavailable guidance for a successful cloud review', () => {
+  const html=renderToStaticMarkup(<AnalysisResults clauses={[clauses[0]!]}
+    outcome={{ranOn:'cloud',restored:[{clauseId:'c1',risk:'low',explanation:'Test.',redline:'',questions:[]}],failed:[]}} />);
+  expect(html).not.toContain('Cloud analysis was unavailable');
 });
 
 it('shows the confirmed source inside its clause card, including a rejected answer', () => {

@@ -432,6 +432,13 @@ export function AnalysisResults({ clauses, outcome }: { clauses: Clause[]; outco
       </div>
       <p role="status">{outcome.restored.length} of {clauses.length} clauses returned a validated review. {clauses.length - outcome.restored.length} need review.</p>
       <p className="meta">Risk ratings are preliminary. Low risk does not mean contract approval.</p>
+      {(outcome.ranOn === 'device' || (!outcome.ranOn && outcome.failed.some(failure => failure.reason === 'model_error'))) && (
+        <div role="status" className="banner" data-tone="warn"><p>
+          Cloud analysis was unavailable. {outcome.ranOn === 'device' && 'These results are an on-device preliminary scan. '}
+          If the cloud is busy, wait a minute before trying again. If this tab has been open a long time, reload the page.
+          {' '}Then mask, review and approve again. Nothing is resent automatically.
+        </p></div>
+      )}
       <nav className="risk-map" aria-label="Clause review overview">
         {clauses.map(clause => {
           const result = results.get(clause.id);
