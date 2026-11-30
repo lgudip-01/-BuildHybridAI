@@ -67,7 +67,7 @@ On six sample contracts (an NDA, a freelance agreement, a lease, an offer letter
 - **Leak check:** each of the 70 real values was planted back into the masked text, and the send was blocked 70 times out of 70.
 - **Failure cases:** with the model missing, crashing, answering in prose, or finding no names, every value was still masked.
 - **Imports:** all 12 PDF and Word versions of the samples split into the same clauses as the pasted text.
-- **Tests:** 791 automated tests cover the privacy engine, the approval guard, chat, the web app and the native bridges.
+- **Tests:** 795 automated tests cover the privacy engine, the approval guard, chat, the web app and the native bridges.
 
 ## What we learned
 
