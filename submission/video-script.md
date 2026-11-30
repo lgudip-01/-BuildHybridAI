@@ -18,7 +18,7 @@
 | 1:05 | Cloud results | 10 of 10 clauses "Analyzed in cloud", real names restored on the device | Technological implementation |
 | 1:24 | Chat | A question masked before sending; the answer says the lease doesn't cover leaving early | Design |
 | 1:38 | New contracts | A generated courier agreement imported as a PDF: rate changes, deactivation without notice and a 24-month non-compete flagged high risk. A generated UK room rental with accented names and an IBAN, masked | Potential impact |
-| 2:00 | Web, Android and iOS | Diagram: Gemini Nano in Chrome and on Android, Apple Foundation Models on iPhone, all through Firebase AI Logic; camera scan read on the phone; vault key in Keystore and Keychain; the 4-of-4 emulator and simulator runs | Technological implementation |
+| 2:00 | Web, Android and iOS | Diagram: Gemini Nano in Chrome and on Android through Firebase AI Logic, Apple Foundation Models on iPhone through Apple's framework; camera scan read on the phone; vault key in Keystore and Keychain; the 4-of-4 emulator and simulator runs | Technological implementation |
 | 2:13 | On a real iPhone | Dhruv's screen recording on an iPhone 16 Pro Max (development build): Apple Intelligence ready, the Acme sample masked clause by clause (4×), "Masked on device in 9676 ms", the masked preview and the privacy ledger (2×) | Technological implementation |
 | 2:25 | Measured | 70/70 planted values masked, 35/35 checked terms kept, 59/60 clause types (real Nano); 60/60 cloud reviews passed validation; 797 tests | Technological implementation |
 | 2:44 | Close | Hosted link, repo link, Web · Android · iOS, the Firebase stack | Quality of the idea |
