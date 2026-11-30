@@ -56,7 +56,8 @@ export async function mask(
     ruleNames.push(...named);
     const patterns = findPatterns(clause.text);
     rulePatterns.push(...patterns);
-    patternsByClause.push(patterns);
+    // Street addresses come from the name rules; a value inside one is masked with it too.
+    patternsByClause.push([...patterns, ...names.filter((span) => span.kind === 'ADDRESS')]);
     if (!useModel) continue;
     try {
       const reading = await readClause(bridge, clause);
@@ -112,7 +113,7 @@ export async function mask(
     // rule-matched address, without extending it to model-only people/companies.
     const address = entity.kind === 'ADDRESS' && [...ruleNames, ...rulePatterns]
       .some(rule => rule.kind === 'ADDRESS' && words(rule.value).includes(value));
-    // A value found only inside complete pattern matches, such as the domain of a masked email, is masked with them.
+    // A value found only inside complete matches, such as the domain of a masked email or the city of a masked address, is masked with them.
     const occurrences = clauses.flatMap((clause, i) => findOccurrences(clause.text, entity.value).map(o => ({ ...o, i })));
     const insidePatterns = occurrences.length > 0 && occurrences.every(o =>
       patternsByClause[o.i]!.some(p => p.start <= o.start && o.end <= p.end));

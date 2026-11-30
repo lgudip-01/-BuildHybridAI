@@ -423,6 +423,19 @@ describe('mask', () => {
     expect(result.clauses[0]!.text).not.toContain('Northwind');
   });
 
+  it.each([
+    ['only inside a masked address', 'Isabel Mendoza, of 509 Juniper Court, Sacramento, CA 95818, guarantees the Note.', false],
+    ['also on its own', 'Isabel Mendoza, of 509 Juniper Court, Sacramento, CA 95818, guarantees the Note. Disputes go to Sacramento.', true],
+  ])('asks for review when the model reports a city found %s', async (_, text, review) => {
+    const result = await mask(`doc-city-${review}`, [{ id: 'c1', index: 0, text }], fakeBridge([
+      { text: 'Sacramento', kind: 'organization', party: false },
+    ]));
+    if (!result.ok) throw new Error(JSON.stringify(result.leaks));
+
+    expect(result.clauses[0]!.text).not.toContain('Juniper');
+    expect(result.needsReview).toBe(review);
+  });
+
   it('keeps a role word readable when it is joined to a company by "and"', async () => {
     const texts = [
       'This Room Sublease is made between Siobhán Ní Bhriain ("Tenant") and Zoë Lefèvre ("Subtenant").',
