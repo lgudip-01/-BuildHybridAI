@@ -8,8 +8,8 @@ import Vision
 import VisionKit
 
 /// Camera scanning for paper contracts (#62). Apple's document camera captures and straightens the pages, and
-/// Vision reads their text, both on this device. Page images stay in memory and are released as soon as each
-/// page is read: nothing is written to disk or the photo library, and nothing here logs recognized text.
+/// Vision reads their text on device. VisionKit can cache JPEGs; clear its observed
+/// app-local scan cache before returning, without logging text or saving to Photos.
 final class DocumentScanner: NSObject, VNDocumentCameraViewControllerDelegate {
     enum Failure: Error { case canceled, unavailable, permissionDenied, failed }
     typealias Completion = (Result<JSArray, Failure>) -> Void
@@ -17,6 +17,8 @@ final class DocumentScanner: NSObject, VNDocumentCameraViewControllerDelegate {
     private let completion: Completion
     /// The camera's delegate is weak, so the scanner keeps itself alive until it has answered.
     private var retainedSelf: DocumentScanner?
+    private var scan: VNDocumentCameraScan?
+    private static var scanning = false
 
     private init(completion: @escaping Completion) {
         self.completion = completion
@@ -26,6 +28,11 @@ final class DocumentScanner: NSObject, VNDocumentCameraViewControllerDelegate {
     static func scan(from presenter: UIViewController, completion: @escaping Completion) {
         // False in the simulator and on devices without a camera.
         guard VNDocumentCameraViewController.isSupported else { return completion(.failure(.unavailable)) }
+        guard !scanning else { return completion(.failure(.failed)) }
+        scanning = true
+        // Remove leftovers from interrupted sessions before opening another camera.
+        do { try clearImages() }
+        catch { scanning = false; return completion(.failure(.failed)) }
         switch AVCaptureDevice.authorizationStatus(for: .video) {
         case .authorized:
             start(from: presenter, completion: completion)
@@ -33,10 +40,11 @@ final class DocumentScanner: NSObject, VNDocumentCameraViewControllerDelegate {
             AVCaptureDevice.requestAccess(for: .video) { granted in
                 DispatchQueue.main.async {
                     if granted { start(from: presenter, completion: completion) }
-                    else { completion(.failure(.permissionDenied)) }
+                    else { scanning = false; completion(.failure(.permissionDenied)) }
                 }
             }
         default:
+            scanning = false
             completion(.failure(.permissionDenied))
         }
     }
@@ -50,8 +58,22 @@ final class DocumentScanner: NSObject, VNDocumentCameraViewControllerDelegate {
     }
 
     private func finish(_ controller: VNDocumentCameraViewController, _ result: Result<JSArray, Failure>) {
-        controller.dismiss(animated: true)
-        completion(result)
+        controller.delegate = nil
+        controller.dismiss(animated: true) { self.complete(result) }
+    }
+
+    private static func clearImages() throws {
+        let caches = try FileManager.default.url(for: .cachesDirectory, in: .userDomainMask,
+                                                appropriateFor: nil, create: false)
+        try ScanImageCache.clear(in: caches)
+    }
+
+    private func complete(_ result: Result<JSArray, Failure>) {
+        var cleanedResult = result
+        do { try Self.clearImages() }
+        catch { cleanedResult = .failure(.failed) }
+        Self.scanning = false
+        completion(cleanedResult)
         retainedSelf = nil
     }
 
@@ -65,22 +87,27 @@ final class DocumentScanner: NSObject, VNDocumentCameraViewControllerDelegate {
     }
 
     func documentCameraViewController(_ controller: VNDocumentCameraViewController, didFinishWith scan: VNDocumentCameraScan) {
-        controller.dismiss(animated: true)
-        DispatchQueue.global(qos: .userInitiated).async {
+        self.scan = scan
+        controller.delegate = nil
+        controller.dismiss(animated: true) {
+          DispatchQueue.global(qos: .userInitiated).async {
             var pages: JSArray = []
             var failed = false
-            for index in 0..<scan.pageCount {
+            for index in 0..<(self.scan?.pageCount ?? 0) {
                 // Each page's image is released before the next one is made.
                 autoreleasepool {
                     guard !failed else { return }
-                    do { pages.append(["lines": try Self.lines(in: scan.imageOfPage(at: index))]) }
+                    do {
+                        guard let scan = self.scan else { throw Failure.failed }
+                        pages.append(["lines": try Self.lines(in: scan.imageOfPage(at: index))])
+                    }
                     catch { failed = true }
                 }
             }
-            DispatchQueue.main.async {
-                self.completion(failed ? .failure(.failed) : .success(pages))
-                self.retainedSelf = nil
-            }
+            // Release VisionKit's scan before deleting its disk images.
+            self.scan = nil
+            DispatchQueue.main.async { self.complete(failed ? .failure(.failed) : .success(pages)) }
+          }
         }
     }
 
