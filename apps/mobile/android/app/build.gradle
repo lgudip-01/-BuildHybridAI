@@ -1,0 +1,98 @@
+apply plugin: 'com.android.application'
+
+// Release signing (#72 item 5). The keystore and its passwords never enter git: they come from
+// android/keystore.properties (git-ignored, see keystore.properties.example), and every value can come
+// from an environment variable instead. Without either, release builds stay unsigned as before.
+def keystorePropertiesFile = rootProject.file('keystore.properties')
+def keystoreProperties = new Properties()
+if (keystorePropertiesFile.exists()) {
+    keystorePropertiesFile.withInputStream { keystoreProperties.load(it) }
+}
+def signingValue = { String key, String env ->
+    def value = System.getenv(env) ?: keystoreProperties.getProperty(key)
+    return value?.trim() ? value.trim() : null
+}
+def releaseSigning = [
+    storeFile    : signingValue('storeFile', 'CLAUSE_GUARD_STORE_FILE'),
+    storePassword: signingValue('storePassword', 'CLAUSE_GUARD_STORE_PASSWORD'),
+    keyAlias     : signingValue('keyAlias', 'CLAUSE_GUARD_KEY_ALIAS'),
+    keyPassword  : signingValue('keyPassword', 'CLAUSE_GUARD_KEY_PASSWORD'),
+]
+// Any supplied value means signing was requested; reject incomplete inputs rather than silently building unsigned.
+def signRelease = releaseSigning.values().any { it != null }
+if (signRelease) {
+    // Name what is missing, never a value.
+    def missing = releaseSigning.findAll { it.value == null }.collect { it.key }
+    if (missing) {
+        throw new GradleException("Release signing is partly configured. Missing: ${missing.join(', ')}. Complete android/keystore.properties or remove it.")
+    }
+    if (!rootProject.file(releaseSigning.storeFile).isFile()) {
+        throw new GradleException('Release signing storeFile does not exist. Paths are absolute or relative to apps/mobile/android.')
+    }
+}
+
+android {
+    namespace = "app.clauseguard"
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "app.clauseguard"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode 1
+        versionName "1.0"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    signingConfigs {
+        if (signRelease) {
+            release {
+                storeFile rootProject.file(releaseSigning.storeFile)
+                storePassword releaseSigning.storePassword
+                keyAlias releaseSigning.keyAlias
+                keyPassword releaseSigning.keyPassword
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            if (signRelease) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+}
+
+repositories {
+    flatDir{
+        dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+    testImplementation "junit:junit:$junitVersion"
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+    implementation project(':capacitor-cordova-android-plugins')
+}
+
+apply from: 'capacitor.build.gradle'
+
+try {
+    def servicesJSON = file('google-services.json')
+    if (servicesJSON.text) {
+        apply plugin: 'com.google.gms.google-services'
+    }
+} catch(Exception e) {
+    logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
+}

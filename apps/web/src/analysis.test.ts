@@ -37,6 +37,109 @@ function answer(id = 'c1'): Analysis {
 function output(id = 'c1', source = 'in_cloud', data: unknown = answer(id)) {
   return { response: { inferenceSource: source, text: () => JSON.stringify(data) } };
 }
+
+describe('captured offline payment-reference role error', () => {
+  const clause = "[PARTY_A]'s payment of [AMOUNT_1] is due to [PARTY_B] at [EMAIL_1] within 30 days. Wire to routing [ACCOUNT_1], account [ACCOUNT_2].";
+  // Restored first-run wording is retained in the offline report. Only its
+  // fictional values are replaced by their original approved source tokens here.
+  const captured = 'The clause specifies that [PARTY_A] must pay [AMOUNT_1] to [PARTY_B] via wire transfer within 30 days. The wire transfer should be sent to [ACCOUNT_1] routing [ACCOUNT_2] and payable to [ACCOUNT_2].';
+  it.each(['in_cloud', 'on_device'])('rejects the captured contradiction without changing its confirmed source: %s', async source => {
+    mocks.generate.mockResolvedValueOnce(output('c1', source, {...answer(), explanation:captured, questions:[]}));
+    const result = await new WebBridge(ai).analyze(batch(1, clause));
+    expect(result.results).toEqual([]);
+    expect(result.failed).toMatchObject([{reason:'invalid_response', detail:expect.stringContaining('routing and account')}]);
+    expect(result.ranOn).toBe(source === 'in_cloud' ? 'cloud' : 'device');
+    expect(mocks.generate).toHaveBeenCalledTimes(1);
+  });
+  it.each(['explanation', 'redline', 'questions'] as const)('rejects explicit reversal in %s', field => {
+    const text = 'Use routing number [ACCOUNT_2] and account number [ACCOUNT_1].';
+    const data = {...answer(), explanation:'Payment details are supplied.', questions:[], [field]:field === 'questions' ? [text] : text};
+    expect(() => validateExplanationGrounding(data, clause as CleanText)).toThrow('routing and account');
+  });
+  it.each([
+    'Wire to routing number [ACCOUNT_1] and bank account [ACCOUNT_2].',
+    'The account number is [ACCOUNT_2]; the routing number is [ACCOUNT_1].',
+    'Can we confirm routing [ACCOUNT_1] and account [ACCOUNT_2] before sending?',
+    'Use account [ACCOUNT_2], not routing [ACCOUNT_2].',
+  ])('preserves a role-consistent review or explicit negated comparison: %s', explanation => {
+    expect(() => validateExplanationGrounding({...answer(), explanation, questions:[]}, clause as CleanText)).not.toThrow();
+  });
+  it('derives roles from the source rather than token suffixes', () => {
+    const source = 'Wire to routing [ACCOUNT_9], account [ACCOUNT_3].' as CleanText;
+    expect(() => validateExplanationGrounding({...answer(), explanation:'Use routing [ACCOUNT_9] and account [ACCOUNT_3].', questions:[]}, source)).not.toThrow();
+    expect(() => validateExplanationGrounding({...answer(), explanation:'Use routing [ACCOUNT_3].', questions:[]}, source)).toThrow('routing and account');
+  });
+  it.each([
+    'Wire to account [ACCOUNT_1].',
+    'Routing/account information: [ACCOUNT_1], [ACCOUNT_2].',
+    'Routing [ACCOUNT_1] and account [ACCOUNT_1].',
+  ])('does not infer distinct roles from incomplete or ambiguous source wording: %s', source => {
+    expect(() => validateExplanationGrounding({...answer(), explanation:'Confirm the routing [ACCOUNT_1].', questions:[]}, source as CleanText)).not.toThrow();
+  });
+});
+
+describe('question grounding of captured main acceptance failures', () => {
+  const cases = [
+    // Actual current-main #74 outputs, preserved before adoption; no model rerun.
+    {
+      clause: 'Monthly rent is [AMOUNT_1], due on the first day of each month. Rent paid more than 5 days late incurs a late fee of [AMOUNT_2].',
+      explanation: 'Monthly rent is [AMOUNT_1] due on the first day of each month, with a late fee of [AMOUNT_2] incurred if paid more than 5 days late.',
+      question: 'What specific grace period or method of payment applies before the late fee is assessed?',
+    },
+    {
+      clause: 'For 12 months after your employment ends, you will not work for a direct competitor of the Company within the United States.',
+      explanation: 'For 12 months after your employment ends, you will not work for a direct competitor of the Company within the United States.',
+      question: 'What specific geographic scope and definition of a direct competitor apply to this restriction?',
+    },
+    {
+      clause: 'A breach may cause irreparable harm, and the disclosing party may seek injunctive relief. [PARTY_B] acknowledges that damages alone may not be adequate.',
+      explanation: 'The disclosing party may seek injunctive relief for a breach.',
+      question: 'Should the injunctive relief remedy be made mutual for both parties rather than applying only to the disclosing party?',
+    },
+    {
+      clause: 'For 12 months after your employment ends, you will not work for a direct competitor of the Company within the United States.',
+      explanation: 'The restriction lasts 12 months and applies within the United States.',
+      question: 'What specific geographic scope and business definition of a direct competitor are intended?',
+    },
+    {
+      clause: 'Rent paid more than 5 days late incurs a late fee of [AMOUNT_2].',
+      explanation: 'A late fee applies when rent is paid more than 5 days late.',
+      question: 'What is the grace period or exact mechanism for calculating the late fee?',
+    },
+    {
+      clause: 'If any payment is more than 10 days late, Lender may declare the full balance due immediately.',
+      explanation: 'Lender may accelerate the balance when a payment is more than 10 days late.',
+      question: 'What specific grace period or notice is required before Lender can accelerate the full balance?',
+    },
+  ];
+  it.each(cases.flatMap(c => ['in_cloud', 'on_device'].map(source => ({ ...c, source }))))(
+    'rejects an otherwise valid answer with an unsupported question: $question ($source)', async c => {
+      mocks.generate.mockResolvedValueOnce(output('c1', c.source, {
+        clauseId: 'c1', risk: 'medium', explanation: c.explanation, redline: '', questions: [c.question],
+      }));
+      const result = await new WebBridge(ai).analyze(batch(1, c.clause));
+      expect(result.results).toEqual([]);
+      expect(result.failed).toMatchObject([{ clauseId: 'c1', reason: 'invalid_response', ranOn: c.source === 'in_cloud' ? 'cloud' : 'device' }]);
+      expect(mocks.generate).toHaveBeenCalledTimes(1);
+    },
+  );
+  it.each([
+    ['The disclosing party may seek injunctive relief.', 'Can either party be the disclosing party under the full agreement?'],
+    ['The disclosing party may seek injunctive relief. This right belongs only to [PARTY_A].', 'Should the remedy be mutual rather than applying only to the disclosing party?'],
+    ['Do not work for a direct competitor within the United States.', 'Would a narrower geographic scope be appropriate?'],
+    ['Do not work for a direct competitor within the United States.', 'How is a direct competitor defined?'],
+    ['Do not work for a direct competitor.', 'What geographic scope is intended?'],
+    ['Do not work for a direct competitor within the Term.', 'What geographic scope is intended?'],
+    ['Do not work for a direct competitor within the United States.', 'What exceptions apply to the stated geographic scope?'],
+    ['Rent paid more than 5 days late incurs a late fee.', 'May that fee be waived for a documented delay?'],
+    ['Rent paid more than 5 days late incurs a late fee.', 'Should the late-payment threshold be extended?'],
+    ['Rent paid more than 5 days late incurs a late fee.', 'Is an additional grace period available beyond the stated threshold?'],
+    ['Payment is due monthly.', 'What is the grace period before a late fee applies?'],
+    ['Invoices must be sent within 5 days; a late fee may apply.', 'What grace period applies to late payment?'],
+  ])('preserves a source-supported or genuinely open question: %s / %s', (source, question) => {
+    expect(() => validateExplanationGrounding({ ...answer(), explanation: 'Preliminary review of the supplied wording.', questions: [question] }, source as CleanText)).not.toThrow();
+  });
+});
 beforeEach(() => {
   vi.clearAllMocks(); mocks.approved = new WeakSet();
   vi.mocked(loadAnalysisConfig).mockResolvedValue(DEFAULT_ANALYSIS_CONFIG);

@@ -4,3 +4,8 @@ dist/
 .env.*.local
 .firebase/
 firebase-debug.log*
+.swiftpm/
+
+# Signing keys never enter git.
+*.jks
+*.keystore

@@ -5,3 +5,12 @@ ios/App/Pods/
 ios/App/build/
 **/google-services.json
 **/GoogleService-Info.plist
+**/build/
+.gradle/
+*.apk
+local.properties
+.idea/
+# Release signing: the keystore and its passwords never enter git (see android/keystore.properties.example).
+**/keystore.properties
+*.jks
+*.keystore

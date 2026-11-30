@@ -1,13 +1,24 @@
 import { CLAUSE_TYPES, type AiBridge, type Clause, type ClauseType } from '@clause-guard/core/types';
 import { findOccurrences, toEntity, type Entity } from './merge';
-import { isGeneric, isJurisdiction, isOnlyPlaceOfLaw, isSectionHeading, stripReference } from './regex';
+import { isGeneric, isGenericReference, isJurisdiction, isOnlyPlaceOfLaw, isSectionHeading, stripReference } from './regex';
 
 // On-device context windows are small, so long clauses go in pieces.
 const MAX_CHUNK = 2000;
 
+export const CLASSIFICATION_POLICY_VERSION = 'clause-type-v2';
+
 const TYPE_RULE =
   "Choose the type from the clause's main subject, not from words it mentions in passing. " +
-  'Use "other" for a title, for the opening clause that names the parties, and for signature blocks.';
+  'Use "other" for a title, for the opening clause that names the parties, and for signature blocks. ' +
+  'Use these meanings: payment = amounts, invoices, payment instructions, interest or monetary credits; ' +
+  'termination = ending, renewing or giving notice to end the relationship; ' +
+  'confidentiality = protecting or restricting disclosure/use of confidential information; ' +
+  'ip = ownership, assignment or licensing of work product or intellectual property, including ownership conditioned on payment; ' +
+  'liability = limits or exclusions of damages or liability; ' +
+  'indemnity = an express duty to defend or reimburse claims; ' +
+  'non_compete = restrictions on working for competitors, not a non-exclusive permission to use a product; ' +
+  'governing_law = choosing applicable law or courts, not merely referring to an agreement; ' +
+  'other = no listed subject fits the operative purpose. A generic breach or remedy alone is not confidentiality.';
 
 // One call per clause returns both what masking needs and the clause type, instead of two calls.
 const CLAUSE_SCHEMA = {
@@ -101,7 +112,7 @@ export async function classify(bridge: AiBridge, clauses: Clause[]): Promise<Cla
 function readEntity(item: unknown, text: string): Entity | undefined {
   if (!isRecord(item) || typeof item.text !== 'string') return undefined;
   const value = stripReference(text, item.text.trim());
-  if (value.length < 2 || value.length > 120 || isGeneric(value)) return undefined;
+  if (value.length < 2 || value.length > 120 || isGeneric(value) || isGenericReference(text, value)) return undefined;
   // The model can invent names. Keep only what is really in the text.
   if (findOccurrences(text, value).length === 0) return undefined;
   // It also reports section titles and governing-law places, which the cloud needs and which identify no one.

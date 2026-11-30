@@ -10,9 +10,10 @@ import { App } from './App';
 import { initAI } from './firebase';
 import { Capacitor } from '@capacitor/core';
 import { purgeExpiredVaults, useExternalKey } from '@clause-guard/privacy-engine/vault';
-import { NativeBridge, nativeVaultKey } from './nativeBridge';
+import { NativeBridge, nativeVaultKey, scanContract } from './nativeBridge';
 import { WebBridge } from './webBridge';
 import { CloudChatBridge } from './cloudChat';
+import { followThemeForSystemBars } from './nativeSystemBars';
 
 function start(): ReactNode {
   try {
@@ -22,10 +23,12 @@ function start(): ReactNode {
     if (native) useExternalKey(nativeVaultKey);
     // Vaults from earlier visits can't be read again, so their real values are deleted once they expire.
     void purgeExpiredVaults().catch(() => undefined);
+    if (native) followThemeForSystemBars();
     const ai = native ? undefined : initAI();
     const bridge = ai ? new WebBridge(ai) : new NativeBridge();
     const chatBridge = ai ? new CloudChatBridge(ai) : undefined;
-    return <App bridge={bridge} chatBridge={chatBridge} />;
+    // Camera scanning reads text with the phone's own recognizer, so only the native apps offer it.
+    return <App bridge={bridge} chatBridge={chatBridge} scan={native ? scanContract : undefined} />;
   } catch (error) {
     return (
       <main className="setup-error">

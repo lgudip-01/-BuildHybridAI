@@ -50,6 +50,127 @@ const model: ModelEntity[] = [
 const SENSITIVE = ['Acme', 'Dana', 'Reyes', 'January 1, 2026', '$12,500', 'dana@reyes.dev'];
 
 describe('mask', () => {
+  for (const available of [true, false]) {
+    it.each([
+      "You must sign\nthe Company's standard Proprietary Information and Inventions Agreement before your first day.",
+      "You must sign the Company's standard\nProprietary Information and Inventions Agreement before your first day.",
+      "You must sign the Company's standard Proprietary Information\r\nand Inventions Agreement before your first day.",
+      "🧾 Keep this opening.\r\n\r\nYou must sign\r\nthe Company's standard Proprietary Information\r\nand Inventions Agreement before your first day.",
+    ])(`preserves wrapped generic document references (model available: ${available}): %s`, async text => {
+      const result = await mask(crypto.randomUUID(), [{ id: 'c1', index: 0, text }], fakeBridge([], {
+        status: available ? 'available' : 'unavailable',
+        answer: JSON.stringify({ type: 'other', entities: [
+          { text: 'Proprietary Information and Inventions Agreement', kind: 'organization', party: false },
+        ] }),
+      }));
+      expect(result.ok).toBe(true);
+      if (!result.ok) throw new Error('Expected reviewable preview');
+      expect(result.clauses[0]!.text).toBe(text);
+      expect(result.ledger).toEqual([]);
+    });
+
+    it.each([
+      'Sign the standard Northwind Inventions\nAgreement before your first day.',
+      'Sign the standard Proprietary Information\nand Inventions Agreement LLC ("PIIA"). PIIA signs.',
+      'Sign the standard Proprietary Information\nand Inventions Agreement ("PIIA"). PIIA signs.',
+    ])(`keeps wrapped private document/company names masked (model available: ${available}): %s`, async text => {
+      const result = await mask(crypto.randomUUID(), [{ id: 'c1', index: 0, text }], fakeBridge([], {
+        status: available ? 'available' : 'unavailable',
+        answer: JSON.stringify({ type: 'other', entities: [
+          { text: 'Northwind Inventions Agreement', kind: 'organization', party: false },
+          { text: 'Proprietary Information and Inventions Agreement LLC', kind: 'organization', party: true },
+        ] }),
+      }));
+      expect(result.ok).toBe(true);
+      if (!result.ok) throw new Error('Expected private masking');
+      expect(result.clauses[0]!.text).not.toMatch(/Northwind|Proprietary|PIIA/);
+      expect(result.ledger.length).toBeGreaterThan(0);
+    });
+  }
+
+  it.each([true, false])('keeps descriptive document references in the real preview (model available: %s)', async available => {
+    const text = 'The parties evaluate a joint venture (the "Purpose"). Use information for the Purpose only. ' +
+      'You must sign the Company\'s standard Proprietary Information and Inventions Agreement before your first day.';
+    const bridge = fakeBridge([
+      { text: 'the Purpose', kind: 'organization', party: false },
+      { text: 'Purpose', kind: 'person', party: false },
+      { text: 'Proprietary Information and Inventions Agreement', kind: 'organization', party: false },
+    ], { status: available ? 'available' : 'unavailable' });
+    const result = await mask(`generic-references-${available}`, [{ id: 'c1', index: 0, text }], bridge);
+    expect(result.ok).toBe(true);
+    if (!result.ok) throw new Error('Expected reviewable preview');
+    expect(result.clauses[0]!.text).toBe(text);
+    expect(result.ledger).toEqual([]);
+  });
+
+  it.each([true, false])('preserves masking of private names beside generic references (model available: %s)', async available => {
+    const text = 'Purpose Labs LLC ("Purpose Labs") and Dana Reyes agree to evaluate a project (the "Purpose"). ' +
+      'Use data for the Purpose only. Sign the standard Northwind Inventions Agreement. ' +
+      'Purpose Labs LLC signs the standard Proprietary Information and Inventions Agreement.';
+    const result = await mask(`private-names-${available}`, [{ id: 'c1', index: 0, text }], fakeBridge([
+      { text: 'Purpose Labs LLC', kind: 'organization', party: true },
+      { text: 'Dana Reyes', kind: 'person', party: true },
+      { text: 'Northwind Inventions Agreement', kind: 'organization', party: false },
+      { text: 'Purpose', kind: 'organization', party: false },
+    ], { status: available ? 'available' : 'unavailable' }));
+    expect(result.ok).toBe(true);
+    if (!result.ok) throw new Error('Expected masked preview');
+    const preview = result.clauses[0]!.text;
+    expect(preview).not.toMatch(/Purpose Labs|Dana|Reyes|Northwind/i);
+    // Purpose also starts a real company name here. Keep conservative alias
+    // masking in that collision; no generic-term exemption may reveal it.
+    // Agreement is also an alias of the privately named document in this
+    // synthetic collision. Its generic use may stay masked for privacy.
+    expect(preview).toContain('standard Proprietary Information and Inventions ');
+  });
+
+  it.each([
+    'Purpose Inc. ("Purpose") evaluates a project (the "Purpose"). Purpose Inc. signs.',
+    'The standard Proprietary Information and Inventions Agreement LLC ("PIIA") signs. PIIA agrees.',
+    'The standard Proprietary Information and Inventions Agreement ("PIIA") signs. PIIA agrees.',
+  ])('does not exempt a company whose name resembles descriptive vocabulary: %s', async text => {
+    const result = await mask(crypto.randomUUID(), [{ id: 'c1', index: 0, text }], fakeBridge([], { status: 'unavailable' }));
+    expect(result.ok).toBe(true);
+    if (!result.ok) throw new Error('Expected private company masking');
+    expect(result.clauses[0]!.text).not.toMatch(/Purpose|Proprietary|PIIA/);
+    expect(result.ledger.length).toBeGreaterThan(0);
+  });
+
+  it.each([true, false])('binds explicit non-prefix aliases only to adjacent names (model available: %s)', async available => {
+    const text = 'Northwind Analytics Inc. ("NWA") hires Bellhaven Robotics LLC ("BHR"). ' +
+      'NWA pays BHR. The project ("Launch") starts tomorrow.';
+    const result = await mask(crypto.randomUUID(), [{ id: 'c1', index: 0, text }], fakeBridge([
+      { text: 'Northwind Analytics Inc.', kind: 'organization', party: true },
+      { text: 'Bellhaven Robotics LLC', kind: 'organization', party: true },
+    ], { status: available ? 'available' : 'unavailable' }));
+    expect(result.ok).toBe(true);
+    if (!result.ok) throw new Error('Expected masked explicit aliases');
+    expect(result.clauses[0]!.text).not.toMatch(/Northwind|Bellhaven|NWA|BHR/);
+    expect(result.clauses[0]!.text).toContain('("Launch")');
+    const [restored] = await unmask(result.docId, [{ clauseId: 'c1', risk: 'low',
+      explanation: result.clauses[0]!.text, redline: '', questions: [] }]);
+    expect(restored!.explanation).toContain('Northwind Analytics Inc. pays Bellhaven Robotics LLC.');
+  });
+
+  it('does not assign an explicit group alias to either separately named person', async () => {
+    const text = 'Jane Smith and Sam Ortega ("TeamJ") sign. Jane Smith works. Sam Ortega works.';
+    const result = await mask(crypto.randomUUID(), [{ id: 'c1', index: 0, text }], fakeBridge([
+      { text: 'Jane Smith and Sam Ortega', kind: 'person', party: true },
+      { text: 'Jane Smith', kind: 'person', party: true },
+      { text: 'Sam Ortega', kind: 'person', party: true },
+    ]));
+    expect(result).toMatchObject({ ok: false, leaks: [{ reason: expect.stringContaining('ambiguous group') }] });
+  });
+
+  it('retains an explicit uppercase non-identifying role', async () => {
+    const result = await mask(crypto.randomUUID(), [{ id: 'c1', index: 0,
+      text: 'Acme Corp ("CLIENT") pays the Contractor.' }], fakeBridge([], { status: 'unavailable' }));
+    expect(result.ok).toBe(true);
+    if (!result.ok) throw new Error('Expected private name and readable role');
+    expect(result.clauses[0]!.text).not.toContain('Acme');
+    expect(result.clauses[0]!.text).toContain('"CLIENT"');
+  });
+
   it('preserves the full pronoun set from merged PR #26 without excluding compound organization names', async () => {
     const pronouns = ['I', 'Me', 'My', 'Mine', 'We', 'Us', 'Our', 'Ours', 'You', 'Your', 'Yours',
       'He', 'Him', 'His', 'She', 'Her', 'Hers', 'They', 'Them', 'Their', 'Theirs', 'It', 'Its', 'Yourself', 'Yourselves'];
@@ -325,6 +446,71 @@ describe('mask', () => {
     expect(result.needsReview).toBe(false);
     expect(result.clauses[0]!.text).toContain('[PARTY_A]');
     expect(result.clauses.map((c) => c.type)).toEqual([undefined, undefined]);
+    // The model still read both clauses, even though it gave no usable type.
+    expect(result.modelReadClauses).toBe(2);
+  });
+
+  describe('reports how many clauses the on-device model read', () => {
+    const failing = (failOn: (call: number) => boolean): AiBridge => {
+      const working = fakeBridge(model);
+      let call = 0;
+      return { ...working, onDevice: async (prompt, schema) => {
+        if (failOn(call++)) throw new Error('On-device generation failed.');
+        return working.onDevice(prompt, schema);
+      } };
+    };
+
+    it('0 when the platform has no model', async () => {
+      const result = await mask('doc-read-none', clauses, fakeBridge([], { status: 'unavailable' }));
+      if (!result.ok) throw new Error('blocked');
+      expect(result.modelReadClauses).toBe(0);
+    });
+
+    it('0 when the platform says the model is ready but every call fails', async () => {
+      const result = await mask('doc-read-fail', clauses, failing(() => true));
+      if (!result.ok) throw new Error('blocked');
+      expect(result.modelReadClauses).toBe(0);
+      expect(result.needsReview).toBe(true);
+    });
+
+    it('counts only the clauses that succeeded when some calls fail', async () => {
+      const result = await mask('doc-read-partial', clauses, failing(call => call === 1));
+      if (!result.ok) throw new Error('blocked');
+      expect(result.modelReadClauses).toBe(1);
+      expect(result.needsReview).toBe(true);
+    });
+
+    it('does not count a clause when a later chunk fails after an earlier model call succeeded', async () => {
+      let calls = 0;
+      const bridge: AiBridge = { ...fakeBridge([]), onDevice: async () => {
+        calls++;
+        if (calls === 2) throw new Error('Synthetic second chunk failure');
+        return '{"entities":[],"type":"other"}';
+      } };
+      const text = 'Payment is due upon receipt. '.repeat(100);
+      const result = await mask('doc-read-incomplete-chunk', [{ id: 'c1', index: 0, text }], bridge);
+      if (!result.ok) throw new Error('blocked');
+      expect(calls).toBe(2);
+      expect(result.modelReadClauses).toBe(0);
+      expect(result.needsReview).toBe(true);
+    });
+
+    it('does not count an unusable model response as a complete read', async () => {
+      const result = await mask('doc-read-invalid', clauses, fakeBridge([], { answer: '{"type":"other"}' }));
+      if (!result.ok) throw new Error('blocked');
+      expect(result.modelReadClauses).toBe(0);
+      expect(result.needsReview).toBe(true);
+    });
+
+    it('every clause when the model works, including when review is still needed', async () => {
+      const texts = ['Globex shall indemnify Initech.', 'Payment is due on receipt.'];
+      const result = await mask('doc-read-all', texts.map((text, index) => ({ id: `c${index + 1}`, index, text })), fakeBridge([
+        { text: 'Globex', kind: 'organization', party: true },
+      ]));
+      if (!result.ok) throw new Error(JSON.stringify(result.leaks));
+      expect(result.needsReview).toBe(true);
+      expect(result.modelReadClauses).toBe(2);
+    });
   });
 
   it('gives a defined short form and a first name the placeholder of the full name, but leaves the word "will"', async () => {

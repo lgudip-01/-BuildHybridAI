@@ -42,8 +42,9 @@ type Line = { text: string; y: number; height: number };
 /**
  * Rebuilds one PDF page's paragraphs from its text runs. A gap of more than a line starts a new paragraph,
  * and a line that runs to the right margin wraps onto the next, so the two are joined with a space.
+ * Scanner layout may mark additional paragraph starts by their nonempty-line index.
  */
-export function pageText(items: Pick<TextItem, 'str' | 'transform' | 'height' | 'hasEOL'>[]): string {
+export function pageText(items: Pick<TextItem, 'str' | 'transform' | 'height' | 'hasEOL'>[], paragraphBefore?: ReadonlySet<number>): string {
   const lines: Line[] = [];
   let current: Line | undefined;
   for (const item of items) {
@@ -68,7 +69,7 @@ export function pageText(items: Pick<TextItem, 'str' | 'transform' | 'height' | 
       return;
     }
     const gap = previous.y - line.y;
-    if (gap > previous.height * 1.8 || gap < 0) {
+    if (paragraphBefore?.has(i) || gap > previous.height * 1.8 || gap < 0) {
       text += `\n\n${words}`;
     } else if (previous.text.trim().length >= widest * 0.8 && !HEADING.test(words)) {
       // A line ending in a hyphen broke a word or an address such as "northwind-analytics.com": join, keep the hyphen.

@@ -2,7 +2,7 @@
 import type { Clause, EntityKind, LedgerEntry, MaskResult, OnDeviceStatus } from '@clause-guard/core/types';
 import { PLACEHOLDER } from '@clause-guard/privacy-engine/placeholders';
 import { Capacitor } from '@capacitor/core';
-import { Download, FileUp, LoaderCircle, ShieldCheck, ShieldX, TriangleAlert } from 'lucide-react';
+import { Download, FileUp, LoaderCircle, ScanText, ShieldCheck, ShieldX, TriangleAlert } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent } from 'react';
 import type { AiBridge } from '@clause-guard/core/types';
 import { REDLINE_REVIEW_NOTICE } from '@clause-guard/core/analysis';
@@ -13,6 +13,7 @@ import { MaskReviewControls } from './MaskReviewControls';
 import { ReviewChat } from './ReviewChat';
 import type { ChatBridge } from '@clause-guard/core/chat';
 import { ReviewSession, reviewBusy, type ReviewOutcome } from './reviewFlow';
+import { SCAN_REVIEW_NOTE } from './scanText';
 
 const SAMPLE_CONTRACT = `This Mutual Non-Disclosure Agreement is made on January 1, 2026 between Acme Corp ("the Company") and Dana Reyes ("Contractor").
 
@@ -26,9 +27,13 @@ Name: Michael Chen, CEO, Acme Corp`;
 // iPhones use Apple's built-in model; Chrome and Android use Gemini Nano.
 const MODEL_NAME = Capacitor.getPlatform() === 'ios' ? 'Apple Intelligence' : 'Gemini Nano';
 
-const STATUS_LABEL: Record<OnDeviceStatus | 'checking', string> = {
+// 'failed': the last masking run returned no complete usable clause read.
+type DisplayStatus = OnDeviceStatus | 'checking' | 'failed';
+
+const STATUS_LABEL: Record<DisplayStatus, string> = {
   checking: 'Checking on-device model',
   available: `${MODEL_NAME} ready`,
+  failed: `${MODEL_NAME}: no complete read`,
   downloadable: `${MODEL_NAME} not downloaded`,
   downloading: `${MODEL_NAME} downloading`,
   unavailable: `${MODEL_NAME} unavailable`,
@@ -73,7 +78,10 @@ function unavailableReason(): string {
   return `Chrome ${chrome} has the Prompt API turned off. Enable chrome://flags/#prompt-api-for-gemini-nano-multimodal-input, then relaunch Chrome.`;
 }
 
-export function Workbench({ bridge, chatBridge }: { chatBridge?: ChatBridge; bridge: AiBridge & { downloadModel(onProgress: (fraction: number) => void): Promise<void> } }) {
+/** Resolves with the scanned contract's text, or null when the user cancels. Only the phone apps have one. */
+export type Scanner = () => Promise<string | null>;
+
+export function Workbench({ bridge, chatBridge, scan }: { chatBridge?: ChatBridge; scan?: Scanner; bridge: AiBridge & { downloadModel(onProgress: (fraction: number) => void): Promise<void> } }) {
   const workspaceRef = useRef<HTMLDivElement>(null);
   useReveal(workspaceRef, '.pane');
   const [status, setStatus] = useState<OnDeviceStatus | 'checking'>('checking');
@@ -106,7 +114,7 @@ export function Workbench({ bridge, chatBridge }: { chatBridge?: ChatBridge; bri
         setImportError('Import canceled because the contract or review changed. Choose the file again to replace the current text.');
         return;
       }
-      if (session.edit(imported)) setActive(null);
+      if (session.edit(imported, 'import')) setActive(null);
     } catch (e) {
       if (generation === importGeneration.current) setImportError(`Couldn't read ${file.name}: ${errorText(e)}`);
     } finally {
@@ -114,6 +122,27 @@ export function Workbench({ bridge, chatBridge }: { chatBridge?: ChatBridge; bri
         setImporting(false);
         if (fileInput.current) fileInput.current.value = '';
       }
+    }
+  }
+
+  async function scanPaper() {
+    if (!scan) return;
+    const generation = ++importGeneration.current;
+    const original = session.getSnapshot();
+    setImporting(true);
+    setImportError(null);
+    try {
+      const scanned = await scan();
+      if (generation !== importGeneration.current || scanned === null) return;
+      if (session.getSnapshot() !== original) {
+        setImportError('Scan canceled because the contract or review changed. Scan the pages again to replace the current text.');
+        return;
+      }
+      if (session.edit(scanned, 'scan')) setActive(null);
+    } catch (e) {
+      if (generation === importGeneration.current) setImportError(errorText(e));
+    } finally {
+      if (generation === importGeneration.current) setImporting(false);
     }
   }
 
@@ -148,7 +177,7 @@ export function Workbench({ bridge, chatBridge }: { chatBridge?: ChatBridge; bri
       <header className="bench-head">
         <p className="eyebrow">Try it</p>
         <h2 className="section-title">Mask a real contract, right here.</h2>
-        <ModelStatus status={status} progress={progress} onDownload={download} disabled={busy} />
+        <ModelStatus status={displayStatus(status, run)} progress={progress} onDownload={download} disabled={busy} />
       </header>
 
       {status === 'unavailable' && (
@@ -174,15 +203,23 @@ export function Workbench({ bridge, chatBridge }: { chatBridge?: ChatBridge; bri
               hidden
               onChange={(e) => void importFile(e.target.files?.[0])}
             />
-            <button className="ghost" onClick={() => fileInput.current?.click()} disabled={busy || importing}>
-              {importing ? <LoaderCircle className="spin" size={14} aria-hidden /> : <FileUp size={14} strokeWidth={1.75} aria-hidden />}
-              {importing ? 'Reading' : 'Import PDF or Word'}
-            </button>
+            <div className="pane-actions">
+              <button className="ghost" onClick={() => fileInput.current?.click()} disabled={busy || importing}>
+                {importing ? <LoaderCircle className="spin" size={14} aria-hidden /> : <FileUp size={14} strokeWidth={1.75} aria-hidden />}
+                {importing ? 'Reading' : 'Import PDF or Word'}
+              </button>
+              {scan && (
+                <button className="ghost" onClick={() => void scanPaper()} disabled={busy || importing}>
+                  <ScanText size={14} strokeWidth={1.75} aria-hidden />
+                  Scan paper
+                </button>
+              )}
+            </div>
           </div>
           <textarea
             className="contract"
             value={contract}
-            onChange={(e) => { if (session.edit(e.target.value)) setActive(null); }}
+            onChange={(e) => { if (session.edit(e.target.value, 'typed')) setActive(null); }}
             readOnly={busy}
             aria-describedby={busy ? 'review-busy-hint' : undefined}
             onKeyDown={onContractKey}
@@ -224,7 +261,7 @@ export function Workbench({ bridge, chatBridge }: { chatBridge?: ChatBridge; bri
           </div>
           <div className="pane-body" data-lenis-prevent>
             {downloadError && <div className="banner" data-tone="warn" role="alert"><p>{downloadError}</p></div>}
-            {review.phase !== 'deleting' && review.phase !== 'deleted' && <Output run={run} active={active} onActive={setActive} />}
+            {review.phase !== 'deleting' && review.phase !== 'deleted' && <Output run={run} active={active} onActive={setActive} scanned={review.scanned} />}
             {review.error && <div className="banner review-actions" data-tone="warn" role="alert"><p>{review.error}</p></div>}
             {['review', 'chat', 'results'].includes(review.phase) && review.masked?.ok && <MaskReviewControls session={session} result={review.masked} allowChat={!!chatBridge} approved={review.phase !== 'review'} />}
             {review.phase === 'revising' && <p role="status">Checking the revised preview on this device…</p>}
@@ -240,7 +277,32 @@ export function Workbench({ bridge, chatBridge }: { chatBridge?: ChatBridge; bri
   );
 }
 
-function ModelStatus(props: { status: OnDeviceStatus | 'checking'; progress: number | null; onDownload: () => void; disabled: boolean }) {
+/**
+ * "Ready" is the platform's claim, not proof: Apple can report the model available and then fail every call
+ * (seen on the iOS simulator). Once a masking run falls back to patterns, stop saying ready.
+ */
+export function displayStatus(status: OnDeviceStatus | 'checking', run: Run | null): DisplayStatus {
+  return status === 'available' && run?.result.ok && run.result.modelReadClauses === 0 ? 'failed' : status;
+}
+
+type Masked = Extract<MaskResult, { ok: true }>;
+
+export function reviewTitle(result: Masked): string {
+  return result.modelReadClauses === 0 ? 'Masked with patterns only. Review before sending.' : 'Check the masked text before sending.';
+}
+
+export function reviewReason(result: Masked): string {
+  const read = result.modelReadClauses;
+  if (read === undefined) return 'Model coverage was not recorded for this result. Check names and other sensitive details before sending.';
+  const total = result.clauses.length;
+  if (read === 0) return "The on-device model did not return a usable read of any clause, so a name used without a title or company suffix can slip through.";
+  if (read < total) {
+    return `The on-device model read ${read} of ${total} clauses. In the others, a name used without a title or company suffix can slip through.`;
+  }
+  return 'The on-device model returned a usable read of every clause. Some names still need confirmation; check that each is masked everywhere it appears.';
+}
+
+function ModelStatus(props: { status: DisplayStatus; progress: number | null; onDownload: () => void; disabled: boolean }) {
   const { status, progress, onDownload } = props;
   if (progress !== null) {
     return (
@@ -265,14 +327,15 @@ function ModelStatus(props: { status: OnDeviceStatus | 'checking'; progress: num
   );
 }
 
-function Output(props: { run: Run | null; active: string | null; onActive: (p: string | null) => void }) {
-  const { run, active, onActive } = props;
+export function Output(props: { run: Run | null; active: string | null; onActive: (p: string | null) => void; scanned?: boolean }) {
+  const { run, active, onActive, scanned = false } = props;
 
   if (!run) {
     return (
       <div className="empty">
-        <p className="empty-title">Nothing has left this device.</p>
-        <p>Mask the contract to see exactly what the cloud model would receive. Names, amounts, dates, addresses and accounts are replaced with placeholders first.</p>
+        {/* Shown again after a document is deleted or replaced, so it can't claim nothing was ever sent. */}
+        <p className="empty-title">Nothing is sent until you approve.</p>
+        <p>Mask the contract to see exactly what the cloud model would receive. Detected names, amounts, dates, addresses and account numbers are replaced with placeholders first.</p>
       </div>
     );
   }
@@ -304,14 +367,15 @@ function Output(props: { run: Run | null; active: string | null; onActive: (p: s
 
   return (
     <>
-      {result.needsReview ? (
+      {/* Scanned text is always reviewed: a misread value can slip past masking even when the model read every clause. */}
+      {result.needsReview || scanned ? (
         <div className="banner" data-tone="warn">
           <TriangleAlert size={18} strokeWidth={1.75} aria-hidden />
           <div>
-            <p className="banner-title">Masked with patterns only. Review before sending.</p>
+            <p className="banner-title">{result.needsReview ? reviewTitle(result) : 'Check the scanned text before sending.'}</p>
+            {scanned && <p>{SCAN_REVIEW_NOTE}</p>}
             <p>
-              The on-device model didn't run, so a name used without a title or company suffix can slip through. Took{' '}
-              <span className="num">{Math.round(ms)} ms</span>.
+              {result.needsReview && `${reviewReason(result)} `}Took <span className="num">{Math.round(ms)} ms</span>.
             </p>
           </div>
         </div>
